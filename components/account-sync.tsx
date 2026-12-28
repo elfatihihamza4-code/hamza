@@ -1,17 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { useEffect, useState } from "react";
+import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 import type { LearnerProgress } from "@/lib/progress";
-
-function makeClient(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return null;
-  return createClient(url, key, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-  });
-}
 
 export default function AccountSync({
   progress,
@@ -20,7 +11,7 @@ export default function AccountSync({
   progress: LearnerProgress;
   onLoad: (progress: LearnerProgress) => void;
 }) {
-  const client = useMemo(() => makeClient(), []);
+  const [client, setClient] = useState<ReturnType<typeof getSupabaseBrowserClient>>(null);
   const [userId, setUserId] = useState("");
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
@@ -31,17 +22,19 @@ export default function AccountSync({
   const [hasCloudState, setHasCloudState] = useState(false);
 
   useEffect(() => {
-    if (!client) return;
-    client.auth.getUser().then(({ data }) => {
+    const activeClient = getSupabaseBrowserClient();
+    setClient(activeClient);
+    if (!activeClient) return;
+    activeClient.auth.getUser().then(({ data }) => {
       setUserId(data.user?.id || "");
       setAddress(data.user?.email || "");
     });
-    const { data } = client.auth.onAuthStateChange((_event, session) => {
+    const { data } = activeClient.auth.onAuthStateChange((_event, session) => {
       setUserId(session?.user.id || "");
       setAddress(session?.user.email || "");
     });
     return () => data.subscription.unsubscribe();
-  }, [client]);
+  }, []);
 
   async function submitAuth() {
     if (!client) return;
