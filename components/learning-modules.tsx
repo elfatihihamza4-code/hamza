@@ -6,7 +6,7 @@ import frequencyData from "@/data/frequency-1000.json";
 
 type Speak = (text: string) => void;
 type Award = (points: number) => void;
-type Navigate = (view: "Tones" | "Radicals" | "Vocabulary" | "Grammar" | "Sentence builder" | "Stories" | "Writing lab" | "HSK exam center" | "Picture quiz") => void;
+type Navigate = (view: "Tones" | "Radicals" | "Vocabulary" | "Frequency list" | "Reading lab" | "Worksheet pack" | "Grammar" | "Sentence builder" | "Stories" | "Writing lab" | "HSK exam center" | "Picture quiz") => void;
 
 const tones = [
   { tone: 1, title: "First tone", contour: "High & level", pinyin: "mā", hanzi: "妈", meaning: "mum", colour: "from-rose-100 to-orange-50", ink: "#F06E62", emoji: "🛝", path: "M12 31 L140 31" },
