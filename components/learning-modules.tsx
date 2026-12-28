@@ -211,16 +211,36 @@ export function BookLibrary({ onSpeak, onNavigate, onAward }: { onSpeak: Speak; 
 }
 
 const pictureWords = [
-  {emoji:"🍎",hanzi:"苹果",pinyin:"píngguǒ",meaning:"apple",options:["苹果","香蕉","西瓜"]},
-  {emoji:"🐱",hanzi:"猫",pinyin:"māo",meaning:"cat",options:["狗","猫","鸟"]},
-  {emoji:"🐶",hanzi:"狗",pinyin:"gǒu",meaning:"dog",options:["狗","猫","鱼"]},
-  {emoji:"🍵",hanzi:"茶",pinyin:"chá",meaning:"tea",options:["水","茶","咖啡"]},
-  {emoji:"📱",hanzi:"手机",pinyin:"shǒujī",meaning:"mobile phone",options:["电脑","手机","电话"]},
-  {emoji:"📚",hanzi:"书",pinyin:"shū",meaning:"book",options:["书","桌子","椅子"]},
-  {emoji:"🏫",hanzi:"学校",pinyin:"xuéxiào",meaning:"school",options:["医院","学校","商店"]},
-  {emoji:"🍚",hanzi:"米饭",pinyin:"mǐfàn",meaning:"cooked rice",options:["面条","米饭","水果"]},
-  {emoji:"🚌",hanzi:"公共汽车",pinyin:"gōnggòng qìchē",meaning:"bus",options:["出租车","地铁","公共汽车"]},
-  {emoji:"🏠",hanzi:"家",pinyin:"jiā",meaning:"home",options:["家","公司","学校"]}
+  {emoji:"🍎",hanzi:"苹果",pinyin:"píngguǒ",meaning:"apple",category:"Fruit",options:["苹果","香蕉","西瓜"]},
+  {emoji:"🐱",hanzi:"猫",pinyin:"māo",meaning:"cat",category:"Animals",options:["狗","猫","鸟"]},
+  {emoji:"🐶",hanzi:"狗",pinyin:"gǒu",meaning:"dog",category:"Animals",options:["狗","猫","鱼"]},
+  {emoji:"🍵",hanzi:"茶",pinyin:"chá",meaning:"tea",category:"Food & drink",options:["水","茶","咖啡"]},
+  {emoji:"📱",hanzi:"手机",pinyin:"shǒujī",meaning:"mobile phone",category:"Study & tech",options:["电脑","手机","电话"]},
+  {emoji:"📚",hanzi:"书",pinyin:"shū",meaning:"book",category:"Study & tech",options:["书","桌子","椅子"]},
+  {emoji:"🏫",hanzi:"学校",pinyin:"xuéxiào",meaning:"school",category:"Places",options:["医院","学校","商店"]},
+  {emoji:"🍚",hanzi:"米饭",pinyin:"mǐfàn",meaning:"cooked rice",category:"Food & drink",options:["面条","米饭","水果"]},
+  {emoji:"🚌",hanzi:"公共汽车",pinyin:"gōnggòng qìchē",meaning:"bus",category:"Transport",options:["出租车","地铁","公共汽车"]},
+  {emoji:"🏠",hanzi:"家",pinyin:"jiā",meaning:"home",category:"Places",options:["家","公司","学校"]},
+  {emoji:"🍌",hanzi:"香蕉",pinyin:"xiāngjiāo",meaning:"banana",category:"Fruit",options:["苹果","香蕉","葡萄"]},
+  {emoji:"🍉",hanzi:"西瓜",pinyin:"xīguā",meaning:"watermelon",category:"Fruit",options:["西瓜","香蕉","橙子"]},
+  {emoji:"☕",hanzi:"咖啡",pinyin:"kāfēi",meaning:"coffee",category:"Food & drink",options:["茶","咖啡","牛奶"]},
+  {emoji:"🥛",hanzi:"牛奶",pinyin:"niúnǎi",meaning:"milk",category:"Food & drink",options:["水","牛奶","果汁"]},
+  {emoji:"🐟",hanzi:"鱼",pinyin:"yú",meaning:"fish",category:"Animals",options:["鸟","狗","鱼"]},
+  {emoji:"🖥️",hanzi:"电脑",pinyin:"diànnǎo",meaning:"computer",category:"Study & tech",options:["电脑","手机","书"]},
+  {emoji:"🏥",hanzi:"医院",pinyin:"yīyuàn",meaning:"hospital",category:"Places",options:["学校","医院","公园"]},
+  {emoji:"🛍️",hanzi:"商店",pinyin:"shāngdiàn",meaning:"shop",category:"Places",options:["商店","医院","家"]},
+  {emoji:"🚕",hanzi:"出租车",pinyin:"chūzūchē",meaning:"taxi",category:"Transport",options:["地铁","公共汽车","出租车"]},
+  {emoji:"🚇",hanzi:"地铁",pinyin:"dìtiě",meaning:"subway",category:"Transport",options:["地铁","飞机","出租车"]},
+  {emoji:"🌧️",hanzi:"雨",pinyin:"yǔ",meaning:"rain",category:"Weather & nature",options:["雪","雨","风"]},
+  {emoji:"🌞",hanzi:"太阳",pinyin:"tàiyáng",meaning:"sun",category:"Weather & nature",options:["月亮","太阳","星星"]},
+  {emoji:"🪑",hanzi:"椅子",pinyin:"yǐzi",meaning:"chair",category:"Home",options:["桌子","椅子","门"]},
+  {emoji:"🎒",hanzi:"书包",pinyin:"shūbāo",meaning:"schoolbag",category:"Study & tech",options:["书包","手机","衣服"]},
+  {emoji:"🥟",hanzi:"饺子",pinyin:"jiǎozi",meaning:"dumplings",category:"Food & drink",options:["米饭","饺子","面包"]},
+  {emoji:"⚽",hanzi:"足球",pinyin:"zúqiú",meaning:"football",category:"Sports",options:["篮球","足球","电影"]},
+  {emoji:"🧑‍🎓",hanzi:"学生",pinyin:"xuésheng",meaning:"student",category:"People",options:["老师","学生","朋友"]},
+  {emoji:"🧑‍🏫",hanzi:"老师",pinyin:"lǎoshī",meaning:"teacher",category:"People",options:["学生","医生","老师"]},
+  {emoji:"🌳",hanzi:"树",pinyin:"shù",meaning:"tree",category:"Weather & nature",options:["花","树","山"]},
+  {emoji:"⛰️",hanzi:"山",pinyin:"shān",meaning:"mountain",category:"Weather & nature",options:["河","山","海"]}
 ];
 
 export function PictureWordQuiz({ onSpeak, onAward }: { onSpeak: Speak; onAward?: Award }) {
@@ -231,6 +251,6 @@ export function PictureWordQuiz({ onSpeak, onAward }: { onSpeak: Speak; onAward?
   function reset(){setIndex(0);setChoice(null);setScore(0);setDone(false);}
   return <div className="space-y-5">
     <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#E3F8EF] via-[#E3F3FF] to-[#FFF0DA] p-5"><div className="relative z-10 max-w-xl"><span className="rounded-full bg-white/80 px-3 py-1 text-[10px] font-black text-emerald-800">LOOK · SAY · REMEMBER</span><h2 className="mt-3 text-3xl font-black">Picture-word match! 🎯</h2><p className="mt-2 text-sm leading-6 text-slate-600">Look at the picture, choose the Chinese word, then listen and say it back. A little visual memory goes a long way.</p></div><img src="/stickers/panda-listening.svg" alt="Panda listening" className="absolute -bottom-4 -right-2 hidden w-40 sm:block"/></section>
-    {done?<div className="rounded-3xl bg-white p-8 text-center shadow-sm"><div className="text-5xl">🎉</div><h3 className="mt-3 text-2xl font-black">Round complete!</h3><div className="mt-2 text-4xl font-black text-violet-700">{score} / {pictureWords.length}</div><p className="mt-2 text-sm text-slate-500">You matched {score} pictures correctly.</p><button onClick={reset} className="mt-5 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Play again</button></div>:<div className="mx-auto max-w-2xl rounded-3xl border border-violet-100 bg-white p-5 shadow-sm md:p-8"><div className="flex items-center justify-between text-xs font-black text-slate-400"><span>PICTURE {index+1} / {pictureWords.length}</span><span>{score} correct ⭐</span></div><div className="mt-5 rounded-[28px] bg-gradient-to-br from-[#FFF4E8] to-[#F1EBFF] p-8 text-center"><div className="text-8xl drop-shadow-sm">{q.emoji}</div><p className="mt-3 text-xs font-bold text-slate-500">Which Chinese word matches this picture?</p></div><div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">{q.options.map(o=><button key={o} disabled={choice!==null} onClick={()=>answer(o)} className={`rounded-xl border px-3 py-4 text-lg font-black ${choice===o?(o===q.hanzi?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-rose-300 bg-rose-50 text-rose-800"):choice!==null&&o===q.hanzi?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-slate-100 bg-white hover:border-violet-300"}`}>{o}</button>)}</div>{choice!==null&&<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4"><div><b className={choice===q.hanzi?"text-emerald-700":"text-rose-700"}>{choice===q.hanzi?"Correct! ✨":"Let's remember it!"}</b><div className="mt-1 text-lg font-black">{q.hanzi} <span className="text-sm font-bold text-violet-700">{q.pinyin}</span></div><p className="text-xs text-slate-500">{q.meaning}</p></div><div className="flex gap-2"><button onClick={()=>onSpeak(q.hanzi)} className="rounded-xl bg-white px-3 py-3 text-xs font-black text-violet-700">🔊 Hear</button><button onClick={next} className="rounded-xl bg-slate-900 px-4 py-3 text-xs font-black text-white">Next →</button></div></div>}</div>}
+    {done?<div className="rounded-3xl bg-white p-8 text-center shadow-sm"><div className="text-5xl">🎉</div><h3 className="mt-3 text-2xl font-black">Round complete!</h3><div className="mt-2 text-4xl font-black text-violet-700">{score} / {pictureWords.length}</div><p className="mt-2 text-sm text-slate-500">You matched {score} pictures correctly.</p><button onClick={reset} className="mt-5 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Play again</button></div>:<div className="mx-auto max-w-2xl rounded-3xl border border-violet-100 bg-white p-5 shadow-sm md:p-8"><div className="flex items-center justify-between text-xs font-black text-slate-400"><span>PICTURE {index+1} / {pictureWords.length}</span><span>{score} correct ⭐</span><span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-black text-emerald-700">{q.category}</span></div><div className="mt-5 rounded-[28px] bg-gradient-to-br from-[#FFF4E8] to-[#F1EBFF] p-8 text-center"><div className="text-8xl drop-shadow-sm hanzi-float">{q.emoji}</div><p className="mt-3 text-xs font-bold text-slate-500">Which Chinese word matches this picture?</p><span className="mt-2 inline-flex rounded-full bg-white/75 px-3 py-1 text-[9px] font-black uppercase tracking-widest text-slate-400">Look · recall · choose</span></div><div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">{q.options.map(o=><button key={o} disabled={choice!==null} onClick={()=>answer(o)} className={`rounded-xl border px-3 py-4 text-lg font-black ${choice===o?(o===q.hanzi?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-rose-300 bg-rose-50 text-rose-800"):choice!==null&&o===q.hanzi?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-slate-100 bg-white hover:border-violet-300"}`}>{o}</button>)}</div>{choice!==null&&<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4"><div><b className={choice===q.hanzi?"text-emerald-700":"text-rose-700"}>{choice===q.hanzi?"Correct! ✨":"Let's remember it!"}</b><div className="mt-1 text-lg font-black">{q.hanzi} <span className="text-sm font-bold text-violet-700">{q.pinyin}</span></div><p className="text-xs text-slate-500">{q.meaning}</p></div><div className="flex gap-2"><button onClick={()=>onSpeak(q.hanzi)} className="rounded-xl bg-white px-3 py-3 text-xs font-black text-violet-700">🔊 Hear</button><button onClick={next} className="rounded-xl bg-slate-900 px-4 py-3 text-xs font-black text-white">Next →</button></div></div>}</div>}
   </div>;
 }
