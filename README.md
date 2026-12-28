@@ -9,17 +9,17 @@ This branch contains the expanded learning-platform foundation. It is intentiona
 - Personal dashboard with XP, streaks, weekly activity and skill indicators.
 - Structured learning path across four HSK difficulty bands.
 - Full cumulative HSK 3.0 Levels 1–4 vocabulary library: 2,000 syllabus entries with Hanzi, tone-marked Pinyin, parts of speech, English glosses, HSK filters, search, paginated browsing, saved words and spaced review. The original 48 curated words retain Arabic glosses and example sentences.
-- Dedicated tones course with first / second / third / fourth and neutral tones, pitch-contour diagrams, tone changes, mouth-shape cues, audio buttons and a tone-identification quiz.
+- Dedicated tones course with all four tones plus neutral tone, interactive pitch-contour diagrams, 8 common tone-pair examples, third-tone sandhi, 一 / 不 changes, mouth-shape cues and a 15-item tone quiz.
 - Searchable explorer for all 214 Chinese radicals, with the source guide's top 50 highlighted, stroke-count filters, alternate forms, Pinyin, meanings and example-character notes.
 - Character writing selector with 198 unique study cards adapted from the two 100-character component workbooks, including Pinyin, short meanings and component cues.
-- A colorful visual vocabulary matching game, four original panda sticker illustrations and a brighter pastel interface.
-- A book shelf and 12-lesson HSK 1 course roadmap, with original example sentences and practical study tips.
+- A colorful 30-word picture-matching game, emoji picture cues on vocabulary flashcards, four original panda sticker mascots and a brighter pastel interface with animated sticker cards.
+- A 13-resource book shelf and 12-lesson HSK 1 roadmap, with four vocabulary prompts per lesson, original example sentences, reading / retelling routines and guided writing tasks.
 - 24 guided beginner grammar patterns, with examples, common mistakes and quick checks.
 - Eight original graded stories with Pinyin, English support, vocabulary links and comprehension questions, following a read / understand / retell learning loop.
 - Listening practice with replay and comprehension checks.
 - Speaking studio with a connected ElevenLabs Mandarin tutor agent.
 - Handwriting practice canvas for mouse, touch or stylus; it records drawings but does not score stroke order or recognise finished characters.
-- Sentence builder, mini-games and short original vocabulary exam drills.
+- A sentence builder with 12 original exercises, 20 listening prompts, mini-games, four guided writing tasks and an original 40-question HSK 3.0 Level 1 practice mock (20 listening + 20 reading).
 - Four learning-plan templates: four months, one year, two years and three years.
 - Progress dashboard for six learning skills.
 - Optional Supabase email authentication and manual progress backup / restore.
@@ -36,7 +36,7 @@ The nine-level HSK 3.0 framework is distinct from legacy HSK 2.0. This branch cu
 
 The user-provided SayMei PDFs are used as learning references. Their teaching structures are adapted into new, interactive practice rather than copying complete pages, worksheets or story chapters. The app includes: tone training based on the HSK 1 course and workbook pronunciation sections; 214 radicals with 50 priority entries highlighted; a 12-lesson HSK 1 roadmap; 24 beginner grammar patterns; 198 distinct character cards from the two 100-character component sets; and eight original graded stories inspired by the readers' read-with-Pinyin / read-without-Pinyin / comprehension / retell routine.
 
-The 200-character workbook's two sets contain two overlapping characters, leaving 198 distinct cards. The 27-story anthology (99 chapters), printable worksheets and 40-question paper remain in the uploaded PDFs; the app does not reproduce those full resources. The current HSK exam centre is a short original vocabulary quiz, not the complete printed mock paper. The 1,000 most-common-words book is a frequency-ranked reference; the app's 2,000-word library is HSK-ranked and is not the same frequency list. TOCFL Band A remains a separate Traditional Chinese / Taiwan resource, not merged into the Simplified HSK curriculum.
+The 200-character workbook's two sets contain two overlapping characters, leaving 198 distinct cards. The 27-story anthology (99 chapters) and printable worksheets remain in the uploaded PDFs; the app does not reproduce those full resources. The app now includes a newly written 40-question HSK 3.0 Level 1 practice mock (20 listening + 20 reading), following the broad structure of the separate HSK 1 mock-test PDF without copying its questions. Results are learning feedback, not an official score. The 1,000 most-common-words book is a frequency-ranked reference; the app's 2,000-word library is HSK-ranked and is not the same frequency list. TOCFL Band A remains a separate Traditional Chinese / Taiwan resource, not merged into the Simplified HSK curriculum. The 1,000 most-common-words book is a frequency-ranked reference; the app's 2,000-word library is HSK-ranked and is not the same frequency list. TOCFL Band A remains a separate Traditional Chinese / Taiwan resource, not merged into the Simplified HSK curriculum.
 
 See [data/CHARACTER-PRACTICE-SOURCES.md](data/CHARACTER-PRACTICE-SOURCES.md) and [data/HSK-VOCABULARY-SOURCES.md](data/HSK-VOCABULARY-SOURCES.md) for data scope and attribution. Grammar examples and story passages written for the app are original practice material, not official test content or a score predictor.
 
