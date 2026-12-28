@@ -345,3 +345,108 @@ export function FrequencyWordLibrary({onSpeak,onLearned,learnedIds=[]}:{onSpeak:
     <div className="rounded-2xl border border-sky-100 bg-sky-50 p-4 text-[10px] leading-5 text-sky-900"><b>Source note:</b> The rank and HSK tag are kept from your uploaded frequency book. This is a separate frequency ranking, not the official HSK vocabulary sequence; HSK tags are the source's annotations.</div>
   </div>;
 }
+
+type ReadingItem = {id:string;group:"Signs"|"Messages & micro-stories";title:string;hanzi:string;pinyin:string;english:string;question:string;options:string[];answer:string;explanation:string};
+const readingItems:ReadingItem[] = [
+  {id:"sign-entrance",group:"Signs",title:"Station sign · 入口",hanzi:"入口",pinyin:"rùkǒu",english:"Entrance",question:"Which sign tells you where to enter?",options:["入口","出口","洗手间"],answer:"入口",explanation:"入 means enter and 口 means opening: 入口 is the entrance."},
+  {id:"sign-exit",group:"Signs",title:"Station sign · 出口",hanzi:"出口",pinyin:"chūkǒu",english:"Exit",question:"You want to leave the station. Which sign do you follow?",options:["入口","出口","请进"],answer:"出口",explanation:"出 means go out, so 出口 is the exit."},
+  {id:"sign-restroom",group:"Signs",title:"Door sign · 洗手间",hanzi:"洗手间",pinyin:"xǐshǒujiān",english:"Restroom",question:"What place does this sign name?",options:["Restroom","Library","Bookshop"],answer:"Restroom",explanation:"洗手间 is the common word for restroom."},
+  {id:"sign-push",group:"Signs",title:"Door instruction · 推",hanzi:"推",pinyin:"tuī",english:"Push",question:"The door says 推. What should you do?",options:["Push the door","Pull the door","Knock three times"],answer:"Push the door",explanation:"推 means push; 拉 means pull."},
+  {id:"sign-please",group:"Signs",title:"Polite instruction · 请进",hanzi:"请进",pinyin:"qǐng jìn",english:"Please come in",question:"What does the sign ask you to do?",options:["Please come in","Please wait outside","Do not speak"],answer:"Please come in",explanation:"请 makes the instruction polite; 进 means enter."},
+  {id:"sign-silence",group:"Signs",title:"Library rule · 不要说话",hanzi:"不要说话",pinyin:"bú yào shuōhuà",english:"No talking, please",question:"Which behaviour is not allowed?",options:["Talking","Reading","Writing"],answer:"Talking",explanation:"不要说话 means do not talk."},
+  {id:"sign-direction",group:"Signs",title:"Direction arrow · ← 洗手间",hanzi:"洗手间在左边。",pinyin:"Xǐshǒujiān zài zuǒbian.",english:"The restroom is on the left.",question:"Which direction should you go?",options:["Left","Right","Upstairs"],answer:"Left",explanation:"左边 means the left side."},
+  {id:"sign-floor",group:"Signs",title:"Mall board · 楼层",hanzi:"一楼：商店。二楼：饭店。三楼：书店。",pinyin:"Yī lóu: shāngdiàn. Èr lóu: fàndiàn. Sān lóu: shūdiàn.",english:"First floor: shop. Second floor: restaurant. Third floor: bookshop.",question:"Which floor has the bookshop?",options:["First floor","Second floor","Third floor"],answer:"Third floor",explanation:"三楼 means the third floor."},
+  {id:"micro-push-pull",group:"Messages & micro-stories",title:"Micro-story · Push or pull?",hanzi:"林浩在火车站。他想去洗手间。门上写着“推”。他拉门，门不开。他推门，门开了！",pinyin:"Lín Hào zài huǒchēzhàn. Tā xiǎng qù xǐshǒujiān. Mén shàng xiězhe “tuī”. Tā lā mén, mén bù kāi. Tā tuī mén, mén kāi le!",english:"Lin Hao is at the train station and wants the restroom. The door says “push”. He pulls it, but it does not open. He pushes it, and it opens!",question:"What finally opens the door?",options:["He pushes it","He pulls it","He walks away"],answer:"He pushes it",explanation:"他推门，门开了 means he pushes the door and it opens."},
+  {id:"micro-bookshop",group:"Messages & micro-stories",title:"Micro-story · Which floor?",hanzi:"小雨想买中文书。一楼没有书店。她看到牌子：“书店：三楼”。她去三楼，在右边买了两本书。",pinyin:"Xiǎoyǔ xiǎng mǎi Zhōngwén shū. Yī lóu méiyǒu shūdiàn. Tā kàndào páizi: “Shūdiàn: sān lóu”. Tā qù sān lóu, zài yòubian mǎi le liǎng běn shū.",english:"Xiaoyu wants a Chinese book. There is no bookshop on the first floor. She sees a sign saying third floor, goes upstairs and buys two books on the right.",question:"How many books does Xiaoyu buy?",options:["One","Two","Three"],answer:"Two",explanation:"两本书 means two books."},
+  {id:"message-meeting",group:"Messages & micro-stories",title:"Text message · Meet at the park",hanzi:"小雨：明天下午三点见，好吗？林浩：好！我们在公园入口见。",pinyin:"Xiǎoyǔ: Míngtiān xiàwǔ sān diǎn jiàn, hǎo ma? Lín Hào: Hǎo! Wǒmen zài gōngyuán rùkǒu jiàn.",english:"Xiaoyu: Shall we meet tomorrow at 3 p.m.? Lin Hao: Sure! Let's meet at the park entrance.",question:"Where will they meet?",options:["At the park entrance","At the school gate","At the bookshop"],answer:"At the park entrance",explanation:"公园入口 means the park entrance."},
+  {id:"message-price",group:"Messages & micro-stories",title:"Price tag · A cup of tea",hanzi:"茶：五块。咖啡：十二块。小雨买了一杯茶。",pinyin:"Chá: wǔ kuài. Kāfēi: shí'èr kuài. Xiǎoyǔ mǎi le yì bēi chá.",english:"Tea: 5 yuan. Coffee: 12 yuan. Xiaoyu buys a cup of tea.",question:"How much is the tea?",options:["Five yuan","Twelve yuan","Twenty yuan"],answer:"Five yuan",explanation:"五块 means five yuan."},
+  {id:"micro-rain",group:"Messages & micro-stories",title:"Micro-story · A rainy morning",hanzi:"今天早上下雨。小明没有伞，所以他坐公共汽车去学校。",pinyin:"Jīntiān zǎoshang xiàyǔ. Xiǎomíng méiyǒu sǎn, suǒyǐ tā zuò gōnggòng qìchē qù xuéxiào.",english:"It rains this morning. Xiaoming has no umbrella, so he takes the bus to school.",question:"Why does Xiaoming take the bus?",options:["Because it is raining and he has no umbrella","Because he wants to go shopping","Because he is meeting a friend"],answer:"Because it is raining and he has no umbrella",explanation:"没有伞 means he has no umbrella; 所以 introduces the result."},
+  {id:"message-note",group:"Messages & micro-stories",title:"Short note · At home",hanzi:"妈妈，我今天在家学习。下午我想去图书馆。晚上七点回来。",pinyin:"Māma, wǒ jīntiān zài jiā xuéxí. Xiàwǔ wǒ xiǎng qù túshūguǎn. Wǎnshang qī diǎn huílái.",english:"Mum, I am studying at home today. In the afternoon I want to go to the library. I will come back at seven in the evening.",question:"What time will the writer return?",options:["At five","At seven","At nine"],answer:"At seven",explanation:"晚上七点 means seven in the evening."}
+];
+
+export function ReadingPracticeLab({onSpeak}:{onSpeak:Speak}) {
+  const [group,setGroup]=useState<"All"|"Signs"|"Messages & micro-stories">("All");
+  const [index,setIndex]=useState(0);
+  const [choice,setChoice]=useState<string|null>(null);
+  const [showPin,setShowPin]=useState(true);
+  const [showEnglish,setShowEnglish]=useState(false);
+  const [score,setScore]=useState(0);
+  const [finished,setFinished]=useState(false);
+  const items=useMemo(()=>readingItems.filter(x=>group==="All"||x.group===group),[group]);
+  const q=items[index%Math.max(1,items.length)];
+  function changeGroup(v:"All"|"Signs"|"Messages & micro-stories"){setGroup(v);setIndex(0);setChoice(null);setScore(0);setFinished(false);}
+  function next(){if(index===items.length-1){setFinished(true);return;}setIndex(v=>v+1);setChoice(null);}
+  function restart(){setIndex(0);setChoice(null);setScore(0);setFinished(false);}
+  function answer(v:string){if(choice!==null)return;setChoice(v);if(v===q.answer)setScore(vv=>vv+1);}
+  return <div className="space-y-5">
+    <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#E4F7ED] via-[#E7F3FF] to-[#FFF0E1] p-5 md:p-7"><div className="relative z-10 max-w-2xl"><span className="rounded-full bg-white/85 px-3 py-1 text-[10px] font-black tracking-widest text-emerald-800">HSK 1 READING PRACTICE</span><h2 className="mt-3 text-3xl font-black">Read the signs around you. 🧭</h2><p className="mt-2 text-sm leading-6 text-slate-600">Use the reading workbook's routine: look at the Hanzi first, hide Pinyin on your second read, then answer from memory.</p></div><img src="/stickers/panda-reading.svg" alt="" className="absolute -bottom-4 -right-3 hidden w-44 sm:block"/></section>
+    <div className="flex flex-wrap items-center gap-2">{(["All","Signs","Messages & micro-stories"] as const).map(v=><button key={v} onClick={()=>changeGroup(v)} className={`rounded-full px-4 py-2.5 text-xs font-black ${group===v?"bg-violet-700 text-white":"border bg-white text-slate-600"}`}>{v}</button>)}</div>
+    {finished?<div className="rounded-3xl border border-emerald-100 bg-white p-8 text-center shadow-sm"><div className="text-5xl">📖</div><h3 className="mt-3 text-2xl font-black">Reading round complete!</h3><div className="mt-2 text-4xl font-black text-emerald-700">{score} / {items.length}</div><p className="mt-2 text-xs text-slate-500">Read the missed items again, hide the Pinyin, and try once more.</p><button onClick={restart} className="mt-5 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Read again</button></div>:<div className="mx-auto max-w-3xl rounded-3xl border border-violet-100 bg-white p-5 shadow-sm md:p-7">
+      <div className="flex items-center justify-between text-xs font-black text-slate-400"><span>{q.group.toUpperCase()}</span><span>{index+1} / {items.length}</span></div>
+      <h3 className="mt-3 text-lg font-black">{q.title}</h3>
+      <div className="mt-4 rounded-[26px] bg-gradient-to-br from-[#FFF4E8] to-[#F2ECFF] p-5">
+        <div className="whitespace-pre-line text-2xl font-black leading-relaxed text-slate-900">{q.hanzi}</div>
+        {showPin&&<p className="mt-3 whitespace-pre-line text-xs leading-6 text-violet-700">{q.pinyin}</p>}
+        {showEnglish&&<p className="mt-3 whitespace-pre-line border-t border-white pt-3 text-xs leading-5 text-slate-600">{q.english}</p>}
+        <div className="mt-4 flex flex-wrap gap-2"><button onClick={()=>setShowPin(v=>!v)} className="rounded-lg bg-white px-3 py-2 text-[10px] font-black text-violet-700">{showPin?"Hide Pinyin":"Show Pinyin"}</button><button onClick={()=>setShowEnglish(v=>!v)} className="rounded-lg bg-white px-3 py-2 text-[10px] font-black text-violet-700">{showEnglish?"Hide English":"Reveal English"}</button><button onClick={()=>onSpeak(q.hanzi)} className="rounded-lg bg-white px-3 py-2 text-[10px] font-black text-violet-700">🔊 Listen</button></div>
+      </div>
+      <h4 className="mt-5 text-sm font-black">{q.question}</h4><div className="mt-3 grid gap-2 sm:grid-cols-3">{q.options.map(o=><button key={o} disabled={choice!==null} onClick={()=>answer(o)} className={`rounded-xl border px-3 py-3 text-xs font-bold ${choice===o?(o===q.answer?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-rose-300 bg-rose-50 text-rose-700"):choice!==null&&o===q.answer?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-slate-100 bg-white hover:border-violet-300"}`}>{o}</button>)}</div>
+      {choice!==null&&<div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3"><span className="text-xs font-bold">{choice===q.answer?"Correct! ✨":"Not quite. "+q.explanation}</span><button onClick={next} className="rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-black text-white">Next →</button></div>}
+    </div>}
+  </div>;
+}
+
+type WorksheetQuestion={id:number;part:string;prompt:string;options:string[];answer:string;explanation:string;reading?:string;hanzi?:string;pinyin?:string};
+const worksheetQuestions:WorksheetQuestion[] = [
+ {id:1,part:"Vocabulary",prompt:"What does 今天 mean?",hanzi:"今天",pinyin:"jīntiān",options:["Today","Tomorrow","Yesterday"],answer:"Today",explanation:"今天 means today."},
+ {id:2,part:"Vocabulary",prompt:"Choose the word for “friend”.",hanzi:"朋友",pinyin:"péngyou",options:["朋友","老师","学生"],answer:"朋友",explanation:"朋友 means friend."},
+ {id:3,part:"Vocabulary",prompt:"What does 多少钱 ask?",hanzi:"多少钱",pinyin:"duōshao qián",options:["How much does it cost?","Where is it?","What time is it?"],answer:"How much does it cost?",explanation:"多少钱 is the common way to ask a price."},
+ {id:4,part:"Vocabulary",prompt:"Which character means tea?",hanzi:"茶",pinyin:"chá",options:["水","茶","米"],answer:"茶",explanation:"茶 means tea; 水 means water."},
+ {id:5,part:"Vocabulary",prompt:"Which sign means “entrance”?",hanzi:"入口",pinyin:"rùkǒu",options:["入口","出口","门口"],answer:"入口",explanation:"入口 is the entrance; 出口 is the exit."},
+ {id:6,part:"Vocabulary",prompt:"Choose the phrase “my book”.",options:["我的书","书我的","我书的"],answer:"我的书",explanation:"Use 的 after the possessor: 我的书."},
+ {id:7,part:"Grammar",prompt:"Add the yes/no question particle: 你是学生___？",hanzi:"吗",pinyin:"ma",options:["吗","呢","吧"],answer:"吗",explanation:"吗 turns a statement into a yes/no question."},
+ {id:8,part:"Grammar",prompt:"Choose “I am not a teacher.”",options:["我不是老师。","我不老师。","我没有老师。"],answer:"我不是老师。",explanation:"Put 不 before 是 to negate identity."},
+ {id:9,part:"Grammar",prompt:"Choose “I have one friend.”",options:["我有一个朋友。","我一个朋友有。","我是不朋友。"],answer:"我有一个朋友。",explanation:"有 expresses possession; one uses the measure word 个."},
+ {id:10,part:"Grammar",prompt:"How do you say “I am busy” naturally?",options:["我很忙。","我是忙。","我忙是。"],answer:"我很忙。",explanation:"Adjectives normally do not need 是 before them."},
+ {id:11,part:"Grammar",prompt:"Choose “I read at home today.”",options:["我今天在家看书。","我看书在家今天。","今天我看在家书。"],answer:"我今天在家看书。",explanation:"Time and location normally appear before the main action."},
+ {id:12,part:"Grammar",prompt:"Choose the correct measure word for two books.",options:["两本书","两个书","两书本"],answer:"两本书",explanation:"本 is the measure word for books."},
+ {id:13,part:"Word order",prompt:"Arrange the words into “I study Chinese every day.”",options:["我每天学习中文。","我学习每天中文。","每天我中文学习了。"],answer:"我每天学习中文。",explanation:"The time phrase 每天 comes before the verb 学习."},
+ {id:14,part:"Word order",prompt:"Arrange the words into “She studies at home today.”",options:["她今天在家学习。","她学习今天在家。","今天在家她学习吗。"],answer:"她今天在家学习。",explanation:"今天 and 在家 appear before 学习."},
+ {id:15,part:"Word order",prompt:"Arrange the words into “My phone is on the table.”",options:["我的手机在桌子上。","我的手机桌子在上。","在桌子上我的手机吗。"],answer:"我的手机在桌子上。",explanation:"Place 在 before the location, with 上 after 桌子."},
+ {id:16,part:"Word order",prompt:"Arrange the words into “Tomorrow I go to school.”",options:["我明天去学校。","我去学校明天。","明天学校我去吗。"],answer:"我明天去学校。",explanation:"明天 is placed before the action 去学校."},
+ {id:17,part:"Word order",prompt:"Choose “First I eat, then I go to class.”",options:["我先吃饭，再去上课。","我再吃饭，先去上课。","我吃饭先去再上课。"],answer:"我先吃饭，再去上课。",explanation:"先 introduces the first action and 再 introduces the next one."},
+ {id:18,part:"Word order",prompt:"Choose “Where do you study?”",options:["你在哪儿学习？","哪儿你学习吗？","你学习在哪儿吗？"],answer:"你在哪儿学习？",explanation:"Question words stay in their normal sentence position."},
+ {id:19,part:"Translation",prompt:"Translate “Please come in.”",options:["请进。","请出。","不要进。"],answer:"请进。",explanation:"请进 is a polite invitation to enter."},
+ {id:20,part:"Translation",prompt:"Translate “Where is the restroom?”",options:["洗手间在哪里？","洗手间多少钱？","洗手间是谁？"],answer:"洗手间在哪里？",explanation:"哪里 asks where something is."},
+ {id:21,part:"Translation",prompt:"Translate “How much is this?”",options:["这个多少钱？","这个几点？","这个在哪儿？"],answer:"这个多少钱？",explanation:"多少钱 asks how much something costs."},
+ {id:22,part:"Translation",prompt:"Translate “I want to drink water.”",options:["我想喝水。","我喝想水。","我想吃水。"],answer:"我想喝水。",explanation:"想 comes before the verb; 喝 is used for drinks."},
+ {id:23,part:"Translation",prompt:"Translate “We are going together.”",options:["我们一起去。","我们去一起吗。","一起我们是去。"],answer:"我们一起去。",explanation:"一起 means together."},
+ {id:24,part:"Translation",prompt:"Translate “He is busy today.”",options:["他今天很忙。","他忙今天是。","他今天不忙吗。"],answer:"他今天很忙。",explanation:"今天 gives the time; 很忙 describes him."},
+ {id:25,part:"Mini-reading",prompt:"Read the sign and choose its meaning.",reading:"入口   →   出口",hanzi:"入口",pinyin:"rùkǒu",options:["Entrance","Exit","Restroom"],answer:"Entrance",explanation:"入口 means entrance; 出口 means exit."},
+ {id:26,part:"Mini-reading",prompt:"When will Lin Hao meet Xiaoyu?",reading:"小雨：明天下午三点见。林浩：好！",hanzi:"明天下午三点见。",pinyin:"Míngtiān xiàwǔ sān diǎn jiàn.",options:["Tomorrow at 3 p.m.","Today at 3 p.m.","Tomorrow at 5 p.m."],answer:"Tomorrow at 3 p.m.",explanation:"明天下午三点 means tomorrow at three in the afternoon."},
+ {id:27,part:"Mini-reading",prompt:"How many books does Xiaoyu buy?",reading:"小雨去书店。她买了两本书。",hanzi:"她买了两本书。",pinyin:"Tā mǎi le liǎng běn shū.",options:["One","Two","Three"],answer:"Two",explanation:"两本书 means two books."},
+ {id:28,part:"Mini-reading",prompt:"Where does the father work?",reading:"我爸爸是医生，在医院工作。",hanzi:"我爸爸是医生，在医院工作。",pinyin:"Wǒ bàba shì yīshēng, zài yīyuàn gōngzuò.",options:["At a hospital","At a shop","At a school"],answer:"At a hospital",explanation:"医院 means hospital."},
+ {id:29,part:"Mini-reading",prompt:"Why does Xiaoming take the bus?",reading:"今天下雨。小明没有伞，所以他坐公共汽车。",hanzi:"今天下雨。小明没有伞，所以他坐公共汽车。",pinyin:"Jīntiān xiàyǔ. Xiǎomíng méiyǒu sǎn, suǒyǐ tā zuò gōnggòng qìchē.",options:["It is raining and he has no umbrella","He wants to buy a car","He is going to a football game"],answer:"It is raining and he has no umbrella",explanation:"The note says it is raining and he has no umbrella."},
+ {id:30,part:"Mini-reading",prompt:"What does the note say the student will do at 7 p.m.?",reading:"妈妈，我下午去图书馆。晚上七点回来。",hanzi:"晚上七点回来。",pinyin:"Wǎnshang qī diǎn huílái.",options:["Come back","Go to the library","Eat dinner with a friend"],answer:"Come back",explanation:"回来 means return or come back."}
+];
+
+export function WorksheetPack() {
+  const [index,setIndex]=useState(0);
+  const [choice,setChoice]=useState<string|null>(null);
+  const [score,setScore]=useState(0);
+  const [done,setDone]=useState(false);
+  const q=worksheetQuestions[index];
+  function answer(v:string){if(choice!==null)return;setChoice(v);if(v===q.answer)setScore(s=>s+1);}
+  function next(){if(index===worksheetQuestions.length-1){setDone(true);return;}setIndex(v=>v+1);setChoice(null);}
+  function restart(){setIndex(0);setChoice(null);setScore(0);setDone(false);}
+  return <div className="space-y-5">
+    <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#FFF0E3] via-[#F4ECFF] to-[#DFF5EE] p-5 md:p-7"><div className="relative z-10 max-w-2xl"><span className="rounded-full bg-white/85 px-3 py-1 text-[10px] font-black tracking-widest text-orange-800">HSK 1 WORKBOOK · 30 PRACTICE TASKS</span><h2 className="mt-3 text-3xl font-black">Little exercises, steady progress. 🧩</h2><p className="mt-2 text-sm leading-6 text-slate-600">A new set of original practice inspired by the workbook's matching, gap-fill, word-order, translation and short-reading sections.</p></div><img src="/stickers/panda-teacher.svg" alt="" className="absolute -bottom-4 -right-3 hidden w-44 sm:block"/></section>
+    {done?<div className="rounded-3xl border border-emerald-100 bg-white p-8 text-center"><div className="text-5xl">🏆</div><h3 className="mt-3 text-2xl font-black">Worksheet pack complete!</h3><div className="mt-2 text-4xl font-black text-violet-700">{score} / {worksheetQuestions.length}</div><p className="mt-2 text-xs text-slate-500">Review any mistakes, then repeat the pack when you are ready.</p><button onClick={restart} className="mt-5 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Try again</button></div>:<div className="mx-auto max-w-3xl rounded-3xl border border-violet-100 bg-white p-5 shadow-sm md:p-7">
+      <div className="flex items-center justify-between gap-3"><span className="rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-black text-violet-700">{q.part}</span><span className="text-xs font-black text-slate-400">TASK {index+1} / {worksheetQuestions.length}</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-violet-500" style={{width:((index+1)/worksheetQuestions.length*100)+"%"}}/></div>
+      {q.reading&&<div className="mt-5 rounded-2xl bg-gradient-to-br from-[#FFF4E7] to-[#F0EBFF] p-5"><p className="whitespace-pre-line text-lg font-black leading-7 text-slate-900">{q.reading}</p>{q.pinyin&&<p className="mt-2 text-xs leading-5 text-violet-700">{q.pinyin}</p>}</div>}
+      <h3 className="mt-6 text-lg font-black">{q.prompt}</h3>{q.hanzi&&<div className="mt-4 rounded-2xl bg-violet-50 p-5 text-center"><div className="text-4xl font-black">{q.hanzi}</div>{q.pinyin&&<div className="mt-1 text-xs font-bold text-violet-700">{q.pinyin}</div>}</div>}
+      <div className="mt-5 grid gap-2 sm:grid-cols-2">{q.options.map((o,i)=><button key={o} disabled={choice!==null} onClick={()=>answer(o)} className={`rounded-xl border p-4 text-left text-sm font-bold ${choice===o?(o===q.answer?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-rose-300 bg-rose-50 text-rose-800"):choice!==null&&o===q.answer?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-slate-100 bg-white hover:border-violet-300"}`}><span className="mr-2 text-[10px] text-slate-400">{String.fromCharCode(65+i)}</span>{o}</button>)}</div>
+      {choice!==null&&<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-4"><div><b className={choice===q.answer?"text-emerald-700":"text-rose-700"}>{choice===q.answer?"Correct! ✨":"Not quite."}</b><p className="mt-1 text-xs leading-5 text-slate-600">{q.explanation}</p></div><button onClick={next} className="rounded-xl bg-slate-900 px-4 py-3 text-xs font-black text-white">{index===worksheetQuestions.length-1?"See result":"Next task →"}</button></div>}
+    </div>}
+  </div>;
+}
