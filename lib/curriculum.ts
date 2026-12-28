@@ -1,0 +1,140 @@
+export type LearningBand = 1 | 2 | 3 | 4;
+export type ExampleSentence = { hanzi: string; pinyin: string; english: string };
+export type VocabularyWord = {
+  id: string;
+  hanzi: string;
+  pinyin: string;
+  meaning: string;
+  arabic: string;
+  partOfSpeech: string;
+  band: LearningBand;
+  topic: string;
+  note: string;
+  examples: ExampleSentence[];
+  related?: string[];
+};
+
+export const vocabulary: VocabularyWord[] = [
+  {id:"nihao",hanzi:"你好",pinyin:"nǐ hǎo",meaning:"hello; hi",arabic:"مرحباً",partOfSpeech:"greeting",band:1,topic:"Greetings",note:"A friendly everyday greeting.",examples:[{hanzi:"你好！我叫安娜。",pinyin:"Nǐ hǎo! Wǒ jiào Ānnà.",english:"Hello! My name is Anna."}],related:["再见","谢谢"]},
+  {id:"zaijian",hanzi:"再见",pinyin:"zàijiàn",meaning:"goodbye; see you again",arabic:"إلى اللقاء",partOfSpeech:"greeting",band:1,topic:"Greetings",note:"A common way to say goodbye.",examples:[{hanzi:"明天见，再见！",pinyin:"Míngtiān jiàn, zàijiàn!",english:"See you tomorrow. Goodbye!"}]},
+  {id:"xiexie",hanzi:"谢谢",pinyin:"xièxie",meaning:"thank you",arabic:"شكراً",partOfSpeech:"verb",band:1,topic:"Greetings",note:"Often followed by a person or reason.",examples:[{hanzi:"谢谢你的帮助。",pinyin:"Xièxie nǐ de bāngzhù.",english:"Thank you for your help."}]},
+  {id:"duibuqi",hanzi:"对不起",pinyin:"duìbuqǐ",meaning:"sorry; excuse me",arabic:"آسف؛ عذراً",partOfSpeech:"phrase",band:1,topic:"Greetings",note:"Use it to apologize or get someone's attention politely.",examples:[{hanzi:"对不起，我来晚了。",pinyin:"Duìbuqǐ, wǒ lái wǎn le.",english:"Sorry, I arrived late."}]},
+  {id:"wo",hanzi:"我",pinyin:"wǒ",meaning:"I; me",arabic:"أنا",partOfSpeech:"pronoun",band:1,topic:"People",note:"The first-person singular pronoun.",examples:[{hanzi:"我是学生。",pinyin:"Wǒ shì xuésheng.",english:"I am a student."}]},
+  {id:"ni",hanzi:"你",pinyin:"nǐ",meaning:"you",arabic:"أنت",partOfSpeech:"pronoun",band:1,topic:"People",note:"Informal singular 'you'.",examples:[{hanzi:"你是老师吗？",pinyin:"Nǐ shì lǎoshī ma?",english:"Are you a teacher?"}]},
+  {id:"ta",hanzi:"他",pinyin:"tā",meaning:"he; him",arabic:"هو",partOfSpeech:"pronoun",band:1,topic:"People",note:"Spoken tā is also used for 她; the written character distinguishes gender.",examples:[{hanzi:"他是我的朋友。",pinyin:"Tā shì wǒ de péngyou.",english:"He is my friend."}]},
+  {id:"women",hanzi:"我们",pinyin:"wǒmen",meaning:"we; us",arabic:"نحن",partOfSpeech:"pronoun",band:1,topic:"People",note:"Add 们 to many people nouns and pronouns.",examples:[{hanzi:"我们一起学习。",pinyin:"Wǒmen yìqǐ xuéxí.",english:"We study together."}]},
+  {id:"xuesheng",hanzi:"学生",pinyin:"xuésheng",meaning:"student",arabic:"طالب",partOfSpeech:"noun",band:1,topic:"University",note:"A learner at a school or university.",examples:[{hanzi:"我是大学生。",pinyin:"Wǒ shì dàxuéshēng.",english:"I am a university student."}]},
+  {id:"laoshi",hanzi:"老师",pinyin:"lǎoshī",meaning:"teacher",arabic:"أستاذ؛ معلم",partOfSpeech:"noun",band:1,topic:"University",note:"A respectful everyday word for teacher.",examples:[{hanzi:"她是我的中文老师。",pinyin:"Tā shì wǒ de Zhōngwén lǎoshī.",english:"She is my Chinese teacher."}]},
+  {id:"xuexiao",hanzi:"学校",pinyin:"xuéxiào",meaning:"school",arabic:"مدرسة",partOfSpeech:"noun",band:1,topic:"Places",note:"A school or educational institution.",examples:[{hanzi:"我今天去学校。",pinyin:"Wǒ jīntiān qù xuéxiào.",english:"I am going to school today."}]},
+  {id:"zhongguo",hanzi:"中国",pinyin:"Zhōngguó",meaning:"China",arabic:"الصين",partOfSpeech:"proper noun",band:1,topic:"Places",note:"The country name.",examples:[{hanzi:"我住在中国。",pinyin:"Wǒ zhù zài Zhōngguó.",english:"I live in China."}]},
+  {id:"pengyou",hanzi:"朋友",pinyin:"péngyou",meaning:"friend",arabic:"صديق",partOfSpeech:"noun",band:1,topic:"People",note:"A friend; commonly used with 我的.",examples:[{hanzi:"他是我的朋友。",pinyin:"Tā shì wǒ de péngyou.",english:"He is my friend."}]},
+  {id:"shi",hanzi:"是",pinyin:"shì",meaning:"to be; am; is; are",arabic:"يكون",partOfSpeech:"verb",band:1,topic:"Core verbs",note:"Connects a subject to a noun or identity. It is not normally used before adjectives.",examples:[{hanzi:"我是摩洛哥人。",pinyin:"Wǒ shì Móluògē rén.",english:"I am Moroccan."}]},
+  {id:"bu",hanzi:"不",pinyin:"bù",meaning:"not; no",arabic:"لا؛ ليس",partOfSpeech:"adverb",band:1,topic:"Core words",note:"Usually appears before the verb or adjective being negated. It is pronounced bú before a fourth tone.",examples:[{hanzi:"我不是老师。",pinyin:"Wǒ bú shì lǎoshī.",english:"I am not a teacher."}]},
+  {id:"you",hanzi:"有",pinyin:"yǒu",meaning:"to have; there is",arabic:"لديه؛ يوجد",partOfSpeech:"verb",band:1,topic:"Core verbs",note:"Expresses possession or existence.",examples:[{hanzi:"我有一个中国朋友。",pinyin:"Wǒ yǒu yí ge Zhōngguó péngyou.",english:"I have a Chinese friend."}]},
+  {id:"zai",hanzi:"在",pinyin:"zài",meaning:"at; in; to be located",arabic:"في؛ يوجد في",partOfSpeech:"preposition / verb",band:1,topic:"Places",note:"Often introduces a location.",examples:[{hanzi:"我在图书馆学习。",pinyin:"Wǒ zài túshūguǎn xuéxí.",english:"I study in the library."}]},
+  {id:"jintian",hanzi:"今天",pinyin:"jīntiān",meaning:"today",arabic:"اليوم",partOfSpeech:"time word",band:1,topic:"Time",note:"Time words commonly appear before the verb.",examples:[{hanzi:"今天我很忙。",pinyin:"Jīntiān wǒ hěn máng.",english:"I am busy today."}]},
+  {id:"mingtian",hanzi:"明天",pinyin:"míngtiān",meaning:"tomorrow",arabic:"غداً",partOfSpeech:"time word",band:1,topic:"Time",note:"Useful for making plans.",examples:[{hanzi:"我们明天见。",pinyin:"Wǒmen míngtiān jiàn.",english:"See you tomorrow."}]},
+  {id:"shenme",hanzi:"什么",pinyin:"shénme",meaning:"what",arabic:"ماذا؛ ما",partOfSpeech:"question word",band:1,topic:"Questions",note:"Usually stays in the position where the answer would appear.",examples:[{hanzi:"你想吃什么？",pinyin:"Nǐ xiǎng chī shénme?",english:"What would you like to eat?"}]},
+  {id:"shui",hanzi:"水",pinyin:"shuǐ",meaning:"water",arabic:"ماء",partOfSpeech:"noun",band:1,topic:"Food",note:"A basic drink word.",examples:[{hanzi:"我想喝水。",pinyin:"Wǒ xiǎng hē shuǐ.",english:"I want to drink water."}]},
+  {id:"chi",hanzi:"吃",pinyin:"chī",meaning:"to eat",arabic:"يأكل",partOfSpeech:"verb",band:1,topic:"Food",note:"Often followed by the food being eaten.",examples:[{hanzi:"你想吃米饭吗？",pinyin:"Nǐ xiǎng chī mǐfàn ma?",english:"Would you like to eat rice?"}]},
+  {id:"he",hanzi:"喝",pinyin:"hē",meaning:"to drink",arabic:"يشرب",partOfSpeech:"verb",band:1,topic:"Food",note:"Used with water, tea, coffee and other drinks.",examples:[{hanzi:"我喝茶。",pinyin:"Wǒ hē chá.",english:"I drink tea."}]},
+  {id:"kan",hanzi:"看",pinyin:"kàn",meaning:"to look; to watch; to read",arabic:"ينظر؛ يشاهد؛ يقرأ",partOfSpeech:"verb",band:1,topic:"Daily life",note:"Meaning depends on the object: 看书 read a book; 看电影 watch a film.",examples:[{hanzi:"我晚上看书。",pinyin:"Wǒ wǎnshang kàn shū.",english:"I read in the evening."}]},
+  {id:"qu",hanzi:"去",pinyin:"qù",meaning:"to go",arabic:"يذهب",partOfSpeech:"verb",band:1,topic:"Movement",note:"Movement away from the speaker's current position.",examples:[{hanzi:"我去超市。",pinyin:"Wǒ qù chāoshì.",english:"I am going to the supermarket."}]},
+  {id:"lai",hanzi:"来",pinyin:"lái",meaning:"to come",arabic:"يأتي",partOfSpeech:"verb",band:1,topic:"Movement",note:"Movement toward the speaker or reference point.",examples:[{hanzi:"你明天来吗？",pinyin:"Nǐ míngtiān lái ma?",english:"Are you coming tomorrow?"}]},
+  {id:"xuexi",hanzi:"学习",pinyin:"xuéxí",meaning:"to study; to learn",arabic:"يدرس؛ يتعلم",partOfSpeech:"verb",band:2,topic:"University",note:"Can describe learning a subject or studying in general.",examples:[{hanzi:"我每天学习中文。",pinyin:"Wǒ měitiān xuéxí Zhōngwén.",english:"I study Chinese every day."}]},
+  {id:"gongzuo",hanzi:"工作",pinyin:"gōngzuò",meaning:"work; to work",arabic:"عمل؛ يعمل",partOfSpeech:"noun / verb",band:2,topic:"Work",note:"Can be a noun or a verb.",examples:[{hanzi:"我哥哥在北京工作。",pinyin:"Wǒ gēge zài Běijīng gōngzuò.",english:"My older brother works in Beijing."}]},
+  {id:"yinqi",hanzi:"因为",pinyin:"yīnwèi",meaning:"because",arabic:"لأن",partOfSpeech:"conjunction",band:2,topic:"Connectors",note:"Often pairs with 所以 in a reason-result sentence.",examples:[{hanzi:"因为下雨，所以我坐车。",pinyin:"Yīnwèi xiàyǔ, suǒyǐ wǒ zuò chē.",english:"Because it is raining, I take a vehicle."}]},
+  {id:"suoyi",hanzi:"所以",pinyin:"suǒyǐ",meaning:"so; therefore",arabic:"لذلك",partOfSpeech:"conjunction",band:2,topic:"Connectors",note:"Introduces a result or consequence.",examples:[{hanzi:"我很累，所以想休息。",pinyin:"Wǒ hěn lèi, suǒyǐ xiǎng xiūxi.",english:"I am tired, so I want to rest."}]},
+  {id:"danshi",hanzi:"但是",pinyin:"dànshì",meaning:"but; however",arabic:"لكن",partOfSpeech:"conjunction",band:2,topic:"Connectors",note:"Connects contrasting ideas.",examples:[{hanzi:"我喜欢咖啡，但是今天想喝茶。",pinyin:"Wǒ xǐhuan kāfēi, dànshì jīntiān xiǎng hē chá.",english:"I like coffee, but today I want tea."}]},
+  {id:"bangzhu",hanzi:"帮助",pinyin:"bāngzhù",meaning:"to help; help",arabic:"يساعد؛ مساعدة",partOfSpeech:"verb / noun",band:2,topic:"People",note:"Can be used as a verb or noun.",examples:[{hanzi:"谢谢你帮助我。",pinyin:"Xièxie nǐ bāngzhù wǒ.",english:"Thank you for helping me."}]},
+  {id:"yiding",hanzi:"已经",pinyin:"yǐjīng",meaning:"already",arabic:"بالفعل؛ مسبقاً",partOfSpeech:"adverb",band:2,topic:"Time",note:"Often appears before the verb; 了 may follow the verb or phrase.",examples:[{hanzi:"我已经吃饭了。",pinyin:"Wǒ yǐjīng chīfàn le.",english:"I have already eaten."}]},
+  {id:"yongyuan",hanzi:"比较",pinyin:"bǐjiào",meaning:"relatively; comparatively",arabic:"نسبياً؛ إلى حد ما",partOfSpeech:"adverb",band:2,topic:"Descriptions",note:"Softens or qualifies an adjective: 比较好 relatively good.",examples:[{hanzi:"这家店比较便宜。",pinyin:"Zhè jiā diàn bǐjiào piányi.",english:"This shop is relatively inexpensive."}]},
+  {id:"jue",hanzi:"觉得",pinyin:"juéde",meaning:"to feel; to think; to find",arabic:"يعتقد؛ يشعر",partOfSpeech:"verb",band:2,topic:"Opinions",note:"Introduces a personal impression or opinion.",examples:[{hanzi:"我觉得中文很有意思。",pinyin:"Wǒ juéde Zhōngwén hěn yǒuyìsi.",english:"I think Chinese is interesting."}]},
+  {id:"yizhi",hanzi:"一起",pinyin:"yìqǐ",meaning:"together",arabic:"معاً",partOfSpeech:"adverb",band:2,topic:"People",note:"Often appears before the verb.",examples:[{hanzi:"我们一起去吃饭吧。",pinyin:"Wǒmen yìqǐ qù chīfàn ba.",english:"Let's go eat together."}]},
+  {id:"jiejue",hanzi:"解决",pinyin:"jiějué",meaning:"to solve; to resolve",arabic:"يحل؛ يعالج",partOfSpeech:"verb",band:3,topic:"Study & work",note:"Used for problems, questions and practical difficulties.",examples:[{hanzi:"我们需要解决这个问题。",pinyin:"Wǒmen xūyào jiějué zhège wèntí.",english:"We need to solve this problem."}]},
+  {id:"xuyao",hanzi:"需要",pinyin:"xūyào",meaning:"to need; need",arabic:"يحتاج؛ حاجة",partOfSpeech:"verb / noun",band:3,topic:"Study & work",note:"Can be followed by a noun or an action.",examples:[{hanzi:"我需要一点时间。",pinyin:"Wǒ xūyào yìdiǎn shíjiān.",english:"I need a little time."}]},
+  {id:"jihua",hanzi:"计划",pinyin:"jìhuà",meaning:"plan; to plan",arabic:"خطة؛ يخطط",partOfSpeech:"noun / verb",band:3,topic:"Study & work",note:"Useful for study schedules and future intentions.",examples:[{hanzi:"我计划明年参加考试。",pinyin:"Wǒ jìhuà míngnián cānjiā kǎoshì.",english:"I plan to take the exam next year."}]},
+  {id:"jingyan",hanzi:"经验",pinyin:"jīngyàn",meaning:"experience",arabic:"خبرة؛ تجربة",partOfSpeech:"noun",band:3,topic:"Study & work",note:"Often used for practical or professional experience.",examples:[{hanzi:"她有很多教学经验。",pinyin:"Tā yǒu hěn duō jiàoxué jīngyàn.",english:"She has a lot of teaching experience."}]},
+  {id:"yingxiang",hanzi:"影响",pinyin:"yǐngxiǎng",meaning:"to influence; influence; effect",arabic:"يؤثر؛ تأثير",partOfSpeech:"verb / noun",band:3,topic:"Abstract ideas",note:"Can describe an effect on people, plans or outcomes.",examples:[{hanzi:"睡眠会影响学习。",pinyin:"Shuìmián huì yǐngxiǎng xuéxí.",english:"Sleep can affect learning."}]},
+  {id:"wenhua",hanzi:"文化",pinyin:"wénhuà",meaning:"culture",arabic:"ثقافة",partOfSpeech:"noun",band:3,topic:"Culture",note:"Used for traditions, arts and shared ways of life.",examples:[{hanzi:"我对中国文化很感兴趣。",pinyin:"Wǒ duì Zhōngguó wénhuà hěn gǎn xìngqù.",english:"I am very interested in Chinese culture."}]},
+  {id:"jihui",hanzi:"机会",pinyin:"jīhuì",meaning:"opportunity; chance",arabic:"فرصة",partOfSpeech:"noun",band:3,topic:"Abstract ideas",note:"Common phrases include 有机会 and 一个机会.",examples:[{hanzi:"这是一个很好的机会。",pinyin:"Zhè shì yí ge hěn hǎo de jīhuì.",english:"This is a very good opportunity."}]},
+  {id:"tigao",hanzi:"提高",pinyin:"tígāo",meaning:"to improve; to raise",arabic:"يحسن؛ يرفع",partOfSpeech:"verb",band:4,topic:"Study & work",note:"Used with levels, ability, efficiency and quality.",examples:[{hanzi:"我想提高我的口语水平。",pinyin:"Wǒ xiǎng tígāo wǒ de kǒuyǔ shuǐpíng.",english:"I want to improve my speaking level."}]},
+  {id:"shiying",hanzi:"适应",pinyin:"shìyìng",meaning:"to adapt; to adjust to",arabic:"يتأقلم؛ يتكيف",partOfSpeech:"verb",band:4,topic:"Daily life",note:"Often followed by a new environment, routine or situation.",examples:[{hanzi:"我正在适应新的生活。",pinyin:"Wǒ zhèngzài shìyìng xīn de shēnghuó.",english:"I am adapting to a new life."}]},
+  {id:"jiaoliu",hanzi:"交流",pinyin:"jiāoliú",meaning:"to communicate; exchange",arabic:"يتواصل؛ تبادل",partOfSpeech:"verb / noun",band:4,topic:"Communication",note:"Used for exchanging ideas, information or feelings.",examples:[{hanzi:"我们用中文交流。",pinyin:"Wǒmen yòng Zhōngwén jiāoliú.",english:"We communicate in Chinese."}]},
+  {id:"fuzhe",hanzi:"负责",pinyin:"fùzé",meaning:"to be responsible for",arabic:"مسؤول عن",partOfSpeech:"verb / adjective",band:4,topic:"Work",note:"Often followed by the task or area someone is responsible for.",examples:[{hanzi:"她负责这个项目。",pinyin:"Tā fùzé zhège xiàngmù.",english:"She is responsible for this project."}]},
+  {id:"jixu",hanzi:"继续",pinyin:"jìxù",meaning:"to continue",arabic:"يواصل؛ يستمر",partOfSpeech:"verb",band:4,topic:"Study & work",note:"Usually followed by an action.",examples:[{hanzi:"休息以后，我们继续学习。",pinyin:"Xiūxi yǐhòu, wǒmen jìxù xuéxí.",english:"After resting, we continue studying."}]}
+];
+
+export type StorySentence = { hanzi: string; pinyin: string; english: string };
+export type Story = { id: string; title: string; band: LearningBand; topic: string; summary: string; sentences: StorySentence[]; vocabularyIds: string[]; question: string; choices: string[]; answer: string; explanation: string };
+export const stories: Story[] = [
+  {id:"first-day",title:"A new student in Changsha",band:1,topic:"University life",summary:"Meet a new classmate and introduce yourself.",sentences:[
+    {hanzi:"你好！我叫安娜。",pinyin:"Nǐ hǎo! Wǒ jiào Ānnà.",english:"Hello! My name is Anna."},
+    {hanzi:"我是大学生，今天去学校。",pinyin:"Wǒ shì dàxuéshēng, jīntiān qù xuéxiào.",english:"I am a university student. Today I am going to school."},
+    {hanzi:"我有一个中国朋友，他叫小明。",pinyin:"Wǒ yǒu yí ge Zhōngguó péngyou, tā jiào Xiǎomíng.",english:"I have a Chinese friend. His name is Xiaoming."},
+    {hanzi:"我们一起学习中文。",pinyin:"Wǒmen yìqǐ xuéxí Zhōngwén.",english:"We study Chinese together."}
+  ],vocabularyIds:["nihao","wo","xuesheng","xuexiao","zhongguo","pengyou","women","xuexi"],question:"Where does Anna go today?",choices:["To the supermarket","To school","To the airport"],answer:"To school",explanation:"She says 今天去学校 — today she is going to school."},
+  {id:"tea-shop",title:"Ordering tea",band:1,topic:"Food & cafés",summary:"Order a drink and practise polite expressions.",sentences:[
+    {hanzi:"服务员，你好！",pinyin:"Fúwùyuán, nǐ hǎo!",english:"Hello, server!"},
+    {hanzi:"我想喝茶，也想要水。",pinyin:"Wǒ xiǎng hē chá, yě xiǎng yào shuǐ.",english:"I would like tea, and I would also like water."},
+    {hanzi:"好的，请等一下。",pinyin:"Hǎo de, qǐng děng yíxià.",english:"All right. Please wait a moment."},
+    {hanzi:"谢谢！",pinyin:"Xièxie!",english:"Thank you!"}
+  ],vocabularyIds:["nihao","he","shui","xiexie"],question:"What two drinks does the customer ask for?",choices:["Coffee and milk","Tea and water","Juice and water"],answer:"Tea and water",explanation:"The sentence says 喝茶 and 要水 — drink tea and have water."},
+  {id:"study-plan",title:"A study plan",band:2,topic:"Study habits",summary:"Explain a reason and make a simple plan.",sentences:[
+    {hanzi:"我每天学习中文。",pinyin:"Wǒ měitiān xuéxí Zhōngwén.",english:"I study Chinese every day."},
+    {hanzi:"因为我想和中国朋友交流，所以我练习口语。",pinyin:"Yīnwèi wǒ xiǎng hé Zhōngguó péngyou jiāoliú, suǒyǐ wǒ liànxí kǒuyǔ.",english:"Because I want to communicate with Chinese friends, I practise speaking."},
+    {hanzi:"我计划每天学习一个小时。",pinyin:"Wǒ jìhuà měitiān xuéxí yí ge xiǎoshí.",english:"I plan to study for one hour every day."}
+  ],vocabularyIds:["xuexi","zhongguo","pengyou","jihua","xuexiao"],question:"Why does the learner practise speaking?",choices:["To communicate with Chinese friends","To find a new school","To buy a book"],answer:"To communicate with Chinese friends",explanation:"Because the learner wants to communicate with Chinese friends."},
+  {id:"problem-solving",title:"A problem at the library",band:3,topic:"Study & work",summary:"Explain a problem and ask for help.",sentences:[
+    {hanzi:"我需要帮助，因为电脑不能用了。",pinyin:"Wǒ xūyào bāngzhù, yīnwèi diànnǎo bù néng yòng le.",english:"I need help because the computer no longer works."},
+    {hanzi:"我们先检查一下，然后解决这个问题。",pinyin:"Wǒmen xiān jiǎnchá yíxià, ránhòu jiějué zhège wèntí.",english:"Let's check it first, then solve this problem."},
+    {hanzi:"谢谢你，我会继续学习。",pinyin:"Xièxie nǐ, wǒ huì jìxù xuéxí.",english:"Thank you. I will continue studying."}
+  ],vocabularyIds:["xuyao","bangzhu","jiejue","xuexi","xiexie"],question:"What is wrong?",choices:["The computer does not work","The library is closed","The learner lost a book"],answer:"The computer does not work",explanation:"电脑不能用了 means the computer cannot be used / no longer works."},
+  {id:"first-job",title:"Talking about experience",band:4,topic:"Work",summary:"Describe skills and responsibilities in a work context.",sentences:[
+    {hanzi:"我有一些教学经验。",pinyin:"Wǒ yǒu yìxiē jiàoxué jīngyàn.",english:"I have some teaching experience."},
+    {hanzi:"我负责准备课程，也和学生交流。",pinyin:"Wǒ fùzé zhǔnbèi kèchéng, yě hé xuésheng jiāoliú.",english:"I am responsible for preparing lessons and communicating with students."},
+    {hanzi:"我希望继续提高自己的中文水平。",pinyin:"Wǒ xīwàng jìxù tígāo zìjǐ de Zhōngwén shuǐpíng.",english:"I hope to continue improving my Chinese level."}
+  ],vocabularyIds:["jingyan","fuzhe","jiaoliu","jixu","tigao","xuesheng"],question:"What is the speaker responsible for?",choices:["Preparing lessons and communicating with students","Managing a restaurant","Driving a bus"],answer:"Preparing lessons and communicating with students",explanation:"负责准备课程，也和学生交流 states the two responsibilities."}
+];
+
+export type GrammarLesson = { id: string; title: string; band: LearningBand; structure: string; explanation: string; example: string; pinyin: string; english: string; mistake: string; check: string; options: string[]; answer: string };
+export const grammarLessons: GrammarLesson[] = [
+  {id:"svo",title:"Basic word order: Subject + Verb + Object",band:1,structure:"Subject + Verb + Object",explanation:"A basic Mandarin sentence often puts the subject first, then the verb, then the object.",example:"我学习中文。",pinyin:"Wǒ xuéxí Zhōngwén.",english:"I study Chinese.",mistake:"Do not copy English word order blindly when adding time or location phrases.",check:"Choose the natural order for 'I drink tea.'",options:["我喝茶。","喝我茶。","茶我喝是。"],answer:"我喝茶。"},
+  {id:"shi",title:"是 — identity and classification",band:1,structure:"A + 是 + noun",explanation:"Use 是 to connect a person or thing with a noun or identity. Do not normally put 是 directly before an adjective.",example:"我是学生。",pinyin:"Wǒ shì xuésheng.",english:"I am a student.",mistake:"Avoid 我是很忙 for 'I am busy'; say 我很忙.",check:"Complete: 我___老师。",options:["是","在","有"],answer:"是"},
+  {id:"bu",title:"不 — present and general negation",band:1,structure:"Subject + 不 + Verb / Adjective",explanation:"Place 不 before the verb or adjective you want to negate. Before a fourth-tone syllable, 不 is commonly pronounced bú.",example:"我不是老师。",pinyin:"Wǒ bú shì lǎoshī.",english:"I am not a teacher.",mistake:"不 is not the normal negation for a completed past action; 没 is often used there.",check:"Choose 'I do not drink coffee.'",options:["我不喝咖啡。","我喝不咖啡。","我没是咖啡。"],answer:"我不喝咖啡。"},
+  {id:"ma",title:"吗 — yes/no questions",band:1,structure:"Statement + 吗？",explanation:"Add 吗 at the end of a statement to create a yes/no question. Keep the statement's word order.",example:"你是学生吗？",pinyin:"Nǐ shì xuésheng ma?",english:"Are you a student?",mistake:"Do not add English-style do/does auxiliaries.",check:"Which one asks 'Are you busy?'",options:["你忙吗？","吗你忙？","你什么忙？"],answer:"你忙吗？"},
+  {id:"time",title:"Time words in a sentence",band:1,structure:"Subject + Time + Verb + Object",explanation:"A time word commonly appears after the subject and before the verb. It may also appear at the beginning of the sentence.",example:"我今天学习中文。",pinyin:"Wǒ jīntiān xuéxí Zhōngwén.",english:"I study Chinese today.",mistake:"Avoid placing the time word randomly at the end.",check:"Choose 'I go to school tomorrow.'",options:["我明天去学校。","我去明天学校。","明天学校我去是。"],answer:"我明天去学校。"},
+  {id:"de",title:"的 — possession and description",band:2,structure:"A + 的 + B",explanation:"的 often links a possessor or description to a noun. In some close relationships, it can be omitted.",example:"这是我的书。",pinyin:"Zhè shì wǒ de shū.",english:"This is my book.",mistake:"Do not add 的 automatically after every pronoun in fixed family terms.",check:"Choose 'my friend'.",options:["我的朋友","我朋友的","朋友我"],answer:"我的朋友"},
+  {id:"yinwei-suoyi",title:"因为…所以… — reason and result",band:2,structure:"因为 + reason，所以 + result",explanation:"Use 因为 to introduce a reason and 所以 to introduce the result. In short sentences, one connector may sometimes be omitted.",example:"因为下雨，所以我坐车。",pinyin:"Yīnwèi xiàyǔ, suǒyǐ wǒ zuò chē.",english:"Because it is raining, I take a vehicle.",mistake:"Keep the reason before the result.",check:"Which pair means 'because...so...'? ",options:["因为…所以…","虽然…但是…","先…再…"],answer:"因为…所以…"},
+  {id:"le",title:"了 — change or completed action",band:2,structure:"Verb + 了 / Situation + 了",explanation:"了 has several uses. It can mark a completed event or signal a new situation. Learn each pattern through context.",example:"我吃饭了。",pinyin:"Wǒ chīfàn le.",english:"I have eaten / I ate.",mistake:"了 is not simply a universal past-tense marker.",check:"Which sentence can mean 'It has started raining.'",options:["下雨了。","不下雨。","雨下吗？"],answer:"下雨了。"},
+  {id:"bi",title:"比 — comparisons",band:3,structure:"A + 比 + B + adjective",explanation:"Use 比 to compare two things. The adjective follows the comparison phrase.",example:"今天比昨天冷。",pinyin:"Jīntiān bǐ zuótiān lěng.",english:"Today is colder than yesterday.",mistake:"Do not normally add 很 before the adjective in a simple 比 comparison.",check:"Choose 'Tea is cheaper than coffee.'",options:["茶比咖啡便宜。","茶很比咖啡便宜。","茶便宜比咖啡。"],answer:"茶比咖啡便宜。"},
+  {id:"guo",title:"过 — past experience",band:3,structure:"Verb + 过",explanation:"过 can express that someone has had an experience at least once. It focuses on experience rather than a specific completed event.",example:"我去过北京。",pinyin:"Wǒ qù guo Běijīng.",english:"I have been to Beijing.",mistake:"Do not confuse the experience marker 过 with a simple time reference.",check:"Which means 'I have eaten hotpot before.'",options:["我吃过火锅。","我吃火锅吗。","我不吃火锅。"],answer:"我吃过火锅。"},
+  {id:"zai-progressive",title:"正在 — action in progress",band:3,structure:"正在 + Verb (+ 呢)",explanation:"正在 marks an action that is happening now. It often appears before the verb.",example:"我正在学习。",pinyin:"Wǒ zhèngzài xuéxí.",english:"I am studying right now.",mistake:"Do not use 正在 for every English present-tense sentence; it emphasizes an action in progress.",check:"Choose 'She is reading now.'",options:["她正在看书。","她昨天看书。","她看书过。"],answer:"她正在看书。"},
+  {id:"suiran-danshi",title:"虽然…但是… — contrast",band:4,structure:"虽然 + situation，但是 + contrast",explanation:"Use this pair to show that the second idea contrasts with or is unexpected after the first.",example:"虽然很忙，但是我每天练习。",pinyin:"Suīrán hěn máng, dànshì wǒ měitiān liànxí.",english:"Although I am busy, I practise every day.",mistake:"Make sure the second clause really contrasts with the first.",check:"Which pair means 'although...however...'?",options:["虽然…但是…","因为…所以…","如果…就…"],answer:"虽然…但是…"}
+];
+
+export const listeningQuestions = [
+  {id:"l1",prompt:"Listen: 你好，我叫小明。",audio:"你好，我叫小明。",question:"What is the speaker doing?",options:["Introducing himself","Ordering food","Saying goodbye"],answer:"Introducing himself",explanation:"我叫小明 means 'My name is Xiaoming.'"},
+  {id:"l2",prompt:"Listen: 我想喝一杯茶。",audio:"我想喝一杯茶。",question:"What does the speaker want?",options:["A cup of tea","A book","A taxi"],answer:"A cup of tea",explanation:"喝一杯茶 means to drink a cup of tea."},
+  {id:"l3",prompt:"Listen: 我明天去学校。",audio:"我明天去学校。",question:"When will the speaker go to school?",options:["Today","Tomorrow","Yesterday"],answer:"Tomorrow",explanation:"明天 means tomorrow."},
+  {id:"l4",prompt:"Listen: 因为下雨，所以我坐车。",audio:"因为下雨，所以我坐车。",question:"Why does the speaker take a vehicle?",options:["Because it is raining","Because it is sunny","Because the school is closed"],answer:"Because it is raining",explanation:"因为下雨 gives the reason: because it is raining."}
+];
+
+export const sentenceExercises = [
+  {id:"s1",english:"I am a student.",tokens:["我是","学生。"],answer:"我是学生。",band:1 as LearningBand},
+  {id:"s2",english:"I study Chinese every day.",tokens:["我","每天","学习","中文。"],answer:"我每天学习中文。",band:2 as LearningBand},
+  {id:"s3",english:"Because I am tired, I want to rest.",tokens:["因为","我很累，","所以","我想休息。"],answer:"因为我很累，所以我想休息。",band:3 as LearningBand},
+  {id:"s4",english:"I want to improve my speaking.",tokens:["我想","提高","我的","口语水平。"],answer:"我想提高我的口语水平。",band:4 as LearningBand}
+];
+
+export const learningPlans = [
+  {id:"4-month",title:"Intensive",duration:"4 months",weeks:16,minutes:150,target:"2–3 hours/day",description:"A demanding route with daily speaking, listening and revision."},
+  {id:"1-year",title:"Steady progress",duration:"1 year",weeks:52,minutes:75,target:"60–90 min/day",description:"A balanced route for a consistent daily routine."},
+  {id:"2-year",title:"Balanced",duration:"2 years",weeks:104,minutes:60,target:"45–75 min/day",description:"More time for retention, reading and natural communication."},
+  {id:"3-year",title:"Long journey",duration:"3 years",weeks:156,minutes:50,target:"45–60 min/day",description:"A gradual route toward independent study, work and everyday Chinese."}
+];
+
+export const curriculumTracks = [
+  {id:"hsk3",title:"HSK 3.0",subtitle:"Three stages · nine levels",description:"The current official framework. The included lessons are curated practice material and are not a complete imported official vocabulary list."},
+  {id:"hsk2",title:"Legacy HSK 2.0",subtitle:"Six levels",description:"A separate legacy track for learners using older textbooks or preparing for an older syllabus. Its content is not merged with HSK 3.0."}
+];
