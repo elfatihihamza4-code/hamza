@@ -16,18 +16,32 @@ const tones = [
 ];
 
 const toneQuiz = [
-  { hanzi: "书", meaning: "book", emoji: "📚", tone: 1 },
-  { hanzi: "茶", meaning: "tea", emoji: "🍵", tone: 2 },
-  { hanzi: "买", meaning: "to buy", emoji: "🛍️", tone: 3 },
-  { hanzi: "卖", meaning: "to sell", emoji: "🏷️", tone: 4 },
-  { hanzi: "猫", meaning: "cat", emoji: "🐱", tone: 1 },
-  { hanzi: "忙", meaning: "busy", emoji: "⏰", tone: 2 },
-  { hanzi: "狗", meaning: "dog", emoji: "🐶", tone: 3 },
-  { hanzi: "饭", meaning: "meal; rice", emoji: "🍚", tone: 4 },
-  { hanzi: "水", meaning: "water", emoji: "💧", tone: 3 },
-  { hanzi: "天", meaning: "sky; day", emoji: "🌤️", tone: 1 },
-  { hanzi: "人", meaning: "person", emoji: "🧍", tone: 2 },
-  { hanzi: "是", meaning: "to be", emoji: "✅", tone: 4 }
+  { hanzi: "书", pinyin: "shū", meaning: "book", emoji: "📚", tone: 1 },
+  { hanzi: "天", pinyin: "tiān", meaning: "sky; day", emoji: "🌤️", tone: 1 },
+  { hanzi: "茶", pinyin: "chá", meaning: "tea", emoji: "🍵", tone: 2 },
+  { hanzi: "人", pinyin: "rén", meaning: "person", emoji: "🧍", tone: 2 },
+  { hanzi: "忙", pinyin: "máng", meaning: "busy", emoji: "⏰", tone: 2 },
+  { hanzi: "买", pinyin: "mǎi", meaning: "to buy", emoji: "🛍️", tone: 3 },
+  { hanzi: "水", pinyin: "shuǐ", meaning: "water", emoji: "💧", tone: 3 },
+  { hanzi: "狗", pinyin: "gǒu", meaning: "dog", emoji: "🐶", tone: 3 },
+  { hanzi: "好", pinyin: "hǎo", meaning: "good", emoji: "⭐", tone: 3 },
+  { hanzi: "卖", pinyin: "mài", meaning: "to sell", emoji: "🏷️", tone: 4 },
+  { hanzi: "饭", pinyin: "fàn", meaning: "meal; rice", emoji: "🍚", tone: 4 },
+  { hanzi: "是", pinyin: "shì", meaning: "to be", emoji: "✅", tone: 4 },
+  { hanzi: "吗", pinyin: "ma", meaning: "yes/no question particle", emoji: "❓", tone: 0 },
+  { hanzi: "呢", pinyin: "ne", meaning: "and you? particle", emoji: "💬", tone: 0 },
+  { hanzi: "的", pinyin: "de", meaning: "possessive particle", emoji: "🔗", tone: 0 }
+];
+
+const tonePairCards = [
+  { pattern: "3 + 3", hanzi: "你好", pinyin: "nǐ hǎo → ní hǎo", note: "The first third tone rises before another third tone. The written Pinyin keeps nǐ hǎo.", example: "Hello!" },
+  { pattern: "1 + 2", hanzi: "中国", pinyin: "Zhōngguó", note: "Keep both tones clear: a steady high first tone, then a rising second tone.", example: "China" },
+  { pattern: "2 + neutral", hanzi: "学生", pinyin: "xuésheng", note: "The second syllable is light and short. Do not give every syllable equal weight.", example: "student" },
+  { pattern: "4 + neutral", hanzi: "谢谢", pinyin: "xièxie", note: "The first syllable falls clearly; the repeated second syllable is light.", example: "thank you" },
+  { pattern: "4 + 4", hanzi: "不对", pinyin: "bú duì", note: "不 changes from bù to bú before a fourth-tone syllable.", example: "not right" },
+  { pattern: "changed 一", hanzi: "一件", pinyin: "yí jiàn", note: "一 is commonly pronounced yí before a fourth-tone syllable.", example: "one item" },
+  { pattern: "3 + 3", hanzi: "可以", pinyin: "kě yǐ → ké yǐ", note: "In connected speech the first third tone becomes rising; the spelling remains kěyǐ.", example: "may; can" },
+  { pattern: "4 + 1", hanzi: "不是", pinyin: "bú shì", note: "不 is bú before 是 (fourth tone); keep the following fall crisp.", example: "is not" }
 ];
 
 function ToneContour({ tone, ink }: { tone: number; ink: string }) {
@@ -77,13 +91,19 @@ export function ToneLab({ onSpeak, onAward }: { onSpeak: Speak; onAward?: Award 
       </article>)}</div>
     </section>
 
+    <section className="rounded-3xl border border-violet-100 bg-white p-5 shadow-sm md:p-6">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><h3 className="text-xl font-black">Two-syllable tone practice 🎶</h3><p className="mt-1 text-xs text-slate-500">The tone of a word is a rhythm, not just two separate sounds.</p></div><span className="rounded-full bg-violet-50 px-3 py-1 text-[10px] font-black text-violet-700">8 useful patterns</span></div>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{tonePairCards.map(card=><article key={card.hanzi} className="rounded-2xl bg-gradient-to-br from-[#FFF1E7] to-[#F3F0FF] p-4"><div className="flex items-center justify-between"><span className="rounded-full bg-white/85 px-2.5 py-1 text-[9px] font-black text-violet-700">{card.pattern}</span><button onClick={()=>onSpeak(card.hanzi)} className="rounded-lg bg-white p-2 text-sm" aria-label="Play sound">🔊</button></div><div className="mt-3 text-3xl font-black">{card.hanzi}</div><div className="mt-1 text-sm font-black text-violet-700">{card.pinyin}</div><div className="mt-1 text-[10px] font-bold text-slate-500">{card.example}</div><p className="mt-3 text-[11px] leading-5 text-slate-600">{card.note}</p></article>)}</div>
+    </section>
+
     <section className="grid gap-4 lg:grid-cols-2">
       <article className="rounded-3xl border border-sky-100 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-2"><span className="text-2xl">🪄</span><h3 className="font-black">Tone changes in real speech</h3></div>
         <div className="mt-4 space-y-3">
           <div className="rounded-2xl bg-violet-50 p-4"><div className="flex justify-between"><b className="text-sm">Two third tones together</b><span className="text-[10px] font-black text-violet-700">3 + 3</span></div><div className="mt-2 text-2xl font-black">你好</div><p className="text-xs font-bold text-violet-700">Written: nǐ hǎo · Spoken: ní hǎo</p><p className="mt-1 text-xs text-slate-600">The first third tone rises when another third tone follows. The spelling usually keeps the dictionary tone marks.</p><button onClick={() => onSpeak("你好")} className="mt-2 text-xs font-black text-violet-700">🔊 Listen</button></div>
           <div className="rounded-2xl bg-amber-50 p-4"><div className="flex justify-between"><b className="text-sm">不 (bù)</b><span className="text-[10px] font-black text-amber-700">4th-tone neighbour</span></div><div className="mt-2 text-2xl font-black">不是 · 不要</div><p className="text-xs font-bold text-amber-700">bú shì · bú yào</p><p className="mt-1 text-xs text-slate-600">不 changes to bú before a fourth-tone syllable. Before the other tones, it normally stays bù.</p><button onClick={() => onSpeak("不是，不要，不好，不忙")} className="mt-2 text-xs font-black text-amber-800">🔊 Listen</button></div>
-          <div className="rounded-2xl bg-emerald-50 p-4"><div className="flex justify-between"><b className="text-sm">一 (yī)</b><span className="text-[10px] font-black text-emerald-700">changes by context</span></div><div className="mt-2 text-2xl font-black">一件 · 一杯 · 十一</div><p className="text-xs font-bold text-emerald-700">yí jiàn · yì bēi · shíyī</p><p className="mt-1 text-xs text-slate-600">一 is yí before a fourth-tone syllable, yì before first/second/third tones, and yī when read alone or in many number sequences. Learn common fixed phrases such as 一个 (yí ge) as whole chunks.</p><button onClick={() => onSpeak("一个，一杯，十一，一百")} className="mt-2 text-xs font-black text-emerald-800">🔊 Listen</button></div>
+          <div className="rounded-2xl bg-emerald-50 p-4"><div className="flex justify-between"><b className="text-sm">一 (yī)</b><span className="text-[10px] font-black text-emerald-700">changes by context</span></div><div className="mt-2 text-2xl font-black">一件 · 一杯 · 十一</div><p className="text-xs font-bold text-emerald-700">yí jiàn · yì bēi · shíyī</p><p className="mt-1 text-xs text-slate-600">一 is yí before a fourth-tone syllable, yì before first/second/third tones, and yī when read alone or in many number sequences. Learn common fixed phrases such as 一个 (yí ge) as whole chunks.</p><button onClick={() => onSpeak("一个，一杯，十一，一百")} className="mt-2 text-xs font-black text-emerald-800">🔊 Listen</button></div>          <div className="rounded-2xl bg-sky-50 p-4"><div className="flex justify-between"><b className="text-sm">The low third tone</b><span className="text-[10px] font-black text-sky-700">connected speech</span></div><div className="mt-2 text-2xl font-black">你 · 很 · 好</div><p className="mt-1 text-xs font-bold text-sky-700">nǐ · hěn · hǎo</p><p className="mt-1 text-xs text-slate-600">At the end of a phrase, the third tone can dip and rise fully. Before a non-third tone it is often a shorter low tone; before another third tone it changes to a rising tone.</p><button onClick={() => onSpeak("你好。很好。你很好。")} className="mt-2 text-xs font-black text-sky-800">🔊 Listen in phrases</button></div>
+
         </div>
       </article>
       <article className="rounded-3xl border border-orange-100 bg-white p-5 shadow-sm">
@@ -99,7 +119,7 @@ export function ToneLab({ onSpeak, onAward }: { onSpeak: Speak; onAward?: Award 
 
     <section className="rounded-3xl border border-violet-100 bg-white p-5 md:p-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3"><div><span className="rounded-full bg-violet-100 px-3 py-1 text-[10px] font-black text-violet-700">QUICK CHALLENGE</span><h3 className="mt-3 text-xl font-black">Can you hear the tone?</h3><p className="mt-1 text-xs text-slate-500">Listen first, then choose the tone number.</p></div><div className="rounded-2xl bg-violet-50 px-4 py-2 text-xs font-black text-violet-700">{finished ? `${score} / ${toneQuiz.length}` : `${quizIndex+1} / ${toneQuiz.length}`}</div></div>
-      {finished ? <div className="mt-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-cyan-50 p-6 text-center"><div className="text-4xl">🏆</div><h4 className="mt-2 text-2xl font-black">{score >= 9 ? "Tone champion!" : score >= 6 ? "Lovely progress!" : "Keep practising!"}</h4><p className="mt-1 text-sm text-slate-600">You identified {score} of {toneQuiz.length} tones correctly.</p><button onClick={restart} className="mt-4 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Play again</button></div> : <div className="mt-5 grid gap-4 md:grid-cols-[1fr_auto] md:items-center"><div className="rounded-2xl bg-[#F7F4FF] p-5 text-center"><div className="text-5xl">{q.emoji}</div><div className="mt-2 text-6xl font-black text-slate-900">{q.hanzi}</div><div className="mt-1 text-sm text-slate-500">{q.meaning}</div><button onClick={() => onSpeak(q.hanzi)} className="mt-3 rounded-full bg-white px-4 py-2 text-xs font-black text-violet-700 shadow-sm">🔊 Play sound</button></div><div><div className="grid grid-cols-2 gap-2">{[1,2,3,4].map(n=><button key={n} onClick={() => choose(n)} disabled={choice!==null} className={`rounded-2xl border px-5 py-4 text-lg font-black transition ${choice===n ? (n===q.tone ? "border-emerald-400 bg-emerald-100 text-emerald-800" : "border-rose-300 bg-rose-50 text-rose-700") : choice!==null && n===q.tone ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-slate-200 bg-white hover:border-violet-300 hover:bg-violet-50"}`}>{n} {choice!==null&&n===q.tone?"✓":""}</button>)}</div>{choice!==null&&<div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs"><b className={choice===q.tone?"text-emerald-700":"text-rose-700"}>{choice===q.tone?"Correct! 🎉":`Not quite — this is tone ${q.tone}.`}</b><span className="ml-1 text-slate-600">{q.hanzi} is {q.meaning}.</span><button onClick={next} className="mt-3 block w-full rounded-xl bg-slate-900 py-3 text-xs font-black text-white">{quizIndex===toneQuiz.length-1?"See results":"Next sound →"}</button></div>}</div></div>}
+      {finished ? <div className="mt-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-cyan-50 p-6 text-center"><div className="text-4xl">🏆</div><h4 className="mt-2 text-2xl font-black">{score >= 12 ? "Tone champion!" : score >= 9 ? "Lovely progress!" : "Keep practising!"}</h4><p className="mt-1 text-sm text-slate-600">You identified {score} of {toneQuiz.length} tones correctly, including the neutral tone.</p><button onClick={restart} className="mt-4 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Play again</button></div> : <div className="mt-5 grid gap-4 md:grid-cols-[1fr_auto] md:items-center"><div className="rounded-2xl bg-[#F7F4FF] p-5 text-center"><div className="text-5xl">{q.emoji}</div><div className="mt-2 text-6xl font-black text-slate-900">{q.hanzi}</div><div className="mt-1 text-xl font-black text-violet-700">{q.pinyin}</div><div className="mt-1 text-sm text-slate-500">{q.meaning}</div><button onClick={() => onSpeak(q.hanzi)} className="mt-3 rounded-full bg-white px-4 py-2 text-xs font-black text-violet-700 shadow-sm">🔊 Play sound</button></div><div><div className="grid grid-cols-2 gap-2">{[1,2,3,4,0].map(n=><button key={n} onClick={() => choose(n)} disabled={choice!==null} className={`rounded-2xl border px-5 py-4 text-lg font-black transition ${choice===n ? (n===q.tone ? "border-emerald-400 bg-emerald-100 text-emerald-800" : "border-rose-300 bg-rose-50 text-rose-700") : choice!==null && n===q.tone ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-slate-200 bg-white hover:border-violet-300 hover:bg-violet-50"}`}>{n===0?"Neutral":`Tone ${n}`} {choice!==null&&n===q.tone?"✓":""}</button>)}</div>{choice!==null&&<div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs"><b className={choice===q.tone?"text-emerald-700":"text-rose-700"}>{choice===q.tone?"Correct! 🎉":`Not quite — this is tone ${q.tone}.`}</b><span className="ml-1 text-slate-600">{q.hanzi} is {q.meaning}.</span><button onClick={next} className="mt-3 block w-full rounded-xl bg-slate-900 py-3 text-xs font-black text-white">{quizIndex===toneQuiz.length-1?"See results":"Next sound →"}</button></div>}</div></div>}
     </section>
   </div>;
 }
