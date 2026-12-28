@@ -169,25 +169,25 @@ export const grammarLessons: GrammarLesson[] = [
 
 export const listeningQuestions = [
   {id:"l1",prompt:"Listen: 你好，我叫小明。",audio:"你好，我叫小明。",question:"What is the speaker doing?",options:["Introducing himself","Ordering food","Saying goodbye"],answer:"Introducing himself",explanation:"我叫小明 means 'My name is Xiaoming.'"},
-  {id:"l2",prompt:"Listen: 我想喝一杯茶。",audio:"我想喝一杯茶。",question:"What does the speaker want?",options:["A cup of tea","A book","A taxi"],answer:"A cup of tea",explanation:"喝一杯茶 means to drink a cup of tea."},
+  {id:"l2",prompt:"Listen: 我想喝茶。",audio:"我想喝茶。",question:"What does the speaker want?",options:["Tea","A book","A taxi"],answer:"Tea",explanation:"喝茶 means drink tea."},
   {id:"l3",prompt:"Listen: 我明天去学校。",audio:"我明天去学校。",question:"When will the speaker go to school?",options:["Today","Tomorrow","Yesterday"],answer:"Tomorrow",explanation:"明天 means tomorrow."},
-  {id:"l4",prompt:"Listen: 因为下雨，所以我坐车。",audio:"因为下雨，所以我坐车。",question:"Why does the speaker take a vehicle?",options:["Because it is raining","Because it is sunny","Because the school is closed"],answer:"Because it is raining",explanation:"因为下雨 gives the reason: because it is raining."},
+  {id:"l4",prompt:"Listen: 今天下雨，我坐车。",audio:"今天下雨，我坐车。",question:"What is the weather like today?",options:["It is raining","It is sunny","It is snowing"],answer:"It is raining",explanation:"今天下雨 means it is raining today."},
   {id:"l5",prompt:"Listen: 今天星期一。",audio:"今天星期一。",question:"What day is it today?",options:["Monday","Wednesday","Friday"],answer:"Monday",explanation:"星期一 means Monday."},
   {id:"l6",prompt:"Listen: 她在医院工作。",audio:"她在医院工作。",question:"Where does she work?",options:["At a hospital","At a school","At a shop"],answer:"At a hospital",explanation:"医院 means hospital."},
   {id:"l7",prompt:"Listen: 桌子上有一本书。",audio:"桌子上有一本书。",question:"What is on the table?",options:["A book","A phone","An apple"],answer:"A book",explanation:"一本书 means one book."},
   {id:"l8",prompt:"Listen: 我有两个哥哥。",audio:"我有两个哥哥。",question:"How many older brothers does the speaker have?",options:["One","Two","Three"],answer:"Two",explanation:"两个 means two."},
-  {id:"l9",prompt:"Listen: 我不喝咖啡，我喝水。",audio:"我不喝咖啡，我喝水。",question:"What does the speaker drink?",options:["Water","Coffee","Tea"],answer:"Water",explanation:"我喝水 means I drink water."},
+  {id:"l9",prompt:"Listen: 我不喝茶，我喝水。",audio:"我不喝茶，我喝水。",question:"What does the speaker drink?",options:["Water","Tea","Coffee"],answer:"Water",explanation:"我喝水 means I drink water."},
   {id:"l10",prompt:"Listen: 妈妈今天很忙。",audio:"妈妈今天很忙。",question:"How is the mother today?",options:["Busy","Happy","Tired"],answer:"Busy",explanation:"忙 means busy."},
   {id:"l11",prompt:"Listen: 这个苹果多少钱？",audio:"这个苹果多少钱？",question:"What does the speaker want to know?",options:["The price of the apple","The colour of the apple","Who picked the apple"],answer:"The price of the apple",explanation:"多少钱 asks how much something costs."},
   {id:"l12",prompt:"Listen: 我们晚上看电影。",audio:"我们晚上看电影。",question:"When will they watch a movie?",options:["In the evening","In the morning","At noon"],answer:"In the evening",explanation:"晚上 means evening."},
-  {id:"l13",prompt:"Listen: 小猫在椅子下面。",audio:"小猫在椅子下面。",question:"Where is the cat?",options:["Under the chair","On the table","In the house"],answer:"Under the chair",explanation:"下面 means underneath."},
+  {id:"l13",prompt:"Listen: 猫在椅子上。",audio:"猫在椅子上。",question:"Where is the cat?",options:["On the chair","Under the table","At school"],answer:"On the chair",explanation:"椅子上 means on the chair."},
   {id:"l14",prompt:"Listen: 我买了三本书。",audio:"我买了三本书。",question:"How many books did the speaker buy?",options:["Two","Three","Four"],answer:"Three",explanation:"三本书 means three books."},
-  {id:"l15",prompt:"Listen: 明天是我的生日。",audio:"明天是我的生日。",question:"What is tomorrow?",options:["The speaker's birthday","An exam","A trip"],answer:"The speaker's birthday",explanation:"生日 means birthday."},
+  {id:"l15",prompt:"Listen: 明天是星期二。",audio:"明天是星期二。",question:"What day is tomorrow?",options:["Tuesday","Monday","Friday"],answer:"Tuesday",explanation:"星期二 means Tuesday."},
   {id:"l16",prompt:"Listen: 我家有四个人。",audio:"我家有四个人。",question:"How many people are in the speaker's family?",options:["Four","Five","Six"],answer:"Four",explanation:"四个人 means four people."},
-  {id:"l17",prompt:"Listen: 今天很冷，我想喝热水。",audio:"今天很冷，我想喝热水。",question:"What is the weather like?",options:["Cold","Hot","Warm"],answer:"Cold",explanation:"冷 means cold."},
-  {id:"l18",prompt:"Listen: 你喜欢吃米饭还是面条？",audio:"你喜欢吃米饭还是面条？",question:"Which two foods are mentioned?",options:["Rice and noodles","Bread and fruit","Fish and eggs"],answer:"Rice and noodles",explanation:"米饭 means cooked rice and 面条 means noodles."},
-  {id:"l19",prompt:"Listen: 学校旁边有一个商店。",audio:"学校旁边有一个商店。",question:"What is next to the school?",options:["A shop","A hospital","A library"],answer:"A shop",explanation:"商店 means shop."},
-  {id:"l20",prompt:"Listen: 他每天早上七点起床。",audio:"他每天早上七点起床。",question:"What time does he get up?",options:["At seven","At eight","At nine"],answer:"At seven",explanation:"七点 means seven o'clock."}
+  {id:"l17",prompt:"Listen: 今天天气很冷。",audio:"今天天气很冷。",question:"What is the weather like today?",options:["Cold","Hot","Warm"],answer:"Cold",explanation:"天气很冷 means the weather is very cold."},
+  {id:"l18",prompt:"Listen: 你喜欢吃米饭吗？",audio:"你喜欢吃米饭吗？",question:"What food does the speaker mention?",options:["Cooked rice","Apples","Tea"],answer:"Cooked rice",explanation:"米饭 means cooked rice."},
+  {id:"l19",prompt:"Listen: 学校有一个商店。",audio:"学校有一个商店。",question:"What place is mentioned?",options:["A shop","A hospital","A library"],answer:"A shop",explanation:"商店 means shop."},
+  {id:"l20",prompt:"Listen: 他早上七点去学校。",audio:"他早上七点去学校。",question:"What time does he go to school?",options:["At seven","At eight","At nine"],answer:"At seven",explanation:"早上七点 means seven in the morning."}
 ];
 
 export const sentenceExercises = [
