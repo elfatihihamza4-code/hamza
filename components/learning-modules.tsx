@@ -1,0 +1,214 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import radicals from "@/data/radicals-214.json";
+
+type Speak = (text: string) => void;
+type Award = (points: number) => void;
+type Navigate = (view: "Tones" | "Radicals" | "Vocabulary" | "Grammar" | "Sentence builder" | "Stories" | "Writing lab" | "HSK exam center" | "Picture quiz") => void;
+
+const tones = [
+  { tone: 1, title: "First tone", contour: "High & level", pinyin: "mā", hanzi: "妈", meaning: "mum", colour: "from-rose-100 to-orange-50", ink: "#F06E62", emoji: "🛝", path: "M12 31 L140 31" },
+  { tone: 2, title: "Second tone", contour: "Rising", pinyin: "má", hanzi: "麻", meaning: "hemp", colour: "from-sky-100 to-cyan-50", ink: "#2796CF", emoji: "🪁", path: "M12 68 Q55 65 140 17" },
+  { tone: 3, title: "Third tone", contour: "Low dip", pinyin: "mǎ", hanzi: "马", meaning: "horse", colour: "from-violet-100 to-pink-50", ink: "#8A70D6", emoji: "🏞️", path: "M12 24 Q45 80 78 72 Q110 68 140 38" },
+  { tone: 4, title: "Fourth tone", contour: "Sharp falling", pinyin: "mà", hanzi: "骂", meaning: "to scold", colour: "from-amber-100 to-yellow-50", ink: "#D99527", emoji: "🎢", path: "M12 15 L140 76" },
+  { tone: 0, title: "Neutral tone", contour: "Short & light", pinyin: "ma", hanzi: "吗", meaning: "question particle", colour: "from-emerald-100 to-teal-50", ink: "#269B7B", emoji: "🪶", path: "M12 46 L82 46" }
+];
+
+const toneQuiz = [
+  { hanzi: "书", meaning: "book", emoji: "📚", tone: 1 },
+  { hanzi: "茶", meaning: "tea", emoji: "🍵", tone: 2 },
+  { hanzi: "买", meaning: "to buy", emoji: "🛍️", tone: 3 },
+  { hanzi: "卖", meaning: "to sell", emoji: "🏷️", tone: 4 },
+  { hanzi: "猫", meaning: "cat", emoji: "🐱", tone: 1 },
+  { hanzi: "忙", meaning: "busy", emoji: "⏰", tone: 2 },
+  { hanzi: "狗", meaning: "dog", emoji: "🐶", tone: 3 },
+  { hanzi: "饭", meaning: "meal; rice", emoji: "🍚", tone: 4 },
+  { hanzi: "水", meaning: "water", emoji: "💧", tone: 3 },
+  { hanzi: "天", meaning: "sky; day", emoji: "🌤️", tone: 1 },
+  { hanzi: "人", meaning: "person", emoji: "🧍", tone: 2 },
+  { hanzi: "是", meaning: "to be", emoji: "✅", tone: 4 }
+];
+
+function ToneContour({ tone, ink }: { tone: number; ink: string }) {
+  const path = tone === 1 ? "M10 30 L142 30" : tone === 2 ? "M10 69 Q60 64 142 17" : tone === 3 ? "M10 22 Q44 82 78 72 Q112 67 142 39" : tone === 4 ? "M10 15 L142 76" : "M10 45 L85 45";
+  return <svg viewBox="0 0 152 90" className="h-20 w-full" role="img" aria-label={tone === 0 ? "Short, light neutral tone" : `Mandarin tone ${tone} contour`}>
+    <path d="M10 8 V78 H145" fill="none" stroke="#D9D6E2" strokeWidth="2" strokeDasharray="3 5"/>
+    <path d={path} fill="none" stroke={ink} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx={tone === 1 ? 142 : 10} cy={tone === 1 ? 30 : tone === 2 ? 69 : tone === 3 ? 22 : tone === 4 ? 15 : 45} r="4.5" fill={ink}/>
+  </svg>;
+}
+
+export function ToneLab({ onSpeak, onAward }: { onSpeak: Speak; onAward?: Award }) {
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const q = toneQuiz[quizIndex];
+  function choose(tone: number) {
+    if (choice !== null) return;
+    setChoice(tone);
+    if (tone === q.tone) { setScore(v => v + 1); onAward?.(2); }
+  }
+  function next() {
+    if (quizIndex === toneQuiz.length - 1) setFinished(true);
+    else { setQuizIndex(v => v + 1); setChoice(null); }
+  }
+  function restart() { setQuizIndex(0); setChoice(null); setScore(0); setFinished(false); }
+  return <div className="space-y-6">
+    <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#FFE2D4] via-[#FBE8FF] to-[#DFF7F5] p-5 md:p-7">
+      <div className="relative z-10 max-w-2xl">
+        <span className="rounded-full bg-white/80 px-3 py-1 text-[10px] font-black tracking-widest text-[#B45A50]">PRONUNCIATION STARTER COURSE</span>
+        <h2 className="mt-4 text-3xl font-black text-[#302642] md:text-4xl">Tones are the melody of Mandarin 🎵</h2>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-[#65586E]">The same syllable can mean different things when its pitch changes. Learn the four tones, the neutral tone, and the everyday tone changes that make speech sound natural.</p>
+        <button onClick={() => onSpeak("妈 麻 马 骂 吗")} className="mt-5 rounded-xl bg-[#302642] px-4 py-3 text-xs font-black text-white shadow-lg">🔊 Hear all five sounds</button>
+      </div>
+      <img src="/stickers/panda-teacher.svg" alt="Panda teacher showing a Mandarin tone card" className="pointer-events-none absolute -bottom-4 -right-5 hidden w-44 drop-shadow-xl sm:block md:w-56"/>
+      <div className="absolute right-44 top-5 rotate-12 text-3xl opacity-60">✨</div>
+    </section>
+
+    <section>
+      <div className="mb-3 flex items-end justify-between gap-3"><div><h3 className="text-xl font-black text-slate-900">Meet the five tones</h3><p className="mt-1 text-xs text-slate-500">Listen to the syllable and follow the pitch path.</p></div><span className="rounded-full bg-violet-50 px-3 py-1 text-[10px] font-black text-violet-700">5 sound patterns</span></div>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">{tones.map(t => <article key={t.tone} className={`overflow-hidden rounded-3xl border border-white bg-gradient-to-br ${t.colour} p-4 shadow-sm`}>
+        <div className="flex items-center justify-between"><span className="rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-black text-slate-600">{t.tone === 0 ? "LIGHT" : `TONE ${t.tone}`}</span><span className="text-xl">{t.emoji}</span></div>
+        <div className="mt-3 flex items-baseline justify-between"><b className="text-base text-slate-800">{t.title}</b><span className="text-xs font-bold text-slate-500">{t.contour}</span></div>
+        <div className="mt-2 rounded-2xl bg-white/70 p-2"><ToneContour tone={t.tone} ink={t.ink}/></div>
+        <div className="mt-3 flex items-center gap-3"><div className="text-4xl font-black text-slate-900">{t.hanzi}</div><div><div className="text-xl font-black" style={{color:t.ink}}>{t.pinyin}</div><div className="text-[11px] text-slate-600">{t.meaning}</div></div><button onClick={() => onSpeak(t.hanzi)} className="ml-auto rounded-xl bg-white p-2 text-lg shadow-sm" aria-label={`Listen to ${t.pinyin}`}>🔊</button></div>
+      </article>)}</div>
+    </section>
+
+    <section className="grid gap-4 lg:grid-cols-2">
+      <article className="rounded-3xl border border-sky-100 bg-white p-5 shadow-sm">
+        <div className="flex items-center gap-2"><span className="text-2xl">🪄</span><h3 className="font-black">Tone changes in real speech</h3></div>
+        <div className="mt-4 space-y-3">
+          <div className="rounded-2xl bg-violet-50 p-4"><div className="flex justify-between"><b className="text-sm">Two third tones together</b><span className="text-[10px] font-black text-violet-700">3 + 3</span></div><div className="mt-2 text-2xl font-black">你好</div><p className="text-xs font-bold text-violet-700">Written: nǐ hǎo · Spoken: ní hǎo</p><p className="mt-1 text-xs text-slate-600">The first third tone rises when another third tone follows. The spelling usually keeps the dictionary tone marks.</p><button onClick={() => onSpeak("你好")} className="mt-2 text-xs font-black text-violet-700">🔊 Listen</button></div>
+          <div className="rounded-2xl bg-amber-50 p-4"><div className="flex justify-between"><b className="text-sm">不 (bù)</b><span className="text-[10px] font-black text-amber-700">4th-tone neighbour</span></div><div className="mt-2 text-2xl font-black">不是 · 不要</div><p className="text-xs font-bold text-amber-700">bú shì · bú yào</p><p className="mt-1 text-xs text-slate-600">不 changes to bú before a fourth-tone syllable. Before the other tones, it normally stays bù.</p><button onClick={() => onSpeak("不是，不要，不好，不忙")} className="mt-2 text-xs font-black text-amber-800">🔊 Listen</button></div>
+          <div className="rounded-2xl bg-emerald-50 p-4"><div className="flex justify-between"><b className="text-sm">一 (yī)</b><span className="text-[10px] font-black text-emerald-700">changes by context</span></div><div className="mt-2 text-2xl font-black">一个 · 一杯 · 十一</div><p className="text-xs font-bold text-emerald-700">yí ge · yì bēi · shíyī</p><p className="mt-1 text-xs text-slate-600">一 is yí before a fourth tone, yì before first/second/third tones, and yī when counted or read alone.</p><button onClick={() => onSpeak("一个，一杯，十一，一百")} className="mt-2 text-xs font-black text-emerald-800">🔊 Listen</button></div>
+        </div>
+      </article>
+      <article className="rounded-3xl border border-orange-100 bg-white p-5 shadow-sm">
+        <div className="flex items-center gap-2"><span className="text-2xl">👄</span><h3 className="font-black">Pinyin mouth-shape hints</h3></div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl bg-orange-50 p-4"><div className="text-2xl font-black text-orange-700">zh · ch · sh</div><p className="mt-2 text-xs leading-5 text-slate-600">Curl the tip of your tongue slightly back. Keep the sound crisp.</p><div className="mt-2 text-xl font-black">中国 · 吃 · 书</div><button onClick={() => onSpeak("中国，吃，书")} className="mt-2 text-xs font-black text-orange-800">🔊 Hear examples</button></div>
+          <div className="rounded-2xl bg-cyan-50 p-4"><div className="text-2xl font-black text-cyan-700">x · q · j</div><p className="mt-2 text-xs leading-5 text-slate-600">Keep the tongue flatter and let the lips spread into a slight smile.</p><div className="mt-2 text-xl font-black">谢谢 · 请 · 家</div><button onClick={() => onSpeak("谢谢，请，家")} className="mt-2 text-xs font-black text-cyan-800">🔊 Hear examples</button></div>
+        </div>
+        <div className="mt-4 rounded-2xl bg-[#F7F4FF] p-4"><b className="text-sm">Practice tip</b><p className="mt-1 text-xs leading-5 text-slate-600">Say each syllable slowly once, then use it inside a short word. Copy the pitch shape, not an English accent.</p><button onClick={() => onSpeak("他，人，你，是")} className="mt-2 rounded-lg bg-white px-3 py-2 text-xs font-black text-violet-700">Hear four tone examples</button></div>
+        <img src="/stickers/panda-listening.svg" alt="Panda listening carefully" className="ml-auto mt-2 h-24 w-24 object-contain"/>
+      </article>
+    </section>
+
+    <section className="rounded-3xl border border-violet-100 bg-white p-5 md:p-6 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3"><div><span className="rounded-full bg-violet-100 px-3 py-1 text-[10px] font-black text-violet-700">QUICK CHALLENGE</span><h3 className="mt-3 text-xl font-black">Can you hear the tone?</h3><p className="mt-1 text-xs text-slate-500">Listen first, then choose the tone number.</p></div><div className="rounded-2xl bg-violet-50 px-4 py-2 text-xs font-black text-violet-700">{finished ? `${score} / ${toneQuiz.length}` : `${quizIndex+1} / ${toneQuiz.length}`}</div></div>
+      {finished ? <div className="mt-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-cyan-50 p-6 text-center"><div className="text-4xl">🏆</div><h4 className="mt-2 text-2xl font-black">{score >= 9 ? "Tone champion!" : score >= 6 ? "Lovely progress!" : "Keep practising!"}</h4><p className="mt-1 text-sm text-slate-600">You identified {score} of {toneQuiz.length} tones correctly.</p><button onClick={restart} className="mt-4 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Play again</button></div> : <div className="mt-5 grid gap-4 md:grid-cols-[1fr_auto] md:items-center"><div className="rounded-2xl bg-[#F7F4FF] p-5 text-center"><div className="text-5xl">{q.emoji}</div><div className="mt-2 text-6xl font-black text-slate-900">{q.hanzi}</div><div className="mt-1 text-sm text-slate-500">{q.meaning}</div><button onClick={() => onSpeak(q.hanzi)} className="mt-3 rounded-full bg-white px-4 py-2 text-xs font-black text-violet-700 shadow-sm">🔊 Play sound</button></div><div><div className="grid grid-cols-2 gap-2">{[1,2,3,4].map(n=><button key={n} onClick={() => choose(n)} disabled={choice!==null} className={`rounded-2xl border px-5 py-4 text-lg font-black transition ${choice===n ? (n===q.tone ? "border-emerald-400 bg-emerald-100 text-emerald-800" : "border-rose-300 bg-rose-50 text-rose-700") : choice!==null && n===q.tone ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-slate-200 bg-white hover:border-violet-300 hover:bg-violet-50"}`}>{n} {choice!==null&&n===q.tone?"✓":""}</button>)}</div>{choice!==null&&<div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs"><b className={choice===q.tone?"text-emerald-700":"text-rose-700"}>{choice===q.tone?"Correct! 🎉":`Not quite — this is tone ${q.tone}.`}</b><span className="ml-1 text-slate-600">{q.hanzi} is {q.meaning}.</span><button onClick={next} className="mt-3 block w-full rounded-xl bg-slate-900 py-3 text-xs font-black text-white">{quizIndex===toneQuiz.length-1?"See results":"Next sound →"}</button></div>}</div></div>}
+    </section>
+  </div>;
+}
+
+type Radical = { id:number; forms:string; pinyin:string; meaning:string; strokes:number; top50:boolean; notes:string[]; examples:string };
+export function RadicalExplorer({ onSpeak }: { onSpeak: Speak }) {
+  const [query,setQuery]=useState("");
+  const [top50,setTop50]=useState(true);
+  const [stroke,setStroke]=useState("all");
+  const [page,setPage]=useState(0);
+  const [selected,setSelected]=useState<Radical|null>(null);
+  const list=radicals as Radical[];
+  const filtered=useMemo(()=>list.filter(r=>(!top50||r.top50)&&(stroke==="all"||r.strokes===Number(stroke))&&(`${r.forms} ${r.pinyin} ${r.meaning} ${r.examples} ${r.notes.join(" ")}`.toLowerCase().includes(query.toLowerCase().trim()))),[list,top50,stroke,query]);
+  const pageSize=24, visible=filtered.slice(page*pageSize,(page+1)*pageSize);
+  function filterTop(){setTop50(v=>!v);setPage(0);}
+  return <div className="space-y-5">
+    <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#E6F8EF] via-[#E6F4FF] to-[#FFF0E4] p-5 md:p-7">
+      <div className="relative z-10 max-w-2xl"><span className="rounded-full bg-white/85 px-3 py-1 text-[10px] font-black tracking-widest text-emerald-800">CHARACTER DETECTIVE</span><h2 className="mt-4 text-3xl font-black text-slate-900">Find the clue inside a character 🔎</h2><p className="mt-2 text-sm leading-6 text-slate-600">Explore all 214 Kangxi radicals. Start with the top 50 highlighted in your guide, then inspect the forms, meanings and everyday character examples.</p><div className="mt-4 flex flex-wrap gap-2"><span className="rounded-full bg-white px-3 py-2 text-xs font-black text-emerald-800">214 radicals</span><span className="rounded-full bg-white px-3 py-2 text-xs font-black text-orange-800">50 high-priority radicals</span><span className="rounded-full bg-white px-3 py-2 text-xs font-black text-violet-800">1–17 strokes</span></div></div><img src="/stickers/panda-reading.svg" alt="Panda reading a character book" className="pointer-events-none absolute -bottom-5 -right-3 hidden w-40 drop-shadow-lg sm:block md:w-52"/>
+    </section>
+    <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+      <input value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}} placeholder="Search a radical, Pinyin, meaning or example…" className="rounded-xl border border-violet-100 bg-white px-4 py-3 text-sm outline-none focus:border-violet-400"/>
+      <button onClick={filterTop} className={`rounded-xl px-4 py-3 text-xs font-black ${top50?"bg-emerald-600 text-white":"border bg-white text-slate-600"}`}>{top50?"★ Top 50":"All 214"}</button>
+      <select value={stroke} onChange={e=>{setStroke(e.target.value);setPage(0);}} className="rounded-xl border bg-white px-4 py-3 text-xs font-bold"><option value="all">All strokes</option>{Array.from({length:17},(_,i)=>i+1).map(n=><option key={n} value={n}>{n} strokes</option>)}</select>
+    </div>
+    <div className="flex items-center justify-between text-xs text-slate-500"><span>{filtered.length} radicals found</span><span>Page {Math.min(page+1,Math.max(1,Math.ceil(filtered.length/pageSize)))} of {Math.max(1,Math.ceil(filtered.length/pageSize))}</span></div>
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visible.map(r=><button key={r.id} onClick={()=>setSelected(r)} className={`rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md ${selected?.id===r.id?"border-violet-400 bg-violet-50":"border-slate-100 bg-white"}`}>
+      <div className="flex items-start justify-between"><span className="text-[10px] font-black text-slate-400">#{r.id} · {r.strokes} strokes</span>{r.top50&&<span className="rounded-full bg-amber-100 px-2 py-1 text-[9px] font-black text-amber-800">TOP 50 ★</span>}</div>
+      <div className="mt-2 flex items-center gap-3"><div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-[#FFF1E7] to-[#EDE7FF] text-4xl font-black text-slate-900">{r.forms[0]}</div><div><div className="text-base font-black text-slate-800">{r.meaning}</div><div className="mt-1 text-xs font-bold text-violet-700">{r.pinyin}</div><div className="mt-1 text-[10px] text-slate-400">{r.forms}</div></div></div>
+    </button>)}</div>
+    {filtered.length>pageSize&&<div className="flex justify-center gap-2"><button disabled={page===0} onClick={()=>setPage(v=>v-1)} className="rounded-xl border bg-white px-4 py-2 text-xs font-black disabled:opacity-30">← Previous</button><button disabled={(page+1)*pageSize>=filtered.length} onClick={()=>setPage(v=>v+1)} className="rounded-xl border bg-white px-4 py-2 text-xs font-black disabled:opacity-30">More radicals →</button></div>}
+    {selected&&<div className="rounded-3xl border-2 border-violet-100 bg-white p-5 shadow-lg md:p-7"><div className="flex items-start justify-between gap-3"><div><span className="rounded-full bg-violet-100 px-3 py-1 text-[10px] font-black text-violet-700">RADICAL #{selected.id}</span><div className="mt-3 flex items-center gap-4"><div className="text-7xl font-black text-slate-900">{selected.forms}</div><div><h3 className="text-2xl font-black">{selected.meaning}</h3><p className="mt-1 text-sm font-bold text-violet-700">{selected.pinyin} · {selected.strokes} strokes</p></div></div></div><button onClick={()=>setSelected(null)} className="rounded-full bg-slate-100 px-3 py-2 text-xs font-black">Close ✕</button></div>
+      {selected.notes.length>0&&<div className="mt-4 rounded-xl bg-sky-50 p-4 text-xs leading-5 text-sky-900"><b>Forms and name</b><p className="mt-1">{selected.notes.join(" · ")}</p></div>}
+      <div className="mt-4 rounded-xl bg-emerald-50 p-4"><b className="text-xs text-emerald-900">Example characters</b><p className="mt-2 text-sm leading-6 text-emerald-950">{selected.examples||"The source list does not show example characters for this entry."}</p><p className="mt-2 text-[10px] text-emerald-800">A radical is a clue to a character's meaning family, not a guaranteed definition of the whole character.</p></div>
+      <div className="mt-4 flex flex-wrap gap-2"><button onClick={()=>onSpeak(selected.forms)} className="rounded-xl bg-violet-700 px-4 py-3 text-xs font-black text-white">🔊 Hear the form</button><button onClick={()=>onSpeak(selected.pinyin)} className="rounded-xl border px-4 py-3 text-xs font-black">Hear Pinyin</button></div>
+    </div>}
+  </div>;
+}
+
+const courseLessons = [
+  {n:1,title:"Hello! What's your name?",focus:"Greetings, names, 是 and 吗",icon:"👋",example:"你好，我叫安娜。",pinyin:"Nǐ hǎo, wǒ jiào Ānnà.",english:"Hello, my name is Anna.",tip:"Use 叫 to say what someone is called."},
+  {n:2,title:"Nice to meet you",focus:"Age, numbers, telephone numbers and polite replies",icon:"🤝",example:"我今年二十岁。",pinyin:"Wǒ jīnnián èrshí suì.",english:"I am twenty this year.",tip:"Use 二 for counting; use 两 before many measure words."},
+  {n:3,title:"Who is this?",focus:"Family, people, pets, 有 and 的",icon:"👨‍👩‍👧",example:"这是我的朋友。",pinyin:"Zhè shì wǒ de péngyou.",english:"This is my friend.",tip:"的 links a possessor to a noun."},
+  {n:4,title:"What work do you do?",focus:"Study, work, countries, languages and 在",icon:"🎓",example:"我在大学学习中文。",pinyin:"Wǒ zài dàxué xuéxí Zhōngwén.",english:"I study Chinese at university.",tip:"A place phrase usually appears before the main action."},
+  {n:5,title:"What would you like to eat?",focus:"Food, drinks, preferences, 想 and measure words",icon:"🥟",example:"我想吃米饭，也想喝茶。",pinyin:"Wǒ xiǎng chī mǐfàn, yě xiǎng hē chá.",english:"I'd like rice and I would also like tea.",tip:"Use 吃 for food and 喝 for drinks."},
+  {n:6,title:"Are you free tomorrow?",focus:"Days, dates, clock time and making plans",icon:"🗓️",example:"你明天有时间吗？",pinyin:"Nǐ míngtiān yǒu shíjiān ma?",english:"Do you have time tomorrow?",tip:"Put the time before the action."},
+  {n:7,title:"How much is this one?",focus:"Shopping, prices, buying and comparing",icon:"🛍️",example:"这个多少钱？",pinyin:"Zhège duōshao qián?",english:"How much is this?",tip:"多少钱 asks the price; 买 is buy and 卖 is sell."},
+  {n:8,title:"Where is my phone?",focus:"Objects, locations, 在 and position words",icon:"📱",example:"我的手机在桌子上。",pinyin:"Wǒ de shǒujī zài zhuōzi shàng.",english:"My phone is on the table.",tip:"Position words such as 上 and 下面 follow the place noun."},
+  {n:9,title:"Finding the bookshop",focus:"Directions, asking the way and transport",icon:"🧭",example:"请问，书店在哪里？",pinyin:"Qǐngwèn, shūdiàn zài nǎlǐ?",english:"Excuse me, where is the bookshop?",tip:"Question words stay in the position where the answer belongs."},
+  {n:10,title:"A busy day",focus:"Daily routines, actions happening now and time phrases",icon:"⏰",example:"我现在正在上课。",pinyin:"Wǒ xiànzài zhèngzài shàngkè.",english:"I am in class right now.",tip:"正在 highlights an action in progress."},
+  {n:11,title:"After the film",focus:"Opinions, feelings, weather and simple reactions",icon:"🎬",example:"我觉得这部电影很好看。",pinyin:"Wǒ juéde zhè bù diànyǐng hěn hǎokàn.",english:"I think this movie is very good.",tip:"觉得 introduces what you think or feel."},
+  {n:12,title:"Calling in sick",focus:"Health, asking permission and polite requests",icon:"☎️",example:"我不舒服，可以休息吗？",pinyin:"Wǒ bù shūfu, kěyǐ xiūxi ma?",english:"I don't feel well. May I rest?",tip:"可以 asks whether something is permitted."}
+];
+
+const bookCards = [
+  {title:"HSK 1 Course Book",subtitle:"12 lessons · 3 reviews",icon:"📘",tone:"bg-orange-50",detail:"The course starts with Pinyin and the four tones, then moves through introductions, family, study/work, food, plans, shopping, directions, daily routines, opinions and asking for help when sick.",activity:"Open the 12-lesson roadmap",target:"roadmap"},
+  {title:"Complete HSK 1 Workbook Pack",subtitle:"7 workbooks · 300 HSK 1 words",icon:"🧩",tone:"bg-violet-50",detail:"Your 269-page pack combines reading, vocabulary recall, guided writing, the HSK 1 word list, 30 worksheets, a 40-question practice test and flashcards.",activity:"Open vocabulary practice",target:"vocab"},
+  {title:"All 214 Chinese Radicals",subtitle:"214 entries · top 50 marked",icon:"🔎",tone:"bg-emerald-50",detail:"The radical guide groups all 214 radicals by stroke count and gives Pinyin, meanings, variant forms and example characters. The top 50 are highlighted.",activity:"Explore all radicals",target:"radicals"},
+  {title:"Chinese Characters Practice Book",subtitle:"200 characters · 50 radicals",icon:"✍️",tone:"bg-amber-50",detail:"The character workbook introduces characters by shared components, then practises radical clues, stroke-order rules and commonly confused forms.",activity:"Open handwriting lab",target:"writing"},
+  {title:"Chinese Grammar Practice Book",subtitle:"24 core patterns",icon:"🧠",tone:"bg-sky-50",detail:"The grammar collection moves from identity, questions and possession to negation, modal verbs, aspect, comparisons, reason/result and suggestions.",activity:"Open grammar lessons",target:"grammar"},
+  {title:"Build Mandarin Sentences",subtitle:"Who · when · where · action",icon:"🧱",tone:"bg-pink-50",detail:"Build a sentence one block at a time. Put time and location before the main action, and keep question words in their normal answer slot.",activity:"Build a sentence",target:"builder"},
+  {title:"Eight Everyday Stories",subtitle:"8 graded stories",icon:"📖",tone:"bg-rose-50",detail:"The reader combines illustrated everyday situations, full Pinyin, English support, comprehension questions and retelling practice.",activity:"Read stories",target:"stories"},
+  {title:"HSK 1–2 Stories & Fairy Tales",subtitle:"27 stories · 99 chapters",icon:"🏮",tone:"bg-yellow-50",detail:"The anthology combines graded stories and fairy tales with Hanzi, Pinyin, English support, writing grids, questions and retelling prompts.",activity:"Read graded stories",target:"stories"},
+  {title:"1,000 Most Common Chinese Words",subtitle:"Frequency-based word list",icon:"📊",tone:"bg-cyan-50",detail:"A high-frequency list for everyday Chinese, organised in small batches with Pinyin, meanings and short example phrases.",activity:"Browse vocabulary",target:"vocab"},
+  {title:"TOCFL Band A Practice",subtitle:"Traditional Chinese · Taiwan",icon:"🧋",tone:"bg-lime-50",detail:"A separate Taiwan-focused practice resource: listening and reading tasks in Traditional characters. Keep this track separate from the Simplified HSK vocabulary.",activity:"Open exam practice",target:"exam"}
+] as const;
+
+export function BookLibrary({ onSpeak, onNavigate, onAward }: { onSpeak: Speak; onNavigate: Navigate; onAward?: Award }) {
+  const [active,setActive]=useState<number|null>(0);
+  const [lesson,setLesson]=useState(0);
+  const [done,setDone]=useState<number[]>([]);
+  function open(target:string) {
+    if(target==="roadmap") { setActive(-1); return; }
+    const map:Record<string,Parameters<Navigate>[0]>={radicals:"Radicals",writing:"Writing lab",grammar:"Grammar",builder:"Sentence builder",stories:"Stories",vocab:"Vocabulary",exam:"HSK exam center"};
+    const dest=map[target]; if(dest) onNavigate(dest);
+  }
+  return <div className="space-y-6">
+    <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#FFF0DF] via-[#FFE7F0] to-[#E8F0FF] p-5 md:p-7">
+      <div className="relative z-10 max-w-2xl"><span className="rounded-full bg-white/85 px-3 py-1 text-[10px] font-black tracking-widest text-[#A65C54]">YOUR UPLOADED STUDY SHELF</span><h2 className="mt-4 text-3xl font-black text-[#34243E] md:text-4xl">Turn your books into daily practice 📚</h2><p className="mt-2 max-w-xl text-sm leading-6 text-[#6D5A6F]">The app turns the themes and study methods from your books into interactive lessons, quizzes, tone practice and character activities. The original PDFs remain your reference copies.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={()=>onNavigate("Tones")} className="rounded-xl bg-[#F47762] px-4 py-3 text-xs font-black text-white">Start with tones</button><button onClick={()=>onNavigate("Radicals")} className="rounded-xl bg-white px-4 py-3 text-xs font-black text-violet-700 shadow-sm">Explore radicals</button></div></div><img src="/stickers/panda-reading.svg" alt="Panda holding an open book" className="pointer-events-none absolute -bottom-8 -right-2 hidden w-48 sm:block md:w-60"/>
+    </section>
+    <section><div className="mb-3 flex items-end justify-between"><div><h3 className="text-xl font-black">Your book shelf</h3><p className="mt-1 text-xs text-slate-500">10 learning resources, connected to app activities.</p></div><span className="rounded-full bg-violet-50 px-3 py-1 text-[10px] font-black text-violet-700">10 resources</span></div><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{bookCards.map((b,i)=><article key={b.title} className="rounded-3xl border border-slate-100 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"><div className="flex items-start justify-between"><div className={`grid h-12 w-12 place-items-center rounded-2xl ${b.tone} text-2xl`}>{b.icon}</div><span className="rounded-full bg-slate-50 px-2.5 py-1 text-[9px] font-black text-slate-500">{b.subtitle}</span></div><h4 className="mt-4 text-base font-black text-slate-900">{b.title}</h4><p className="mt-2 text-xs leading-5 text-slate-500">{b.detail}</p><button onClick={()=>open(b.target)} className="mt-4 rounded-xl bg-slate-900 px-4 py-2.5 text-[10px] font-black text-white">{b.activity} →</button></article>)}</div></section>
+    <section className="rounded-3xl border border-orange-100 bg-white p-5 md:p-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><span className="rounded-full bg-orange-100 px-3 py-1 text-[10px] font-black text-orange-800">HSK 1 COURSE ROADMAP</span><h3 className="mt-3 text-xl font-black">12 lessons, one practical step at a time</h3><p className="mt-1 text-xs text-slate-500">Each lesson includes a small theme, one useful phrase and a teaching tip.</p></div><img src="/stickers/panda-teacher.svg" alt="" className="h-20 w-20 object-contain"/></div>
+      <div className="mt-5 grid gap-3 lg:grid-cols-[250px_1fr]"><div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">{courseLessons.map((l,i)=><button key={l.n} onClick={()=>setLesson(i)} className={`rounded-xl border p-3 text-left ${lesson===i?"border-orange-300 bg-orange-50":"border-slate-100 bg-slate-50"}`}><div className="flex items-center justify-between"><span className="text-xl">{l.icon}</span><span className="text-[9px] font-black text-slate-400">#{l.n}</span></div><b className="mt-2 block text-[11px] leading-4 text-slate-800">{l.title}</b></button>)}</div>
+        <div className="rounded-2xl bg-gradient-to-br from-[#FFF6E9] to-[#F1F1FF] p-5"><span className="text-[10px] font-black tracking-widest text-orange-700">LESSON {courseLessons[lesson].n} / 12</span><h4 className="mt-2 text-xl font-black">{courseLessons[lesson].icon} {courseLessons[lesson].title}</h4><p className="mt-2 text-xs text-slate-600">{courseLessons[lesson].focus}</p><div className="mt-4 rounded-2xl border border-white bg-white/85 p-4"><div className="text-2xl font-black text-slate-900">{courseLessons[lesson].example}</div><div className="mt-1 text-xs font-bold text-violet-700">{courseLessons[lesson].pinyin}</div><div className="mt-1 text-xs text-slate-600">{courseLessons[lesson].english}</div><button onClick={()=>onSpeak(courseLessons[lesson].example)} className="mt-3 rounded-lg bg-violet-50 px-3 py-2 text-xs font-black text-violet-700">🔊 Listen</button></div><p className="mt-3 rounded-xl bg-white/75 p-3 text-xs leading-5 text-slate-600"><b>Teacher's tip:</b> {courseLessons[lesson].tip}</p><button onClick={()=>{if(!done.includes(lesson)){setDone(v=>[...v,lesson]);onAward?.(5);}}} className="mt-4 rounded-xl bg-[#F47762] px-4 py-3 text-xs font-black text-white">{done.includes(lesson)?"Lesson completed ✓":"Mark lesson complete · +5 XP"}</button></div></div>
+    </section>
+    <section className="rounded-3xl border border-violet-100 bg-[#F7F3FF] p-5"><h3 className="font-black">Recommended learning order</h3><div className="mt-3 grid gap-2 md:grid-cols-4">{[{n:"01",title:"Sounds & tones",desc:"Learn Pinyin before memorising words.",target:"Tones",emoji:"🎵"},{n:"02",title:"Words & characters",desc:"Build vocabulary and notice components.",target:"Vocabulary",emoji:"🧩"},{n:"03",title:"Grammar & order",desc:"Learn patterns, then build a sentence.",target:"Grammar",emoji:"🧱"},{n:"04",title:"Stories & review",desc:"Read, listen, answer and retell.",target:"Stories",emoji:"📖"}].map(s=><button key={s.n} onClick={()=>onNavigate(s.target as Parameters<Navigate>[0])} className="rounded-2xl bg-white p-4 text-left"><span className="text-xl">{s.emoji}</span><span className="ml-2 text-[10px] font-black text-violet-700">{s.n}</span><b className="mt-2 block text-xs">{s.title}</b><p className="mt-1 text-[10px] leading-4 text-slate-500">{s.desc}</p></button>)}</div></section>
+  </div>;
+}
+
+const pictureWords = [
+  {emoji:"🍎",hanzi:"苹果",pinyin:"píngguǒ",meaning:"apple",options:["苹果","香蕉","西瓜"]},
+  {emoji:"🐱",hanzi:"猫",pinyin:"māo",meaning:"cat",options:["狗","猫","鸟"]},
+  {emoji:"🐶",hanzi:"狗",pinyin:"gǒu",meaning:"dog",options:["狗","猫","鱼"]},
+  {emoji:"🍵",hanzi:"茶",pinyin:"chá",meaning:"tea",options:["水","茶","咖啡"]},
+  {emoji:"📱",hanzi:"手机",pinyin:"shǒujī",meaning:"mobile phone",options:["电脑","手机","电话"]},
+  {emoji:"📚",hanzi:"书",pinyin:"shū",meaning:"book",options:["书","桌子","椅子"]},
+  {emoji:"🏫",hanzi:"学校",pinyin:"xuéxiào",meaning:"school",options:["医院","学校","商店"]},
+  {emoji:"🍚",hanzi:"米饭",pinyin:"mǐfàn",meaning:"cooked rice",options:["面条","米饭","水果"]},
+  {emoji:"🚌",hanzi:"公共汽车",pinyin:"gōnggòng qìchē",meaning:"bus",options:["出租车","地铁","公共汽车"]},
+  {emoji:"🏠",hanzi:"家",pinyin:"jiā",meaning:"home",options:["家","公司","学校"]}
+];
+
+export function PictureWordQuiz({ onSpeak, onAward }: { onSpeak: Speak; onAward?: Award }) {
+  const [index,setIndex]=useState(0),[choice,setChoice]=useState<string|null>(null),[score,setScore]=useState(0),[done,setDone]=useState(false);
+  const q=pictureWords[index];
+  function answer(v:string){if(choice!==null)return;setChoice(v);if(v===q.hanzi){setScore(s=>s+1);onAward?.(2);}}
+  function next(){if(index===pictureWords.length-1)setDone(true);else{setIndex(v=>v+1);setChoice(null);}}
+  function reset(){setIndex(0);setChoice(null);setScore(0);setDone(false);}
+  return <div className="space-y-5">
+    <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#E3F8EF] via-[#E3F3FF] to-[#FFF0DA] p-5"><div className="relative z-10 max-w-xl"><span className="rounded-full bg-white/80 px-3 py-1 text-[10px] font-black text-emerald-800">LOOK · SAY · REMEMBER</span><h2 className="mt-3 text-3xl font-black">Picture-word match! 🎯</h2><p className="mt-2 text-sm leading-6 text-slate-600">Look at the picture, choose the Chinese word, then listen and say it back. A little visual memory goes a long way.</p></div><img src="/stickers/panda-listening.svg" alt="Panda listening" className="absolute -bottom-4 -right-2 hidden w-40 sm:block"/></section>
+    {done?<div className="rounded-3xl bg-white p-8 text-center shadow-sm"><div className="text-5xl">🎉</div><h3 className="mt-3 text-2xl font-black">Round complete!</h3><div className="mt-2 text-4xl font-black text-violet-700">{score} / {pictureWords.length}</div><p className="mt-2 text-sm text-slate-500">You matched {score} pictures correctly.</p><button onClick={reset} className="mt-5 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Play again</button></div>:<div className="mx-auto max-w-2xl rounded-3xl border border-violet-100 bg-white p-5 shadow-sm md:p-8"><div className="flex items-center justify-between text-xs font-black text-slate-400"><span>PICTURE {index+1} / {pictureWords.length}</span><span>{score} correct ⭐</span></div><div className="mt-5 rounded-[28px] bg-gradient-to-br from-[#FFF4E8] to-[#F1EBFF] p-8 text-center"><div className="text-8xl drop-shadow-sm">{q.emoji}</div><p className="mt-3 text-xs font-bold text-slate-500">Which Chinese word matches this picture?</p></div><div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">{q.options.map(o=><button key={o} disabled={choice!==null} onClick={()=>answer(o)} className={`rounded-xl border px-3 py-4 text-lg font-black ${choice===o?(o===q.hanzi?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-rose-300 bg-rose-50 text-rose-800"):choice!==null&&o===q.hanzi?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-slate-100 bg-white hover:border-violet-300"}`}>{o}</button>)}</div>{choice!==null&&<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4"><div><b className={choice===q.hanzi?"text-emerald-700":"text-rose-700"}>{choice===q.hanzi?"Correct! ✨":"Let's remember it!"}</b><div className="mt-1 text-lg font-black">{q.hanzi} <span className="text-sm font-bold text-violet-700">{q.pinyin}</span></div><p className="text-xs text-slate-500">{q.meaning}</p></div><div className="flex gap-2"><button onClick={()=>onSpeak(q.hanzi)} className="rounded-xl bg-white px-3 py-3 text-xs font-black text-violet-700">🔊 Hear</button><button onClick={next} className="rounded-xl bg-slate-900 px-4 py-3 text-xs font-black text-white">Next →</button></div></div>}</div>}
+  </div>;
+}
