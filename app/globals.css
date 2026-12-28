@@ -2,17 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
+:root {
+  color-scheme: light;
+  --hanzi-ink: #2f2842;
+  --hanzi-coral: #f47762;
+  --hanzi-orange: #ffb56b;
+  --hanzi-violet: #9c83e8;
+  --hanzi-mint: #8bd8bf;
+  --hanzi-sky: #8acbed;
+  --hanzi-cream: #fffaf5;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: #f8f8fc;
-  color: #172033;
+  background:
+    radial-gradient(circle at 4% 8%, rgba(255, 183, 145, .16), transparent 28rem),
+    radial-gradient(circle at 93% 12%, rgba(192, 173, 255, .16), transparent 30rem),
+    radial-gradient(circle at 70% 92%, rgba(141, 222, 199, .12), transparent 26rem),
+    var(--hanzi-cream);
+  color: var(--hanzi-ink);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-button, input, select { font: inherit; }
+
+button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-::selection { background: #e8e5ff; color: #4c1d95; }
+button:not(:disabled) { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
+button:not(:disabled):active { transform: translateY(1px) scale(.99); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(156, 131, 232, .35);
+  outline-offset: 2px;
+}
+::selection { background: #ffe0d5; color: #4c3155; }
+
+@keyframes hanzi-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+.hanzi-float { animation: hanzi-float 4.8s ease-in-out infinite; }
+
+@keyframes hanzi-pop {
+  0% { transform: scale(.96); opacity: .65; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.hanzi-pop { animation: hanzi-pop .2s ease-out both; }
+
+.hanzi-soft-card {
+  border: 1px solid rgba(237, 226, 236, .95);
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 8px 28px rgba(84, 60, 91, .055);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
