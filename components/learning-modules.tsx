@@ -38,10 +38,10 @@ const tonePairCards = [
   { pattern: "1 + 2", hanzi: "中国", pinyin: "Zhōngguó", note: "Keep both tones clear: a steady high first tone, then a rising second tone.", example: "China" },
   { pattern: "2 + neutral", hanzi: "学生", pinyin: "xuésheng", note: "The second syllable is light and short. Do not give every syllable equal weight.", example: "student" },
   { pattern: "4 + neutral", hanzi: "谢谢", pinyin: "xièxie", note: "The first syllable falls clearly; the repeated second syllable is light.", example: "thank you" },
-  { pattern: "4 + 4", hanzi: "不对", pinyin: "bú duì", note: "不 changes from bù to bú before a fourth-tone syllable.", example: "not right" },
+  { pattern: "不: 4 → 2", hanzi: "不对", pinyin: "bú duì", note: "不 changes from its dictionary fourth tone to a rising tone before a fourth-tone syllable.", example: "not right" },
   { pattern: "changed 一", hanzi: "一件", pinyin: "yí jiàn", note: "一 is commonly pronounced yí before a fourth-tone syllable.", example: "one item" },
-  { pattern: "3 + 3", hanzi: "可以", pinyin: "kě yǐ → ké yǐ", note: "In connected speech the first third tone becomes rising; the spelling remains kěyǐ.", example: "may; can" },
-  { pattern: "4 + 1", hanzi: "不是", pinyin: "bú shì", note: "不 is bú before 是 (fourth tone); keep the following fall crisp.", example: "is not" }
+  { pattern: "3 + 3", hanzi: "可以", pinyin: "kěyǐ", note: "In connected speech the first syllable takes a rising contour; the standard written Pinyin remains kěyǐ.", example: "may; can" },
+  { pattern: "不 + 4", hanzi: "不是", pinyin: "bú shì", note: "Say bú before 是; let the following fourth tone fall clearly.", example: "is not" }
 ];
 
 function ToneContour({ tone, ink }: { tone: number; ink: string }) {
