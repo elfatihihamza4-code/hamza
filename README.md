@@ -8,7 +8,7 @@ This branch contains the expanded learning-platform foundation. It is intentiona
 
 - Personal dashboard with XP, streaks, weekly activity and skill indicators.
 - Structured learning path across four curated difficulty bands.
-- Vocabulary library with Hanzi, tone-marked Pinyin, English, optional Arabic, examples, usage notes, search and saved words.
+- Full cumulative HSK 3.0 Levels 1–4 vocabulary library: 2,000 syllabus entries with Hanzi, tone-marked Pinyin, part of speech, English glosses, level filters, search, paginated browsing, saved words and spaced review. The original 48 curated words retain Arabic glosses and example sentences.
 - Spaced-repetition flashcards with Again / Hard / Good / Easy scheduling.
 - Five original graded stories with sentence-level audio, Pinyin and English toggles, vocabulary links and comprehension questions.
 - Listening practice with replay and comprehension checks.
@@ -22,16 +22,19 @@ This branch contains the expanded learning-platform foundation. It is intentiona
 
 ## Curriculum integrity
 
-The app keeps **HSK 3.0** and **legacy HSK 2.0** as separate track selections. The included word bank and lessons are curated learning examples arranged into four internal difficulty bands. They are **not** a full official HSK vocabulary or grammar import, and the practice centre does not claim to reproduce official test formats or scoring.
+The vocabulary library now contains the complete **2,000-entry cumulative HSK 3.0 vocabulary list through Level 4**, following the November 2025 examination syllabus: 300 Level 1 entries, 200 Level 2 entries, 500 Level 3 entries and 1,000 Level 4 entries. The dataset preserves the syllabus entry IDs, levels, Pinyin, source part-of-speech labels (normalized for display), and source-page references.
 
-The new HSK 3.0 framework has nine levels. Official syllabus data should be imported as its own versioned dataset before using this application for official exam-readiness claims. Keep legacy HSK 2.0 content in a separate dataset.
+The syllabus does not provide English or Arabic translations. English glosses are learner aids adapted from a separate CC BY-SA 4.0 dataset; they are not official CTI translations. Arabic glosses, usage notes and example sentences are currently available for the 48 original curated starter words. Other vocabulary entries show their English gloss and do not pretend to have a verified example sentence. See [data/HSK-VOCABULARY-SOURCES.md](data/HSK-VOCABULARY-SOURCES.md) for attribution and license details.
+
+The nine-level HSK 3.0 framework is distinct from legacy HSK 2.0. This branch currently loads the new HSK 3.0 vocabulary only. Grammar lessons, stories, listening tasks and exam drills remain curated practice material and are not an official question bank or score predictor.
 
 ## Integrations and current boundaries
 
 | Feature | Current state |
 |---|---|
 | Navigation, learning modules and exercises | Implemented in this branch |
-| Vocabulary, stories and grammar content | Curated starter dataset |
+| Vocabulary | Full cumulative HSK 3.0 Levels 1–4 list (2,000 syllabus entries); 48 words have curated Arabic, notes and examples |
+| Stories and grammar content | Original curated learning material |
 | Learner progress | Saved in browser localStorage |
 | Spaced review | Local scheduler implemented |
 | Mandarin tutor | Real ElevenLabs conversational agent configured |
@@ -83,4 +86,4 @@ Open http://localhost:3000.
 
 ## Branch and deployment
 
-This expanded implementation is currently on `feature/full-hanzi-platform). The existing production `main` branch is left unchanged until the preview is reviewed and approved for promotion.
+This expanded implementation is currently on `feature/full-hanzi-platform`. The existing production `main` branch is left unchanged until the preview is reviewed and approved for promotion.
