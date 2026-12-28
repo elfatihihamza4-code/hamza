@@ -45,13 +45,21 @@ export default function AccountSync({
         ? await client.auth.signUp({ email: email.trim(), password })
         : await client.auth.signInWithPassword({ email: email.trim(), password });
       if (result.error) throw result.error;
-      if (result.data.user) {
+      if (mode === "signup") {
+        if (result.data.session && result.data.user) {
+          setUserId(result.data.user.id);
+          setAddress(result.data.user.email || email);
+          setMessage("Account created and signed in. You can now save or load your learning progress.");
+        } else {
+          setUserId("");
+          setAddress(email.trim());
+          setMessage("Account created. Check your email to confirm the address, then return here and sign in.");
+        }
+      } else if (result.data.user) {
         setUserId(result.data.user.id);
         setAddress(result.data.user.email || email);
+        setMessage("Signed in. You can now load or save your learning progress.");
       }
-      setMessage(mode === "signup"
-        ? "Account created. Check your email if confirmation is enabled, then sign in."
-        : "Signed in. You can now load or save your learning progress.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Authentication failed.");
     } finally {
