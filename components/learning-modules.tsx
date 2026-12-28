@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import radicals from "@/data/radicals-214.json";
+import frequencyData from "@/data/frequency-1000.json";
 
 type Speak = (text: string) => void;
 type Award = (points: number) => void;
@@ -273,5 +274,74 @@ export function PictureWordQuiz({ onSpeak, onAward }: { onSpeak: Speak; onAward?
   return <div className="space-y-5">
     <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#E3F8EF] via-[#E3F3FF] to-[#FFF0DA] p-5"><div className="relative z-10 max-w-xl"><span className="rounded-full bg-white/80 px-3 py-1 text-[10px] font-black text-emerald-800">LOOK · SAY · REMEMBER</span><h2 className="mt-3 text-3xl font-black">Picture-word match! 🎯</h2><p className="mt-2 text-sm leading-6 text-slate-600">Look at the picture, choose the Chinese word, then listen and say it back. A little visual memory goes a long way.</p></div><img src="/stickers/panda-listening.svg" alt="Panda listening" className="absolute -bottom-4 -right-2 hidden w-40 sm:block"/></section>
     {done?<div className="rounded-3xl bg-white p-8 text-center shadow-sm"><div className="text-5xl">🎉</div><h3 className="mt-3 text-2xl font-black">Round complete!</h3><div className="mt-2 text-4xl font-black text-violet-700">{score} / {pictureWords.length}</div><p className="mt-2 text-sm text-slate-500">You matched {score} pictures correctly.</p><button onClick={reset} className="mt-5 rounded-xl bg-violet-700 px-5 py-3 text-xs font-black text-white">Play again</button></div>:<div className="mx-auto max-w-2xl rounded-3xl border border-violet-100 bg-white p-5 shadow-sm md:p-8"><div className="flex items-center justify-between text-xs font-black text-slate-400"><span>PICTURE {index+1} / {pictureWords.length}</span><span>{score} correct ⭐</span><span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-black text-emerald-700">{q.category}</span></div><div className="mt-5 rounded-[28px] bg-gradient-to-br from-[#FFF4E8] to-[#F1EBFF] p-8 text-center"><div className="text-8xl drop-shadow-sm hanzi-float">{q.emoji}</div><p className="mt-3 text-xs font-bold text-slate-500">Which Chinese word matches this picture?</p><span className="mt-2 inline-flex rounded-full bg-white/75 px-3 py-1 text-[9px] font-black uppercase tracking-widest text-slate-400">Look · recall · choose</span></div><div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">{q.options.map(o=><button key={o} disabled={choice!==null} onClick={()=>answer(o)} className={`rounded-xl border px-3 py-4 text-lg font-black ${choice===o?(o===q.hanzi?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-rose-300 bg-rose-50 text-rose-800"):choice!==null&&o===q.hanzi?"border-emerald-300 bg-emerald-50 text-emerald-800":"border-slate-100 bg-white hover:border-violet-300"}`}>{o}</button>)}</div>{choice!==null&&<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4"><div><b className={choice===q.hanzi?"text-emerald-700":"text-rose-700"}>{choice===q.hanzi?"Correct! ✨":"Let's remember it!"}</b><div className="mt-1 text-lg font-black">{q.hanzi} <span className="text-sm font-bold text-violet-700">{q.pinyin}</span></div><p className="text-xs text-slate-500">{q.meaning}</p></div><div className="flex gap-2"><button onClick={()=>onSpeak(q.hanzi)} className="rounded-xl bg-white px-3 py-3 text-xs font-black text-violet-700">🔊 Hear</button><button onClick={next} className="rounded-xl bg-slate-900 px-4 py-3 text-xs font-black text-white">Next →</button></div></div>}</div>}
+  </div>;
+}
+
+
+type FrequencyWord = {rank:number;hanzi:string;pinyin:string;pos:string;hsk:number|null;meaning:string;example:string};
+const frequencyWords = frequencyData.words as FrequencyWord[];
+const frequencyPictures:Record<string,string> = {
+  "我":"🙋","的":"🔗","了":"✅","你":"🙂","是":"✔️","在":"📍","他":"👨","吗":"❓",
+  "有":"🧺","不":"🚫","我们":"👫","很":"✨","去":"🚶","说":"💬","好":"🌟","她":"👩",
+  "什么":"❔","要":"🎯","人":"🧍","会":"💡","都":"👥","这":"👉","就":"⚡","做":"🛠️",
+  "没有":"❌","想":"💭","喜欢":"❤️","吃":"🥢","来":"👋","给":"🎁","看":"👀","上":"⬆️",
+  "和":"🤝","今天":"☀️","可以":"👍","朋友":"🧑‍🤝‍🧑","明天":"🌅","茶":"🍵","书":"📚","水":"💧",
+  "猫":"🐱","狗":"🐶","苹果":"🍎","学校":"🏫","手机":"📱","咖啡":"☕","电影":"🎬","地铁":"🚇",
+  "老师":"🧑‍🏫","学生":"🧑‍🎓","足球":"⚽","家":"🏠","医院":"🏥","钱":"💴","工作":"💼"
+};
+export function FrequencyWordLibrary({onSpeak,onLearned,learnedIds=[]}:{onSpeak:Speak;onLearned?:(rank:number)=>void;learnedIds?:string[]}) {
+  const [query,setQuery]=useState("");
+  const [hsk,setHsk]=useState("all");
+  const [range,setRange]=useState("all");
+  const [page,setPage]=useState(0);
+  const [mode,setMode]=useState<"browse"|"cards">("browse");
+  const [cardIndex,setCardIndex]=useState(0);
+  const [showAnswer,setShowAnswer]=useState(false);
+  const filtered=useMemo(()=>frequencyWords.filter(w=>
+    (range==="all"||w.rank<=100) &&
+    (hsk==="all"||(hsk==="none"?w.hsk===null:w.hsk===Number(hsk))) &&
+    (!query.trim()||`${w.rank} ${w.hanzi} ${w.pinyin} ${w.meaning} ${w.pos} ${w.example}`.toLowerCase().includes(query.trim().toLowerCase()))
+  ),[query,hsk,range]);
+  const pageSize=24;
+  const visible=filtered.slice(page*pageSize,(page+1)*pageSize);
+  const activeCard=filtered.length?filtered[cardIndex%filtered.length]:null;
+  function changeFilter(fn:()=>void){fn();setPage(0);setCardIndex(0);setShowAnswer(false);}
+  function nextCard(){setCardIndex(v=>(v+1)%Math.max(1,filtered.length));setShowAnswer(false);}
+  return <div className="space-y-5">
+    <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#FFE5D8] via-[#F5E7FF] to-[#DFF6F3] p-5 md:p-7">
+      <div className="relative z-10 max-w-2xl">
+        <span className="rounded-full bg-white/85 px-3 py-1 text-[10px] font-black tracking-widest text-rose-700">YOUR UPLOADED FREQUENCY BOOK</span>
+        <h2 className="mt-4 text-3xl font-black text-slate-900 md:text-4xl">The 1,000 most common words 📚</h2>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">The source book ranks everyday words from most frequent to less frequent. Start with the top 100, learn words in short phrases, and work through ten new words a day.</p>
+        <div className="mt-4 flex flex-wrap gap-2"><span className="rounded-full bg-white/90 px-3 py-2 text-xs font-black text-violet-700">1,000 ranked words</span><span className="rounded-full bg-white/90 px-3 py-2 text-xs font-black text-emerald-700">Pinyin + examples</span><span className="rounded-full bg-white/90 px-3 py-2 text-xs font-black text-orange-700">10 words/day · 100 days</span></div>
+      </div>
+      <img src="/stickers/panda-reading.svg" alt="Panda reading a vocabulary book" className="pointer-events-none absolute -bottom-5 -right-4 hidden w-44 drop-shadow-xl sm:block md:w-56"/>
+      <span className="absolute right-44 top-5 rotate-12 text-3xl">✨</span>
+    </section>
+    <div className="grid gap-3 sm:grid-cols-3">
+      <div className="rounded-2xl border border-orange-100 bg-white p-4"><div className="text-[10px] font-black text-orange-700">TOP 100</div><div className="mt-2 text-2xl font-black">50%</div><p className="mt-1 text-[10px] leading-4 text-slate-500">The book highlights how the first 100 words cover a large share of everyday text.</p></div>
+      <div className="rounded-2xl border border-violet-100 bg-white p-4"><div className="text-[10px] font-black text-violet-700">SOURCE COVERAGE</div><div className="mt-2 text-2xl font-black">1–1,000</div><p className="mt-1 text-[10px] leading-4 text-slate-500">Frequency order is kept exactly as in the uploaded book.</p></div>
+      <div className="rounded-2xl border border-emerald-100 bg-white p-4"><div className="text-[10px] font-black text-emerald-700">DAILY ROUTINE</div><div className="mt-2 text-2xl font-black">10/day</div><p className="mt-1 text-[10px] leading-4 text-slate-500">One hundred days to go through the whole list once.</p></div>
+    </div>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex gap-2">
+        <button onClick={()=>{setMode("browse");setPage(0);}} className={`rounded-xl px-4 py-3 text-xs font-black ${mode==="browse"?"bg-violet-700 text-white":"border bg-white text-slate-600"}`}>Browse word list</button>
+        <button onClick={()=>{setMode("cards");setCardIndex(0);setShowAnswer(false);}} className={`rounded-xl px-4 py-3 text-xs font-black ${mode==="cards"?"bg-violet-700 text-white":"border bg-white text-slate-600"}`}>Flashcards 🎴</button>
+      </div>
+      <span className="text-xs font-bold text-slate-400">{filtered.length} words in this view</span>
+    </div>
+    <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_auto]">
+      <input value={query} onChange={e=>changeFilter(()=>setQuery(e.target.value))} placeholder="Search rank, Hanzi, Pinyin, meaning or example…" className="rounded-xl border border-violet-100 bg-white px-4 py-3 text-sm outline-none focus:border-violet-400"/>
+      <select value={hsk} onChange={e=>changeFilter(()=>setHsk(e.target.value))} className="rounded-xl border bg-white px-4 py-3 text-xs font-bold"><option value="all">All HSK tags</option>{[1,2,3,4,5,6].map(n=><option key={n} value={String(n)}>HSK {n}</option>)}<option value="none">No HSK tag in source</option></select>
+      <select value={range} onChange={e=>changeFilter(()=>setRange(e.target.value))} className="rounded-xl border bg-white px-4 py-3 text-xs font-bold"><option value="all">All 1,000</option><option value="100">Top 100 only</option></select>
+    </div>
+    {mode==="cards" ? <div className="mx-auto w-full max-w-xl rounded-[30px] border border-violet-100 bg-white p-6 text-center shadow-lg shadow-violet-100/50">
+      {activeCard?<><div className="flex items-center justify-between text-[10px] font-black text-slate-400"><span>FREQUENCY RANK #{activeCard.rank}</span><span>{activeCard.hsk===null?"No HSK tag":`HSK ${activeCard.hsk}`}</span></div><div className="mt-7 text-6xl">{frequencyPictures[activeCard.hanzi]||"🀄"}</div><div className="mt-3 text-7xl font-black">{activeCard.hanzi}</div>{showAnswer?<><div className="mt-3 text-xl font-black text-violet-700">{activeCard.pinyin}</div><div className="mt-2 text-base font-bold">{activeCard.meaning}</div><div className="mt-1 text-xs text-slate-400">{activeCard.pos}</div><div className="mt-4 rounded-2xl bg-emerald-50 p-3 text-left"><p className="text-xs font-bold text-emerald-900">{activeCard.example}</p></div><button onClick={()=>onSpeak(activeCard.hanzi)} className="mt-4 rounded-xl bg-white px-4 py-3 text-xs font-black text-violet-700 shadow-sm">🔊 Hear word</button></>:<p className="mt-3 text-sm text-slate-400">Try to recall the Pinyin and meaning before revealing.</p>}<div className="mt-6 flex gap-2"><button onClick={()=>setShowAnswer(v=>!v)} className="flex-1 rounded-xl bg-violet-700 py-3 text-xs font-black text-white">{showAnswer?"Hide answer":"Reveal answer"}</button><button onClick={nextCard} className="rounded-xl border px-4 py-3 text-xs font-black">Next →</button></div><button disabled={learnedIds.includes("frequency-"+activeCard.rank)} onClick={()=>onLearned?.(activeCard.rank)} className="mt-3 w-full rounded-xl bg-emerald-50 py-3 text-xs font-black text-emerald-800 disabled:opacity-50">{learnedIds.includes("frequency-"+activeCard.rank)?"Learned ✓":"Mark this word learned · +10 XP"}</button></>:<div className="py-10 text-sm text-slate-400">No words match this filter. Try another search.</div>}
+    </div> : <>
+      <div className="flex items-center justify-between text-xs text-slate-400"><span>Showing {filtered.length?Math.min(page*pageSize+1,filtered.length):0}–{Math.min((page+1)*pageSize,filtered.length)} of {filtered.length}</span><span>Source order · rank 1 first</span></div>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{visible.map(w=>{const learned=learnedIds.includes("frequency-"+w.rank);return <article key={w.rank} className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"><div className="flex items-center justify-between"><span className="rounded-full bg-orange-50 px-2.5 py-1 text-[9px] font-black text-orange-800">RANK #{w.rank}</span><span className="rounded-full bg-violet-50 px-2.5 py-1 text-[9px] font-black text-violet-700">{w.hsk===null?"HSK —":`HSK ${w.hsk}`}</span></div><div className="mt-3 flex items-center gap-3"><span className="text-3xl">{frequencyPictures[w.hanzi]||"🀄"}</span><div className="min-w-0"><div className="text-3xl font-black text-slate-900">{w.hanzi}</div><div className="text-sm font-black text-violet-700">{w.pinyin}</div></div><button onClick={()=>onSpeak(w.hanzi)} className="ml-auto rounded-xl bg-violet-50 p-2.5 text-violet-700" aria-label={`Listen to ${w.hanzi}`}>🔊</button></div><div className="mt-3 text-sm font-extrabold text-slate-800">{w.meaning}</div><div className="mt-1 text-[10px] text-slate-400">{w.pos}</div><div className="mt-3 rounded-xl bg-slate-50 p-3 text-[10px] leading-5 text-slate-600">{w.example}</div><button onClick={()=>onLearned?.(w.rank)} disabled={learned} className="mt-3 w-full rounded-lg bg-emerald-50 py-2.5 text-[10px] font-black text-emerald-800 disabled:opacity-50">{learned?"Learned ✓":"Mark learned · +10 XP"}</button></article>;})}</div>
+      {filtered.length>pageSize&&<div className="flex justify-center gap-2"><button disabled={page===0} onClick={()=>setPage(v=>v-1)} className="rounded-xl border bg-white px-4 py-2.5 text-xs font-black disabled:opacity-30">← Previous</button><button disabled={(page+1)*pageSize>=filtered.length} onClick={()=>setPage(v=>v+1)} className="rounded-xl border bg-white px-4 py-2.5 text-xs font-black disabled:opacity-30">Next words →</button></div>}
+    </>}
+    <div className="rounded-2xl border border-sky-100 bg-sky-50 p-4 text-[10px] leading-5 text-sky-900"><b>Source note:</b> The rank and HSK tag are kept from your uploaded frequency book. This is a separate frequency ranking, not the official HSK vocabulary sequence; HSK tags are the source's annotations.</div>
   </div>;
 }
