@@ -1,3 +1,5 @@
+import hsk30Level1To4 from "@/data/hsk30-level1-4.json";
+
 export type LearningBand = 1 | 2 | 3 | 4;
 export type ExampleSentence = { hanzi: string; pinyin: string; english: string };
 export type VocabularyWord = {
@@ -14,7 +16,7 @@ export type VocabularyWord = {
   related?: string[];
 };
 
-export const vocabulary: VocabularyWord[] = [
+const curatedVocabulary: VocabularyWord[] = [
   {id:"nihao",hanzi:"你好",pinyin:"nǐ hǎo",meaning:"hello; hi",arabic:"مرحباً",partOfSpeech:"greeting",band:1,topic:"Greetings",note:"A friendly everyday greeting.",examples:[{hanzi:"你好！我叫安娜。",pinyin:"Nǐ hǎo! Wǒ jiào Ānnà.",english:"Hello! My name is Anna."}],related:["再见","谢谢"]},
   {id:"zaijian",hanzi:"再见",pinyin:"zàijiàn",meaning:"goodbye; see you again",arabic:"إلى اللقاء",partOfSpeech:"greeting",band:1,topic:"Greetings",note:"A common way to say goodbye.",examples:[{hanzi:"明天见，再见！",pinyin:"Míngtiān jiàn, zàijiàn!",english:"See you tomorrow. Goodbye!"}]},
   {id:"xiexie",hanzi:"谢谢",pinyin:"xièxie",meaning:"thank you",arabic:"شكراً",partOfSpeech:"verb",band:1,topic:"Greetings",note:"Often followed by a person or reason.",examples:[{hanzi:"谢谢你的帮助。",pinyin:"Xièxie nǐ de bāngzhù.",english:"Thank you for your help."}]},
@@ -64,6 +66,25 @@ export const vocabulary: VocabularyWord[] = [
   {id:"fuzhe",hanzi:"负责",pinyin:"fùzé",meaning:"to be responsible for",arabic:"مسؤول عن",partOfSpeech:"verb / adjective",band:4,topic:"Work",note:"Often followed by the task or area someone is responsible for.",examples:[{hanzi:"她负责这个项目。",pinyin:"Tā fùzé zhège xiàngmù.",english:"She is responsible for this project."}]},
   {id:"jixu",hanzi:"继续",pinyin:"jìxù",meaning:"to continue",arabic:"يواصل؛ يستمر",partOfSpeech:"verb",band:4,topic:"Study & work",note:"Usually followed by an action.",examples:[{hanzi:"休息以后，我们继续学习。",pinyin:"Xiūxi yǐhòu, wǒmen jìxù xuéxí.",english:"After resting, we continue studying."}]}
 ];
+
+const curatedVocabularyByHanzi = new Map(curatedVocabulary.map((word) => [word.hanzi, word]));
+
+export const vocabulary: VocabularyWord[] = hsk30Level1To4.map((entry) => {
+  const curated = curatedVocabularyByHanzi.get(entry.hanzi);
+  return {
+    id: curated?.id ?? `hsk30-${entry.id}`,
+    hanzi: entry.hanzi,
+    pinyin: entry.pinyin,
+    meaning: entry.meaning,
+    arabic: curated?.arabic ?? "",
+    partOfSpeech: entry.partOfSpeech || "word",
+    band: entry.level as LearningBand,
+    topic: curated?.topic ?? `HSK ${entry.level}`,
+    note: curated?.note ?? "Listed in the November 2025 HSK 3.0 examination syllabus. English glosses are learner aids, not official translations.",
+    examples: curated?.examples ?? [],
+    ...(curated?.related ? { related: curated.related } : {})
+  };
+});
 
 export type StorySentence = { hanzi: string; pinyin: string; english: string };
 export type Story = { id: string; title: string; band: LearningBand; topic: string; summary: string; sentences: StorySentence[]; vocabularyIds: string[]; question: string; choices: string[]; answer: string; explanation: string };
@@ -135,6 +156,5 @@ export const learningPlans = [
 ];
 
 export const curriculumTracks = [
-  {id:"hsk3",title:"HSK 3.0",subtitle:"Three stages · nine levels",description:"The current official framework. The included lessons are curated practice material and are not a complete imported official vocabulary list."},
-  {id:"hsk2",title:"Legacy HSK 2.0",subtitle:"Six levels",description:"A separate legacy track for learners using older textbooks or preparing for an older syllabus. Its content is not merged with HSK 3.0."}
+  {id:"hsk3",title:"HSK 3.0 · 2025 exam syllabus",subtitle:"Levels 1–4 · 2,000 vocabulary entries",description:"The complete cumulative HSK 3.0 vocabulary list through Level 4: 300 + 200 + 500 + 1,000 entries. English glosses are learner aids, not official translations."}
 ];
