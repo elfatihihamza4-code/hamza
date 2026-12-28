@@ -22,7 +22,7 @@ import {
 
 type View = "Overview"|"Learning path"|"Book library"|"Frequency list"|"Reading lab"|"Worksheet pack"|"Tones"|"Radicals"|"Picture quiz"|"Vocabulary"|"Flashcards"|"Stories"|"Listening lab"|"Speaking lab"|"Writing lab"|"Grammar"|"Sentence builder"|"Games"|"HSK exam center"|"Study plans"|"Progress"|"AI teacher"|"Settings";
 const bandName:Record<LearningBand,string>={1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4"};
-const stories:Story[]=[...coreStories,...anthologyStoryData.stories];
+const stories:Story[]=[...coreStories,...(anthologyStoryData.stories as unknown as Story[])];
 const vocabularyStickers:Record<string,string>={
   "苹果":"🍎","猫":"🐱","狗":"🐶","茶":"🍵","手机":"📱","书":"📚","学校":"🏫","米饭":"🍚","公共汽车":"🚌","家":"🏠",
   "香蕉":"🍌","西瓜":"🍉","咖啡":"☕","牛奶":"🥛","鱼":"🐟","电脑":"🖥️","医院":"🏥","商店":"🛍️","出租车":"🚕","地铁":"🚇",
