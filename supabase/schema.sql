@@ -51,11 +51,20 @@ create table if not exists public.lesson_progress (
   primary key (user_id, lesson_id)
 );
 
+-- A single JSON snapshot supports safe cross-device progress backup.
+-- Detailed event tables above remain available for future analytics.
+create table if not exists public.learner_state (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  state jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
 alter table public.profiles enable row level security;
 alter table public.word_progress enable row level security;
 alter table public.study_sessions enable row level security;
 alter table public.story_progress enable row level security;
 alter table public.lesson_progress enable row level security;
+alter table public.learner_state enable row level security;
 
 drop policy if exists "profiles_select_own" on public.profiles;
 create policy "profiles_select_own" on public.profiles
@@ -121,3 +130,15 @@ grant select, insert, update, delete on public.word_progress to authenticated;
 grant select, insert, delete on public.study_sessions to authenticated;
 grant select, insert, update on public.story_progress to authenticated;
 grant select, insert, delete on public.lesson_progress to authenticated;
+
+drop policy if exists "learner_state_select_own" on public.learner_state;
+create policy "learner_state_select_own" on public.learner_state
+  for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists "learner_state_insert_own" on public.learner_state;
+create policy "learner_state_insert_own" on public.learner_state
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+drop policy if exists "learner_state_update_own" on public.learner_state;
+create policy "learner_state_update_own" on public.learner_state
+  for update to authenticated using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+grant select, insert, update on public.learner_state to authenticated;
