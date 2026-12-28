@@ -14,13 +14,13 @@ import {
 import AccountSync from "@/components/account-sync";
 import characterCards from "@/data/character-practice-198.json";
 import anthologyStoryData from "@/data/story-anthology-27.json";
-import { BookLibrary, FrequencyWordLibrary, PictureWordQuiz, RadicalExplorer, ToneLab } from "@/components/learning-modules";
+import { BookLibrary, FrequencyWordLibrary, PictureWordQuiz, RadicalExplorer, ReadingPracticeLab, ToneLab, WorksheetPack } from "@/components/learning-modules";
 import {
   emptyProgress, getLocalDateKey, getStreak, minutesStudiedThisWeek,
   scheduleReview, STORAGE_KEY, type LearnerProgress, type ReviewRating, type SkillName
 } from "@/lib/progress";
 
-type View = "Overview"|"Learning path"|"Book library"|"Frequency list"|"Tones"|"Radicals"|"Picture quiz"|"Vocabulary"|"Flashcards"|"Stories"|"Listening lab"|"Speaking lab"|"Writing lab"|"Grammar"|"Sentence builder"|"Games"|"HSK exam center"|"Study plans"|"Progress"|"AI teacher"|"Settings";
+type View = "Overview"|"Learning path"|"Book library"|"Frequency list"|"Reading lab"|"Worksheet pack"|"Tones"|"Radicals"|"Picture quiz"|"Vocabulary"|"Flashcards"|"Stories"|"Listening lab"|"Speaking lab"|"Writing lab"|"Grammar"|"Sentence builder"|"Games"|"HSK exam center"|"Study plans"|"Progress"|"AI teacher"|"Settings";
 const bandName:Record<LearningBand,string>={1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4"};
 const stories:Story[]=[...coreStories,...anthologyStoryData.stories];
 const vocabularyStickers:Record<string,string>={
@@ -66,6 +66,8 @@ const descriptions:Record<View,{eyebrow:string;title:string;description:string}>
 "Learning path":{eyebrow:"YOUR ROADMAP",title:"Learn in the right order.",description:"A structured route through vocabulary, grammar, tones, characters, listening, reading, speaking and writing."},
 "Book library":{eyebrow:"YOUR STUDY SHELF",title:"Your books, turned into practice.",description:"Explore lessons adapted from your uploaded course books, workbooks, character guides and story collections."},
 "Frequency list":{eyebrow:"THE WORDS YOU MEET MOST",title:"Build a high-frequency vocabulary.",description:"Work through the 1,000-word frequency ranking in your uploaded book, with source Pinyin, meanings, HSK tags, audio and examples."},
+"Reading lab":{eyebrow:"READ SIGNS, MESSAGES & STORIES",title:"Read Chinese you see every day.",description:"Practise real-life signs, directions, short messages and beginner micro-stories with Pinyin and comprehension checks."},
+"Worksheet pack":{eyebrow:"HSK 1 WORKBOOK PRACTICE",title:"Thirty small skills checks.",description:"Work through original vocabulary, grammar, word-order, translation and mini-reading tasks."},
 "Tones":{eyebrow:"PRONUNCIATION & PINYIN",title:"Hear the melody of Mandarin.",description:"Learn all four tones, the neutral tone, tone changes and mouth-shape cues, then test your ear."},
 "Radicals":{eyebrow:"CHARACTER DETECTIVE",title:"Find the building blocks.",description:"Search all 214 radicals by form, meaning, Pinyin, stroke count and example characters."},
 "Picture quiz":{eyebrow:"VISUAL VOCABULARY",title:"Learn Chinese with pictures.",description:"Match everyday objects and actions to Chinese words, hear the pronunciation and earn points."},
@@ -90,10 +92,10 @@ const skillInfo:{key:SkillName;label:string;icon:typeof Headphones}[]=[
 {key:"vocabulary",label:"Vocabulary",icon:Library},{key:"grammar",label:"Grammar",icon:Languages}
 ];
 const groups:{name:string;items:{name:View;icon:typeof Home}[]}[]=[
-{name:"START HERE",items:[{name:"Overview",icon:Home},{name:"Learning path",icon:Compass},{name:"Book library",icon:Library},{name:"Frequency list",icon:BookMarked},{name:"Tones",icon:Waves},{name:"Radicals",icon:Layers}]},
+{name:"START HERE",items:[{name:"Overview",icon:Home},{name:"Learning path",icon:Compass},{name:"Book library",icon:Library},{name:"Frequency list",icon:BookMarked},{name:"Reading lab",icon:BookOpen},{name:"Tones",icon:Waves},{name:"Radicals",icon:Layers}]},
 {name:"WORDS & STORIES",items:[{name:"Vocabulary",icon:BookOpen},{name:"Flashcards",icon:Layers},{name:"Picture quiz",icon:Sparkles},{name:"Stories",icon:Library}]},
 {name:"FOUR SKILLS",items:[{name:"Listening lab",icon:Headphones},{name:"Speaking lab",icon:Mic},{name:"Writing lab",icon:NotebookPen}]},
-{name:"PRACTICE",items:[{name:"Grammar",icon:Languages},{name:"Sentence builder",icon:ListChecks},{name:"Games",icon:Zap},{name:"HSK exam center",icon:GraduationCap}]},
+{name:"PRACTICE",items:[{name:"Grammar",icon:Languages},{name:"Sentence builder",icon:ListChecks},{name:"Games",icon:Zap},{name:"Worksheet pack",icon:NotebookPen},{name:"HSK exam center",icon:GraduationCap}]},
 {name:"YOUR JOURNEY",items:[{name:"Study plans",icon:CalendarDays},{name:"Progress",icon:BarChart3},{name:"AI teacher",icon:Brain},{name:"Settings",icon:Settings}]}
 ];
 function playBrowser(text:string,rate:number){if(typeof window==="undefined"||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=rate;window.speechSynthesis.speak(u);}
@@ -156,6 +158,8 @@ export default function LearningApp(){
    {view==="Radicals"&&<RadicalExplorer onSpeak={say}/>}
    {view==="Book library"&&<BookLibrary onSpeak={say} onNavigate={setView} completedLessons={p.completedLessons} onCompleteLesson={completeBookLesson}/>}
    {view==="Frequency list"&&<FrequencyWordLibrary onSpeak={say} learnedIds={p.learned} onLearned={(rank)=>learned("frequency-"+rank)}/>}
+   {view==="Reading lab"&&<ReadingPracticeLab onSpeak={say}/>}
+   {view==="Worksheet pack"&&<WorksheetPack/>}
    {view==="Picture quiz"&&<PictureWordQuiz onSpeak={say} onAward={(points)=>awardXp("vocabulary",points)}/>}
    {view==="Overview"&&<div className="space-y-5">
     <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF7F66] via-[#F59D75] to-[#A68AF1] p-6 text-white shadow-xl shadow-orange-100 md:p-9"><div className="relative z-10 max-w-2xl"><Tag tone="green">YOUR DAILY PRACTICE</Tag><h2 className="mt-4 text-3xl font-black md:text-4xl">你好！Let's make your Chinese more natural.</h2><p className="mt-3 max-w-lg text-sm leading-6 text-white/80">Build vocabulary, hear Mandarin and practise the situations you meet in everyday life in China.</p><div className="mt-6 flex flex-wrap gap-3"><button onClick={()=>setView("Learning path")} className="rounded-xl bg-white px-5 py-3 text-xs font-black text-[#A14E67] shadow-sm">Continue learning <ArrowRight className="ml-1 inline" size={14}/></button><button onClick={()=>setView("Flashcards")} className="rounded-xl border border-white/40 bg-white/15 px-5 py-3 text-xs font-black shadow-sm backdrop-blur-sm">Review {due.length} due words</button></div></div><img src="/stickers/panda-teacher.svg" alt="Your friendly panda Mandarin tutor" className="pointer-events-none absolute -bottom-6 -right-2 hidden w-52 drop-shadow-2xl sm:block md:w-64"/></div>
