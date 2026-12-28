@@ -7,15 +7,19 @@ This branch contains the expanded learning-platform foundation. It is intentiona
 ## Learning modules
 
 - Personal dashboard with XP, streaks, weekly activity and skill indicators.
-- Structured learning path across four curated difficulty bands.
-- Full cumulative HSK 3.0 Levels 1–4 vocabulary library: 2,000 syllabus entries with Hanzi, tone-marked Pinyin, part of speech, English glosses, level filters, search, paginated browsing, saved words and spaced review. The original 48 curated words retain Arabic glosses and example sentences.
-- Spaced-repetition flashcards with Again / Hard / Good / Easy scheduling.
-- Five original graded stories with sentence-level audio, Pinyin and English toggles, vocabulary links and comprehension questions.
+- Structured learning path across four HSK difficulty bands.
+- Full cumulative HSK 3.0 Levels 1–4 vocabulary library: 2,000 syllabus entries with Hanzi, tone-marked Pinyin, parts of speech, English glosses, HSK filters, search, paginated browsing, saved words and spaced review. The original 48 curated words retain Arabic glosses and example sentences.
+- Dedicated tones course with first / second / third / fourth and neutral tones, pitch-contour diagrams, tone changes, mouth-shape cues, audio buttons and a tone-identification quiz.
+- Searchable explorer for all 214 Chinese radicals, with the source guide's top 50 highlighted, stroke-count filters, alternate forms, Pinyin, meanings and example-character notes.
+- Character writing selector with 198 unique study cards adapted from the two 100-character component workbooks, including Pinyin, short meanings and component cues.
+- A colorful visual vocabulary matching game, four original panda sticker illustrations and a brighter pastel interface.
+- A book shelf and 12-lesson HSK 1 course roadmap, with original example sentences and practical study tips.
+- 24 guided beginner grammar patterns, with examples, common mistakes and quick checks.
+- Eight original graded stories with Pinyin, English support, vocabulary links and comprehension questions, following a read / understand / retell learning loop.
 - Listening practice with replay and comprehension checks.
 - Speaking studio with a connected ElevenLabs Mandarin tutor agent.
-- Handwriting practice canvas for mouse, touch or stylus.
-- Grammar explanations, examples, common mistakes and quick checks.
-- Sentence builder, practice games and short vocabulary exam drills.
+- Handwriting practice canvas for mouse, touch or stylus; it records drawings but does not score stroke order or recognise finished characters.
+- Sentence builder, mini-games and short original vocabulary exam drills.
 - Four learning-plan templates: four months, one year, two years and three years.
 - Progress dashboard for six learning skills.
 - Optional Supabase email authentication and manual progress backup / restore.
@@ -26,7 +30,15 @@ The vocabulary library now contains the complete **2,000-entry cumulative HSK 3.
 
 The syllabus does not provide English or Arabic translations. English glosses are learner aids adapted from a separate CC BY-SA 4.0 dataset; they are not official CTI translations. Arabic glosses, usage notes and example sentences are currently available for the 48 original curated starter words. Other vocabulary entries show their English gloss and do not pretend to have a verified example sentence. See [data/HSK-VOCABULARY-SOURCES.md](data/HSK-VOCABULARY-SOURCES.md) for attribution and license details.
 
-The nine-level HSK 3.0 framework is distinct from legacy HSK 2.0. This branch currently loads the new HSK 3.0 vocabulary only. Grammar lessons, stories, listening tasks and exam drills remain curated practice material and are not an official question bank or score predictor.
+The nine-level HSK 3.0 framework is distinct from legacy HSK 2.0. This branch currently loads the new HSK 3.0 vocabulary only. The official 2,000-entry list is versioned separately from the original lesson content.
+
+## Uploaded book material
+
+The user-provided SayMei PDFs are used as learning references. Their teaching structures are adapted into new, interactive practice rather than copying complete pages, worksheets or story chapters. The app includes: tone training based on the HSK 1 course and workbook pronunciation sections; 214 radicals with 50 priority entries highlighted; a 12-lesson HSK 1 roadmap; 24 beginner grammar patterns; 198 distinct character cards from the two 100-character component sets; and eight original graded stories inspired by the readers' read-with-Pinyin / read-without-Pinyin / comprehension / retell routine.
+
+The 200-character workbook's two sets contain two overlapping characters, leaving 198 distinct cards. The 27-story anthology (99 chapters), printable worksheets and 40-question paper remain in the uploaded PDFs; the app does not reproduce those full resources. The current HSK exam centre is a short original vocabulary quiz, not the complete printed mock paper. The 1,000 most-common-words book is a frequency-ranked reference; the app's 2,000-word library is HSK-ranked and is not the same frequency list. TOCFL Band A remains a separate Traditional Chinese / Taiwan resource, not merged into the Simplified HSK curriculum.
+
+See [data/CHARACTER-PRACTICE-SOURCES.md](data/CHARACTER-PRACTICE-SOURCES.md) and [data/HSK-VOCABULARY-SOURCES.md](data/HSK-VOCABULARY-SOURCES.md) for data scope and attribution. Grammar examples and story passages written for the app are original practice material, not official test content or a score predictor.
 
 ## Integrations and current boundaries
 
@@ -34,18 +46,18 @@ The nine-level HSK 3.0 framework is distinct from legacy HSK 2.0. This branch cu
 |---|---|
 | Navigation, learning modules and exercises | Implemented in this branch |
 | Vocabulary | Full cumulative HSK 3.0 Levels 1–4 list (2,000 syllabus entries); 48 words have curated Arabic, notes and examples |
-| Stories and grammar content | Original curated learning material |
+| Stories | Eight original graded stories; anthology chapters remain in the uploaded PDF |\n| Grammar | 24 guided beginner patterns with original examples |\n| Pronunciation | Interactive tones lab with listening and quiz |\n| Radicals | All 214 entries; top 50 highlighted |\n| Character practice | 198 unique cards; writing canvas has no stroke-order scoring |
 | Learner progress | Saved in browser localStorage |
 | Spaced review | Local scheduler implemented |
 | Mandarin tutor | Real ElevenLabs conversational agent configured |
 | Vocabulary TTS | Browser speech fallback; server-side ElevenLabs TTS route is ready when credentials are configured |
 | Supabase authentication | UI and client integration prepared; requires project URL and publishable key |
 | Cloud progress backup | Requires Supabase project and the included SQL schema |
-| Handwriting | Drawing canvas only; no automatic character recognition or stroke-order scoring |
+| Handwriting | Drawing canvas and 198 character cards; no automatic character recognition or stroke-order scoring |
 | Pronunciation assessment | Not enabled; no automated pronunciation score is claimed |
 | Offline downloads | Not implemented |
 | AI tutor memory of learner progress | Not yet connected to learner database |
-| Official HSK question bank / simulator | Not included |
+| Official HSK question bank / simulator | Not included; current quiz is original short practice |\n| TOCFL Band A | Reference only; no dedicated TOCFL test module |
 
 ## Supabase setup
 
