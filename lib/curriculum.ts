@@ -116,6 +116,26 @@ export const stories: Story[] = [
     {hanzi:"我负责准备课程，也和学生交流。",pinyin:"Wǒ fùzé zhǔnbèi kèchéng, yě hé xuésheng jiāoliú.",english:"I am responsible for preparing lessons and communicating with students."},
     {hanzi:"我希望继续提高自己的中文水平。",pinyin:"Wǒ xīwàng jìxù tígāo zìjǐ de Zhōngwén shuǐpíng.",english:"I hope to continue improving my Chinese level."}
   ],vocabularyIds:["jingyan","fuzhe","jiaoliu","jixu","tigao","xuesheng"],question:"What is the speaker responsible for?",choices:["Preparing lessons and communicating with students","Managing a restaurant","Driving a bus"],answer:"Preparing lessons and communicating with students",explanation:"负责准备课程，也和学生交流 states the two responsibilities."}
+,
+  {id:"library-book",title:"The book under the table",band:1,topic:"Campus reading",summary:"Follow two classmates as they search for a missing book.",sentences:[
+    {hanzi:"今天早上，小明去图书馆。",pinyin:"Jīntiān zǎoshang, Xiǎomíng qù túshūguǎn.",english:"This morning, Xiaoming goes to the library."},
+    {hanzi:"他找不到自己的中文书。",pinyin:"Tā zhǎo bú dào zìjǐ de Zhōngwén shū.",english:"He cannot find his Chinese book."},
+    {hanzi:"朋友问他：“你找什么？”",pinyin:"Péngyou wèn tā: “Nǐ zhǎo shénme?”",english:"His friend asks, “What are you looking for?”"},
+    {hanzi:"他们一起找，最后发现书在桌子下面。",pinyin:"Tāmen yìqǐ zhǎo, zuìhòu fāxiàn shū zài zhuōzi xiàmiàn.",english:"They look together and finally find the book under the table."}
+  ],vocabularyIds:["jintian","xuexiao","xuexi","pengyou","kan"],question:"Where was the Chinese book?",choices:["On the chair","Under the table","At home"],answer:"Under the table",explanation:"桌子下面 means under the table."},
+  {id:"rainy-plan",title:"A change of plans",band:2,topic:"Weather & plans",summary:"Two friends change their plan when the weather changes.",sentences:[
+    {hanzi:"星期六，我们想去公园。",pinyin:"Xīngqīliù, wǒmen xiǎng qù gōngyuán.",english:"On Saturday, we want to go to the park."},
+    {hanzi:"早上开始下雨，但是下午天气好了。",pinyin:"Zǎoshang kāishǐ xià yǔ, dànshì xiàwǔ tiānqì hǎo le.",english:"It starts raining in the morning, but the weather improves in the afternoon."},
+    {hanzi:"我们先在家喝茶，再去公园走走。",pinyin:"Wǒmen xiān zài jiā hē chá, zài qù gōngyuán zǒuzou.",english:"We first drink tea at home, then go for a walk in the park."},
+    {hanzi:"今天玩得很开心。",pinyin:"Jīntiān wán de hěn kāixīn.",english:"We have a lovely time today."}
+  ],vocabularyIds:["jintian","mingtian","he","cha","qu"],question:"When do the friends go to the park?",choices:["In the morning while it rains","In the afternoon","The next day"],answer:"In the afternoon",explanation:"The story says the weather improves in the afternoon and they go out after tea."},
+  {id:"market-fruit",title:"Choosing fruit at the market",band:2,topic:"Shopping & food",summary:"Practise asking about price and choosing fruit.",sentences:[
+    {hanzi:"小丽和朋友去市场买水果。",pinyin:"Xiǎolì hé péngyou qù shìchǎng mǎi shuǐguǒ.",english:"Xiaoli and her friend go to the market to buy fruit."},
+    {hanzi:"她问：“苹果多少钱一斤？”",pinyin:"Tā wèn: “Píngguǒ duōshao qián yì jīn?”",english:"She asks, “How much are the apples per half-kilo?”"},
+    {hanzi:"朋友觉得苹果太贵，所以他们买了香蕉。",pinyin:"Péngyou juéde píngguǒ tài guì, suǒyǐ tāmen mǎi le xiāngjiāo.",english:"Her friend thinks the apples are too expensive, so they buy bananas."},
+    {hanzi:"回家以后，他们一起吃水果。",pinyin:"Huí jiā yǐhòu, tāmen yìqǐ chī shuǐguǒ.",english:"After going home, they eat the fruit together."}
+  ],vocabularyIds:["pengyou","qu","chi","jintian"],question:"Why do they buy bananas?",choices:["The apples are too expensive","They do not like fruit","The market is closed"],answer:"The apples are too expensive",explanation:"太贵 means too expensive, so they choose bananas instead."}
+
 ];
 
 export type GrammarLesson = { id: string; title: string; band: LearningBand; structure: string; explanation: string; example: string; pinyin: string; english: string; mistake: string; check: string; options: string[]; answer: string };
