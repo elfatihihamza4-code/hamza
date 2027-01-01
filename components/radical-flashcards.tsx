@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import radicals from "@/data/radicals-214.json";
 
 type Radical = { id:number; forms:string; pinyin:string; meaning:string; strokes:number; top50:boolean; notes:string[]; examples:string };
@@ -30,6 +30,8 @@ export default function RadicalFlashcards({onSpeak}:{onSpeak:(text:string)=>void
   const [filter,setFilter] = useState<"all"|"new"|"review"|"mastered">("all");
   const [top50,setTop50] = useState(true);
   const [query,setQuery] = useState("");
+  const [dragX,setDragX] = useState(0);
+  const pointerStart = useRef<number|null>(null);
   const list = radicals as Radical[];
   const visible = useMemo(() => list.filter(r => (!top50 || r.top50) && (filter === "all" || (status[r.id] || "new") === filter) && (r.forms+" "+r.pinyin+" "+r.meaning+" "+r.examples).toLowerCase().includes(query.toLowerCase())), [list,top50,filter,status,query]);
   const current = visible.length ? visible[index % visible.length] : null;
@@ -63,7 +65,14 @@ export default function RadicalFlashcards({onSpeak}:{onSpeak:(text:string)=>void
       </div>
       {current ? <div className="mx-auto max-w-2xl rounded-3xl border border-white/15 bg-white/10 p-3 sm:p-5">
         <div className="mb-3 flex justify-between text-[10px] font-black tracking-widest text-violet-100/70"><span>CARD {index+1} / {visible.length}</span><span>{current.strokes} STROKES</span></div>
-        <div className="rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#F9F5FF] to-[#EAFBFA] p-5 text-center shadow-xl md:p-8">
+        <div className="flash-swipe-card relative touch-pan-y select-none overflow-hidden rounded-3xl border border-white/60 bg-white/65 p-5 text-center shadow-[0_24px_70px_rgba(10,5,40,.25)] backdrop-blur-2xl md:p-8"
+          style={{transform:"translateX("+dragX+"px) rotate("+(dragX/24)+"deg)",transition:dragX===0?"transform .25s ease":"none"}}
+          onPointerDown={e=>{pointerStart.current=e.clientX;e.currentTarget.setPointerCapture(e.pointerId);}}
+          onPointerMove={e=>{if(pointerStart.current!==null)setDragX(Math.max(-150,Math.min(150,e.clientX-pointerStart.current)));}}
+          onPointerUp={()=>{const dx=dragX;pointerStart.current=null;if(dx>75){setDragX(420);window.setTimeout(()=>{move("mastered");setDragX(0);},130);}else if(dx< -75){setDragX(-420);window.setTimeout(()=>{move("review");setDragX(0);},130);}else setDragX(0);}}
+          onPointerCancel={()=>{pointerStart.current=null;setDragX(0);}}>
+          <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-fuchsia-300/30 blur-3xl"/>
+          <div className="pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-cyan-300/30 blur-3xl"/>
           <div className="flex justify-between"><span className="rounded-full bg-violet-50 px-3 py-1 text-[10px] font-black text-violet-700">RADICAL #{current.id}</span><span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-500">{status[current.id]||"new"}</span></div>
           <div className="mx-auto mt-5 grid h-24 w-24 place-items-center rounded-3xl bg-gradient-to-br from-white to-violet-100 text-6xl shadow-lg">{getCue(current).emoji}<span className="absolute ml-20 -mt-20 text-xl">✨</span></div>
           <div className="mt-4 text-8xl font-black text-slate-900">{current.forms}</div><div className="mt-2 text-lg font-black text-violet-700">{current.pinyin}</div><div className="mt-2 text-sm font-bold text-slate-600">{current.meaning}</div>
@@ -72,8 +81,7 @@ export default function RadicalFlashcards({onSpeak}:{onSpeak:(text:string)=>void
           <div className="mt-3 rounded-2xl border border-sky-100 bg-gradient-to-r from-[#E8F5FF] to-[#F3EDFF] p-4 text-left"><div className="text-[9px] font-black tracking-widest text-sky-700">REMEMBER IT</div><p className="mt-1 text-xs text-sky-950">{getCue(current).memory}</p></div>
           <div className="mt-4 text-[10px] font-bold text-slate-400">Choose whether you know this radical or want to review it.</div>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-3"><button onClick={()=>move("review")} className="rounded-2xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-orange-50 py-4 text-sm font-black text-rose-700 shadow-md">← Review again</button><button onClick={()=>move("mastered")} className="rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 py-4 text-sm font-black text-white shadow-lg">Know it ✓ →</button></div>
-        <div className="mt-3 flex items-center justify-between"><button onClick={()=>setIndex(i=>(i+visible.length-1)%visible.length)} className="text-xs font-bold text-violet-100/80">← Previous</button><button onClick={()=>setIndex(i=>(i+1)%visible.length)} className="text-xs font-bold text-violet-100/80">Skip →</button><button onClick={()=>onSpeak(current.pinyin)} className="text-xs font-bold text-fuchsia-200">🔊 Hear Pinyin</button></div>
+        <div className="mt-4 flex items-center justify-center gap-5"><button onClick={()=>setIndex(i=>(i+visible.length-1)%visible.length)} className="text-xs font-bold text-violet-100/80">← Previous</button><button onClick={()=>onSpeak(current.pinyin)} className="rounded-full bg-white/15 px-4 py-2 text-xs font-bold text-fuchsia-100">🔊 Hear Pinyin</button><button onClick={()=>setIndex(i=>(i+1)%visible.length)} className="text-xs font-bold text-violet-100/80">Skip →</button></div>
       </div> : <div className="rounded-3xl bg-white p-10 text-center text-sm font-bold text-slate-500">No radicals match this filter. Choose another pile or search term.</div>}
       <p className="text-center text-[10px] leading-5 text-violet-100/50">Memory stories are learning mnemonics, not historical etymologies unless explicitly stated. Your sorting is saved in this browser.</p>
     </div>
