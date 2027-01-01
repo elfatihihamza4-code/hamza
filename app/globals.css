@@ -251,3 +251,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .poster-page>div{border-radius:25px}
 @media(max-width:680px){.illustrated-world{height:calc(100svh - 4px);min-height:620px}.world-painting{object-fit:cover}.world-title{top:94px;left:20px;max-width:78vw}.world-title h1{font-size:clamp(25px,7vw,37px)}.world-title p{max-width:260px;font-size:11px}.world-topline{padding:13px 15px}.world-xp{font-size:7px;letter-spacing:.1em;padding:8px 10px}.world-guide{bottom:92px;max-width:220px;padding:6px 11px 6px 6px}.world-guide img{width:43px;height:43px}.world-guide b{font-size:10px}.world-guide span{font-size:9px}.world-instruction{right:15px;bottom:93px;font-size:7px;max-width:110px;text-align:right}.world-dock{bottom:max(9px,env(safe-area-inset-bottom));width:calc(100% - 18px);justify-content:space-around;padding:5px;gap:0}.world-dock button{min-width:0;flex:1;padding:8px 3px;font-size:8px}.world-dock button svg{width:17px;height:17px}.world-menu-panel{top:66px;right:12px}.poster-page{border-radius:27px 27px 0 0;padding:20px 12px 45px}}
 @media(prefers-reduced-motion:reduce){.world-guide img{animation:none}.world-object{transition:none}}
+
+
+/* Lesson areas inherit the illustrated world's warm material palette */
+.poster-page .rounded-3xl.border,.poster-page .rounded-2xl.border,.poster-page article,.poster-page aside{border-color:rgba(177,145,102,.22)!important;box-shadow:0 12px 30px rgba(100,77,47,.08)}
+.poster-page [class*="bg-white"]{background-color:rgba(255,250,235,.9)!important}
+.poster-page [class*="bg-slate-50"],.poster-page [class*="bg-slate-100"]{background-color:rgba(235,225,202,.58)!important}
+.poster-page [class*="border-slate-100"],.poster-page [class*="border-slate-200"]{border-color:rgba(165,137,99,.22)!important}
+.poster-page h2,.poster-page h3,.poster-page h4{color:#4c5141}
+.poster-page p{line-height:1.65}
+@media(max-width:680px){.world-panda-figure{display:none}}
