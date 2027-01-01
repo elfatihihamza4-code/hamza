@@ -261,3 +261,25 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .poster-page h2,.poster-page h3,.poster-page h4{color:#4c5141}
 .poster-page p{line-height:1.65}
 @media(max-width:680px){.world-panda-figure{display:none}}
+
+
+/* Immersive, image-led home world. The artwork is the interface; only the four monuments and panda are touch targets. */
+.home-world-shell{min-height:100svh;width:100%;display:flex;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#547b65 0%,#203e3d 72%,#142b30 100%)}
+.home-world-stage{position:relative;width:min(100vw,56.2svh);height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:#668d79;box-shadow:0 0 90px rgba(0,0,0,.28)}
+.home-world-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
+.home-world-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,35,40,.12),transparent 20%,transparent 75%,rgba(14,38,35,.12))}
+.home-world-brand{position:absolute;z-index:5;top:max(16px,env(safe-area-inset-top));left:16px;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 13px 7px 7px;background:rgba(255,250,232,.78);color:#24463f;font-size:16px;font-weight:950;letter-spacing:-.05em;box-shadow:0 5px 20px rgba(25,45,35,.12);backdrop-filter:blur(12px)}
+.home-world-brand>span:last-child>span{color:#dc9460}
+.home-world-brand-panda{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#fff;font-size:17px}
+.home-world-hotspot{position:absolute;z-index:4;width:23%;height:14%;display:grid;place-items:center;border:0;border-radius:42%;background:transparent;color:#fff8d6;transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.home-world-hotspot span{display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(23px,6.2vw,38px);font-weight:900;color:#fff6d4;text-shadow:0 2px 8px rgba(66,45,25,.8),0 0 14px rgba(255,199,90,.55);transition:transform .2s ease,filter .2s ease}
+.home-world-hotspot:focus-visible{outline:3px solid #fff7d5;outline-offset:3px}
+.home-world-hotspot:active span,.home-world-hotspot.is-pressed span{transform:scale(1.2);filter:brightness(1.35)}
+.home-world-hotspot:after{content:"";position:absolute;inset:13% 16%;border:2px solid rgba(255,239,172,0);border-radius:42%;pointer-events:none;transition:border-color .2s ease,box-shadow .2s ease}
+.home-world-hotspot:focus-visible:after{border-color:rgba(255,239,172,.8);box-shadow:0 0 22px rgba(255,220,125,.4)}
+.home-world-panda{position:absolute;z-index:4;left:44%;top:29%;width:26%;height:19%;transform:translate(-50%,-50%);border:0;border-radius:48%;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.home-world-panda:focus-visible{outline:3px solid rgba(255,246,211,.95);outline-offset:3px}
+.home-world-panda:active,.home-world-panda.is-pressed{background:rgba(255,245,205,.12);box-shadow:0 0 30px rgba(255,230,164,.25)}
+@media(min-width:700px){.home-world-stage{border-inline:1px solid rgba(255,255,255,.08)}}
+@media(max-height:700px){.home-world-stage{min-height:560px}.home-world-brand{top:12px}}
+@media(prefers-reduced-motion:reduce){.home-world-hotspot span{transition:none}}
