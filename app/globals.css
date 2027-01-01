@@ -93,3 +93,60 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 @media (prefers-reduced-motion: reduce) {
   .story-panda, .story-sticker, .story-sparkle { animation: none; }
 }
+
+
+/* Immersive illustrated poster system — each learning screen becomes a scene. */
+.story-hero.poster-cover { min-height: 300px; border: 1px solid rgba(255,255,255,.22); }
+.poster-landscape {
+  background:
+    radial-gradient(ellipse at 76% 100%,rgba(255,255,255,.24),transparent 32%),
+    linear-gradient(180deg,transparent 0%,rgba(20,24,49,.06) 42%,rgba(20,24,49,.38) 100%);
+  clip-path: polygon(0 34%,12% 20%,24% 35%,38% 12%,53% 34%,68% 16%,82% 32%,100% 9%,100% 100%,0 100%);
+}
+.poster-orbit { animation: poster-orbit 24s linear infinite; }
+.poster-orbit-two { animation-direction: reverse; animation-duration: 32s; }
+.poster-sun { animation: poster-sun 7s ease-in-out infinite; }
+.poster-floating { filter: drop-shadow(0 10px 12px rgba(20,20,40,.2)); animation: poster-float 5s ease-in-out infinite; }
+.poster-floating-b { animation-delay: -1.8s; }
+.poster-floating-c { animation-delay: -3.2s; }
+.poster-hanzi { transform: rotate(-8deg); }
+.poster-grain { opacity: .12; background-image: radial-gradient(rgba(255,255,255,.8) .7px,transparent .7px); background-size: 7px 7px; mask-image: linear-gradient(90deg,transparent,black); }
+.poster-page { position: relative; isolation: isolate; }
+.poster-page::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -1rem -1rem 0; border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 5% 3%,rgba(255,174,139,.22),transparent 26rem),
+    radial-gradient(ellipse at 96% 22%,rgba(168,145,245,.18),transparent 28rem),
+    radial-gradient(ellipse at 60% 90%,rgba(123,220,194,.16),transparent 30rem);
+}
+.poster-page > div, .poster-page > section, .poster-page > article { animation: poster-enter .55s cubic-bezier(.2,.75,.25,1) both; }
+.poster-page > div:nth-child(2) { animation-delay: .06s; }
+.poster-page > div:nth-child(3) { animation-delay: .12s; }
+.poster-page > div:nth-child(4) { animation-delay: .18s; }
+.poster-page article, .poster-page button { -webkit-tap-highlight-color: transparent; }
+.poster-page article { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+.poster-page article:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(55,42,78,.10); }
+.poster-page .rounded-3xl.border, .poster-page .rounded-2xl.border {
+  border-color: rgba(226,218,239,.8);
+  box-shadow: 0 10px 30px rgba(57,42,78,.045);
+}
+.poster-page input, .poster-page select, .poster-page textarea { border-radius: 16px; }
+@keyframes poster-enter { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes poster-float { 0%,100% { transform: translate3d(0,0,0) rotate(-5deg); } 50% { transform: translate3d(0,-14px,0) rotate(5deg); } }
+@keyframes poster-sun { 0%,100% { transform: scale(.96); opacity: .7; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes poster-orbit { to { transform: rotate(360deg); } }
+@media (min-width: 768px) { .story-hero.poster-cover { min-height: 390px; } }
+@media (max-width: 520px) {
+  .story-hero.poster-cover { min-height: 315px; border-radius: 26px; }
+  .poster-art { align-items: flex-start; padding-top: 2rem; opacity: .92; }
+  .poster-art img { width: 10rem; height: 10rem; margin-right: 0; }
+  .poster-copy { padding: 1.15rem; }
+  .poster-copy h1 { max-width: 88%; font-size: 1.85rem; }
+  .poster-copy p { max-width: 82%; font-size: .68rem; }
+  .poster-page::before { inset-inline: -.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-orbit, .poster-sun, .poster-floating { animation: none; }
+  .poster-page > div, .poster-page > section, .poster-page > article { animation: none; }
+}
