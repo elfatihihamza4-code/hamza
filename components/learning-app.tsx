@@ -101,6 +101,52 @@ const groups:{name:string;items:{name:View;icon:typeof Home}[]}[]=[
 ];
 function playBrowser(text:string,rate:number){if(typeof window==="undefined"||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=rate;window.speechSynthesis.speak(u);}
 async function playChinese(text:string,rate:number){try{const r=await fetch("/api/speech",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});if(r.ok){const url=URL.createObjectURL(await r.blob());const audio=new Audio(url);audio.playbackRate=rate;audio.onended=()=>URL.revokeObjectURL(url);await audio.play();return "ElevenLabs";}}catch{}playBrowser(text,rate);return "browser voice";}
+const storyScenes:Record<View,{art:string;hanzi:string;chapter:string;scene:string;gradient:string}> = {
+"Overview":{art:"🏮",hanzi:"你好",chapter:"THE FIRST HELLO",scene:"A lantern-lit street in China. Every new word opens another door.",gradient:"from-[#173B55] via-[#315B72] to-[#D98A65]"},
+"Learning path":{art:"🗺️",hanzi:"学",chapter:"THE LONG JOURNEY",scene:"Follow a winding mountain path, one small lesson at a time.",gradient:"from-[#244D45] via-[#497B68] to-[#D6A66D]"},
+"Book library":{art:"📚",hanzi:"书",chapter:"THE STORY ARCHIVE",scene:"A quiet old library where every book holds a new world.",gradient:"from-[#3A315F] via-[#74649B] to-[#D6A66D]"},
+"Frequency list":{art:"🧧",hanzi:"词",chapter:"WORDS EVERYWHERE",scene:"Collect the words you meet on streets, menus and conversations.",gradient:"from-[#8C3D43] via-[#C96B57] to-[#F0B36D]"},
+"Reading lab":{art:"📜",hanzi:"读",chapter:"READ THE WORLD",scene:"A page unfolds into signs, messages and little stories.",gradient:"from-[#31516B] via-[#56839A] to-[#D8B47A]"},
+"Worksheet pack":{art:"✏️",hanzi:"练",chapter:"THE PRACTICE ROOM",scene:"Small challenges turn into skills you can use with confidence.",gradient:"from-[#4B4779] via-[#8175B1] to-[#E5A47E]"},
+"Tones":{art:"🎐",hanzi:"声",chapter:"THE SOUND GARDEN",scene:"Listen to the four tones dancing through the air like wind chimes.",gradient:"from-[#225D68] via-[#4B9B9A] to-[#E6B878]"},
+"Radicals":{art:"🌱",hanzi:"部首",chapter:"THE CHARACTER FOREST",scene:"Discover the tiny roots and branches hidden inside Chinese characters.",gradient:"from-[#183E46] via-[#286B68] to-[#8A9D73]"},
+"Picture quiz":{art:"🧸",hanzi:"看",chapter:"THE PICTURE MARKET",scene:"Turn familiar objects into words you can recognise instantly.",gradient:"from-[#B45D50] via-[#DB9270] to-[#EBCB8B]"},
+"Vocabulary":{art:"🎒",hanzi:"词汇",chapter:"YOUR WORD TREASURE",scene:"Gather useful words and carry them into everyday life.",gradient:"from-[#4A477C] via-[#8278B6] to-[#E3A9A0]"},
+"Flashcards":{art:"🃏",hanzi:"记",chapter:"THE MEMORY QUEST",scene:"Meet each word again at just the right moment to make it stick.",gradient:"from-[#30476C] via-[#586DA1] to-[#D7A17C]"},
+"Stories":{art:"🐼",hanzi:"故事",chapter:"A WORLD IN EVERY STORY",scene:"Walk into a small Mandarin story and understand it one line at a time.",gradient:"from-[#315A4D] via-[#69967A] to-[#E2B77B]"},
+"Listening lab":{art:"🎧",hanzi:"听",chapter:"THE LISTENING JOURNEY",scene:"Follow the sounds through a busy street, a café and a new friendship.",gradient:"from-[#244C68] via-[#428AA1] to-[#D8B77F]"},
+"Speaking lab":{art:"🎙️",hanzi:"说",chapter:"YOUR FIRST CONVERSATION",scene:"Step into a warm café and turn practice into a real conversation.",gradient:"from-[#633F61] via-[#A66D83] to-[#E7B17D]"},
+"Writing lab":{art:"🖌️",hanzi:"写",chapter:"THE INK STUDIO",scene:"A brush, a quiet moment and one character taking shape.",gradient:"from-[#3D3A57] via-[#77718D] to-[#D7B68D]"},
+"Grammar":{art:"🧩",hanzi:"法",chapter:"THE SENTENCE WORKSHOP",scene:"Connect small pieces until the meaning becomes clear.",gradient:"from-[#43506F] via-[#7186A8] to-[#E0B47D]"},
+"Sentence builder":{art:"🀄",hanzi:"句",chapter:"BUILD YOUR OWN VOICE",scene:"Arrange the pieces and let a natural Chinese sentence emerge.",gradient:"from-[#9B514B] via-[#C77D64] to-[#EAC48B]"},
+"Games":{art:"🎮",hanzi:"玩",chapter:"THE PLAYGROUND",scene:"Quick missions, bright discoveries and little victories.",gradient:"from-[#4A4A86] via-[#7C72C1] to-[#E89A9A]"},
+"HSK exam center":{art:"🏯",hanzi:"考",chapter:"THE EXAM TEMPLE",scene:"Prepare calmly, practise steadily and enter each challenge ready.",gradient:"from-[#7A4C3D] via-[#B17A55] to-[#E8C68E]"},
+"Study plans":{art:"🌅",hanzi:"日",chapter:"YOUR DAILY RHYTHM",scene:"Build a learning habit that fits your life, not the other way around.",gradient:"from-[#4A587D] via-[#8497B6] to-[#E8B27E]"},
+"Progress":{art:"⛰️",hanzi:"进步",chapter:"LOOK HOW FAR YOU HAVE COME",scene:"Each practice session is another step up the mountain.",gradient:"from-[#315B50] via-[#67927A] to-[#E6B77D]"},
+"AI teacher":{art:"🎓",hanzi:"老师",chapter:"MEET YOUR MANDARIN GUIDE",scene:"A calm, documentary-style teacher is ready to help you speak naturally.",gradient:"from-[#263C59] via-[#596F91] to-[#D9A77C]"},
+"Settings":{art:"🪷",hanzi:"我",chapter:"YOUR PERSONAL SPACE",scene:"Tune your learning world until it feels just right.",gradient:"from-[#5B4A78] via-[#927BA8] to-[#E8B6A0]"}
+};
+function StoryHero({view,eyebrow,title,description}:{view:View;eyebrow:string;title:string;description:string}) {
+ const scene=storyScenes[view];
+ return <section className={"story-hero relative isolate mb-6 min-h-[220px] overflow-hidden rounded-[30px] bg-gradient-to-br "+scene.gradient+" p-5 text-white shadow-xl md:min-h-[270px] md:p-8"}>
+  <div className="story-glow pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl"/>
+  <div className="story-art pointer-events-none absolute inset-y-0 right-0 flex w-[48%] items-center justify-center overflow-hidden" aria-hidden="true">
+   <div className="absolute right-[8%] top-[12%] h-40 w-40 rounded-full border border-white/15 bg-white/10 md:h-56 md:w-56"/>
+   <div className="absolute bottom-[-18%] right-[12%] h-48 w-48 rounded-full bg-black/10 blur-xl md:h-64 md:w-64"/>
+   <div className="story-kanji absolute right-[8%] top-[8%] select-none text-[clamp(5rem,13vw,11rem)] font-black leading-none text-white/10">{scene.hanzi}</div>
+   <div className="story-emoji relative z-10 drop-shadow-[0_18px_28px_rgba(0,0,0,.22)]">{scene.art}</div>
+  </div>
+  <div className="relative z-10 max-w-[65%] md:max-w-[62%]">
+   <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[9px] font-black tracking-[.2em] text-white/85 backdrop-blur">{scene.chapter}</div>
+   <div className="text-[9px] font-extrabold tracking-[.18em] text-white/60">{eyebrow}</div>
+   <h1 className="mt-2 text-2xl font-black leading-tight tracking-tight md:text-4xl">{title}</h1>
+   <p className="mt-2 max-w-xl text-xs leading-5 text-white/80 md:text-sm md:leading-6">{description}</p>
+   <p className="mt-3 max-w-md text-[10px] font-semibold leading-4 text-white/55 md:text-xs">{scene.scene}</p>
+  </div>
+  <div className="pointer-events-none absolute bottom-4 left-5 right-5 h-px bg-gradient-to-r from-white/35 via-white/10 to-transparent md:left-8 md:right-8"/>
+ </section>;
+}
+
 function Tag({children,tone="violet"}:{children:ReactNode;tone?:"violet"|"green"|"amber"|"slate"}){const colors={violet:"bg-violet-50 text-violet-700",green:"bg-emerald-50 text-emerald-700",amber:"bg-amber-50 text-amber-700",slate:"bg-slate-100 text-slate-600"};return <span className={"inline-flex rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide "+colors[tone]}>{children}</span>;}
 function Bar({value,color="bg-violet-500"}:{value:number;color?:string}){return <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className={"h-full rounded-full "+color} style={{width:Math.max(0,Math.min(100,value))+"%"}}/></div>;}
 function Stat({icon:Icon,label,value,note}:{icon:typeof Star;label:string;value:string|number;note:string}){return <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><div className="flex items-center justify-between text-xs font-bold text-slate-500">{label}<span className="rounded-xl bg-violet-50 p-2.5 text-violet-700"><Icon size={17}/></span></div><div className="mt-3 text-2xl font-black">{value}</div><div className="mt-1 text-[11px] text-slate-400">{note}</div></div>;}
@@ -153,7 +199,7 @@ export default function LearningApp(){
  return <main className="min-h-screen bg-[#FFFAF5] text-slate-900 lg:flex">{sidebar}<section className="min-w-0 flex-1">
   <header className="sticky top-0 z-30 flex h-[66px] items-center justify-between border-b border-orange-100/70 bg-white/90 px-4 backdrop-blur-xl md:px-8"><div className="flex min-w-0 items-center gap-3"><button onClick={()=>setMobile(true)} className="rounded-xl border p-2 lg:hidden"><Menu size={17}/></button><div className="min-w-0"><div className="text-[9px] font-extrabold tracking-widest text-slate-400">HANZI COMPANION / {view.toUpperCase()}</div><div className="truncate text-sm font-extrabold">{desc.title}</div></div></div><div className="flex items-center gap-2"><div className="hidden rounded-xl bg-amber-50 px-3 py-2 text-xs font-black text-amber-700 sm:block"><Flame className="mr-1 inline" size={14}/>{streak} days</div><div className="rounded-xl bg-gradient-to-r from-violet-50 to-pink-50 px-3 py-2 text-xs font-black text-violet-700"><Star className="mr-1 inline" size={14} fill="currentColor"/>{p.xp} XP</div><button onClick={()=>setView("Settings")} className="grid h-9 w-9 place-items-center rounded-full bg-slate-900 text-xs font-black text-white">H</button></div></header>
   <div className="mx-auto max-w-[1320px] px-4 py-6 md:px-8 md:py-8">
-   <div className="mb-6"><div className="text-[10px] font-extrabold tracking-[.2em] text-[#EA795D]">{desc.eyebrow}</div><h1 className="mt-2 text-3xl font-black tracking-tight md:text-4xl">{desc.title}</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500">{desc.description}</p></div>
+   <StoryHero view={view} eyebrow={desc.eyebrow} title={desc.title} description={desc.description}/>
    {notice&&<div className="mb-5 flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800"><span><CheckCircle2 className="mr-2 inline" size={14}/>{notice}</span><button onClick={()=>setNotice("")}><X size={14}/></button></div>}
    {view==="Tones"&&<ToneLab onSpeak={say} onAward={(points)=>awardXp("listening",points)}/>}
    {view==="Radicals"&&<div className="space-y-6"><RadicalFlashcards onSpeak={say}/><div className="border-t border-slate-100 pt-6"><RadicalExplorer onSpeak={say}/></div></div>}
