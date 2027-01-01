@@ -204,7 +204,6 @@ export default function LearningApp(){
   <div className="mt-4 rounded-2xl border border-orange-100 bg-gradient-to-r from-orange-50 to-pink-50 p-3"><div className="flex items-center gap-2 text-xs font-black text-violet-800"><Flame size={15}/>{streak} day streak</div><p className="mt-1 text-[10px] text-violet-700/80">Little sessions build long-term recall.</p></div>
  </aside>;
  return <main className="min-h-screen bg-[#f2e5cb] text-slate-900"><section className="min-w-0 w-full">
-  {view==="Flashcards"?null:null}
 
   <div className={view==="Flashcards"?"mx-auto max-w-none px-2 pb-24 pt-1 md:px-3 md:py-2":"mx-auto max-w-none px-0 pb-24 pt-0"}>
    {view!=="Flashcards"&&<IllustratedWorld view={view} title={desc.title} onNavigate={(next)=>setView(next)} onSpeak={say}/>}
