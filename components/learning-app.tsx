@@ -204,7 +204,7 @@ export default function LearningApp(){
   <nav className="min-h-0 flex-1 space-y-5 overflow-y-auto">{groups.map(g=><div key={g.name}><div className="mb-2 px-3 text-[9px] font-extrabold tracking-[.18em] text-slate-400">{g.name}</div><div className="space-y-1">{g.items.map(item=>{const Icon=item.icon;return <button key={item.name} onClick={()=>{setView(item.name);setMobile(false);}} className={"flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[12px] font-bold transition "+(view===item.name?"bg-gradient-to-r from-[#FFF0E7] to-[#F2ECFF] text-[#9B4F65] shadow-sm":"text-slate-500 hover:bg-slate-50")}><Icon size={17}/><span className="flex-1">{item.name}</span>{item.name==="Flashcards"&&due.length>0?<span className="rounded-full bg-rose-100 px-2 py-0.5 text-[9px] text-rose-700">{due.length}</span>:null}{item.name==="AI teacher"?<span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[8px] text-emerald-700">LIVE</span>:null}</button>;})}</div></div>)}</nav>
   <div className="mt-4 rounded-2xl border border-orange-100 bg-gradient-to-r from-orange-50 to-pink-50 p-3"><div className="flex items-center gap-2 text-xs font-black text-violet-800"><Flame size={15}/>{streak} day streak</div><p className="mt-1 text-[10px] text-violet-700/80">Little sessions build long-term recall.</p></div>
  </aside>;
- return <main className="min-h-screen bg-[#f2e5cb] text-slate-900"><section className="min-w-0 w-full">
+ return <main className={"min-h-screen text-slate-900 "+(view==="Flashcards"?"flashcards-scene":"bg-[#f2e5cb]")}><section className="min-w-0 w-full">
 
   <div className={view==="Flashcards"?"mx-auto max-w-none px-2 pb-24 pt-1 md:px-3 md:py-2":"mx-auto max-w-none px-0 pb-24 pt-0"}>
    {view==="Overview"&&<HomeWorld onNavigate={setView}/>}
@@ -246,9 +246,9 @@ export default function LearningApp(){
       onPointerUp={e=>{const dx=flashPointer.current===null?0:e.clientX-flashPointer.current;flashPointer.current=null;if(dx>75){setCardDragX(420);window.setTimeout(()=>{rate("good");setCardDragX(0);},130);}else if(dx< -75){setCardDragX(-420);window.setTimeout(()=>{rate("again");setCardDragX(0);},130);}else setCardDragX(0);}}
       onPointerCancel={()=>{flashPointer.current=null;setCardDragX(0);}}
       onClick={()=>{if(Math.abs(cardDragX)<8)setReveal(v=>!v);}}>
-      <div className="absolute inset-0 rounded-[42px] bg-gradient-to-br from-white/85 via-violet-100/35 to-sky-100/45"/>
-      <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-fuchsia-300/30 blur-3xl"/>
-      <div className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-cyan-300/30 blur-3xl"/>
+      <div className="absolute inset-0 rounded-[42px] bg-gradient-to-br from-white/48 via-violet-100/24 to-sky-100/30"/>
+      <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-fuchsia-300/24 blur-3xl"/>
+      <div className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-cyan-300/22 blur-3xl"/>
       <div className="relative z-10 flex w-full flex-col items-center">
        <div className="text-6xl md:text-7xl">{vocabularyStickers[word.hanzi]||"🀄"}</div>
        <div className="mt-7 text-[clamp(5rem,15vw,10rem)] font-black leading-none text-slate-900">{word.hanzi}</div>
@@ -291,8 +291,8 @@ export default function LearningApp(){
    </div>}
    <footer className={"mt-9 border-t border-slate-100 py-5 text-center text-[10px] text-slate-400 "+(view==="Flashcards"?"hidden":"")}>Hanzi Companion · Structured practice, spaced retrieval and real-life Mandarin · Curated practice, not the complete official HSK dataset.</footer>
   </div>
-  <nav className="hidden" aria-label="Main navigation">
-   {[{name:"Overview" as View,label:"Home",icon:Home},{name:"Features" as View,label:"Learn",icon:Compass},{name:"Flashcards" as View,label:"Cards",icon:Layers,featured:true},{name:"Games" as View,label:"Play",icon:Zap},{name:"Progress" as View,label:"Progress",icon:BarChart3}].map(item=>{const Icon=item.icon;const active=view===item.name||(item.name==="Features"&&view!=="Overview"&&view!=="Flashcards"&&view!=="Games"&&view!=="Progress"&&view!=="Settings");return <button key={item.name} onClick={()=>setView(item.name)} className={"relative flex min-h-12 flex-col items-center justify-end gap-1 rounded-xl text-[9px] font-extrabold "+(item.featured?"-mt-7":"")+(active?" text-violet-700":" text-slate-400")}><span className={item.featured?"grid h-14 w-14 place-items-center rounded-[22px] border-4 border-white bg-gradient-to-br from-[#FF7A65] via-[#B46BE2] to-[#647FE8] text-white shadow-[0_10px_24px_rgba(142,92,204,.4)]":"grid h-7 w-9 place-items-center rounded-xl "+(active?"bg-violet-100":"")}><Icon size={item.featured?25:18}/></span>{item.label}</button>;})}
+  <nav className="bottom-dock" aria-label="Main navigation">
+   {[{name:"Overview" as View,label:"Home",icon:Home},{name:"Features" as View,label:"Learn",icon:Compass},{name:"Flashcards" as View,label:"Cards",icon:Layers,featured:true},{name:"Games" as View,label:"Play",icon:Zap},{name:"Progress" as View,label:"Progress",icon:BarChart3}].map(item=>{const Icon=item.icon;const active=view===item.name||(item.name==="Features"&&view!=="Overview"&&view!=="Flashcards"&&view!=="Games"&&view!=="Progress"&&view!=="Settings");return <button key={item.name} onClick={()=>setView(item.name)} className={"dock-item relative flex min-h-12 flex-col items-center justify-end gap-1 rounded-xl text-[9px] font-extrabold "+(item.featured?"dock-featured -mt-7":"")+(active?" text-violet-700":" text-slate-500")}><span className={item.featured?"dock-featured-icon grid h-16 w-16 place-items-center rounded-[23px] border-[3px] border-white/80 bg-gradient-to-br from-[#FF9B86] via-[#B46BE2] to-[#647FE8] text-white shadow-[0_12px_30px_rgba(116,75,190,.48)]":"grid h-7 w-9 place-items-center rounded-xl "+(active?"bg-white/50":"")}><Icon size={item.featured?25:18}/></span>{item.label}</button>;})}
   </nav>
  </section></main>;
 }
