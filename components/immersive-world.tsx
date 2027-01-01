@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
-type SceneItem = { title: string; hanzi: string; icon: string; target: string; hint: string; tone: string };
-type Props = { view: string; title: string; onNavigate: (view: any) => void };
+type SceneItem = { title: string; hanzi: string; icon: string; target: string; hint: string; tone: string; audio?: string };
+type Props = { view: string; title: string; onNavigate: (view: any) => void; onSpeak?: (text: string) => void };
 
 const worlds: Record<string, { chapter: string; subtitle: string; sky: string; items: SceneItem[] }> = {
   Overview: { chapter: "THE LIVING LEARNING WORLD", subtitle: "Explore the world. Every landmark opens a real learning activity.", sky: "world-sunrise", items: [
@@ -26,10 +26,10 @@ const worlds: Record<string, { chapter: string; subtitle: string; sky: string; i
     { title: "Speaking Gate", hanzi: "说", icon: "🗣️", target: "Speaking lab", hint: "Use Chinese in conversation", tone: "violet" }
   ]},
   Tones: { chapter: "THE SOUND GARDEN", subtitle: "Touch a chime to hear and practise a Mandarin sound pattern.", sky: "world-aqua", items: [
-    { title: "First tone", hanzi: "妈", icon: "〰️", target: "Tones", hint: "High and level · mā", tone: "coral" },
-    { title: "Second tone", hanzi: "麻", icon: "↗️", target: "Tones", hint: "Rising · má", tone: "mint" },
-    { title: "Third tone", hanzi: "马", icon: "〽️", target: "Tones", hint: "Low then rising · mǎ", tone: "gold" },
-    { title: "Fourth tone", hanzi: "骂", icon: "↘️", target: "Tones", hint: "Falling · mà", tone: "violet" }
+    { title: "First tone", hanzi: "妈", icon: "〰️", target: "Tones", hint: "High and level · mā", tone: "coral", audio: "妈" },
+    { title: "Second tone", hanzi: "麻", icon: "↗️", target: "Tones", hint: "Rising · má", tone: "mint", audio: "麻" },
+    { title: "Third tone", hanzi: "马", icon: "〽️", target: "Tones", hint: "Low then rising · mǎ", tone: "gold", audio: "马" },
+    { title: "Fourth tone", hanzi: "骂", icon: "↘️", target: "Tones", hint: "Falling · mà", tone: "violet", audio: "骂" }
   ]},
   Radicals: { chapter: "THE CHARACTER FOREST", subtitle: "Every glowing stone is a doorway into a family of characters.", sky: "world-forest", items: [
     { title: "Person radical", hanzi: "亻", icon: "🧑", target: "Radicals", hint: "People and actions", tone: "coral" },
@@ -76,18 +76,18 @@ const fallback: SceneItem[] = [
   { title: "Your progress", hanzi: "进", icon: "🏆", target: "Progress", hint: "See how far you have come", tone: "violet" }
 ];
 
-export default function ImmersiveWorld({ view, title, onNavigate }: Props) {
+export default function ImmersiveWorld({ view, title, onNavigate, onSpeak }: Props) {
   const scene = worlds[view] ?? { chapter: view.toUpperCase(), subtitle: "Explore this learning space through its interactive landmarks.", sky: "world-lavender", items: fallback };
   const [active, setActive] = useState<number | null>(null);
   return <section className={`immersive-world ${scene.sky}`} aria-label={title + " interactive 3D learning world"}>
     <div className="world-atmosphere" aria-hidden="true"><span className="world-sun"/><span className="world-cloud cloud-one"/><span className="world-cloud cloud-two"/><span className="world-mountain mountain-back"/><span className="world-mountain mountain-front"/><span className="world-ground"/></div>
     <div className="world-heading"><span className="world-kicker"><Sparkles size={13}/> INTERACTIVE LEARNING WORLD</span><h2>{scene.chapter}</h2><p>{scene.subtitle}</p></div>
     <div className="world-landmarks" role="group" aria-label="Interactive learning landmarks">
-      {scene.items.map((item, index) => <button key={item.title} type="button" className={`world-landmark landmark-${index + 1} stone-${item.tone} ${active === index ? "is-active" : ""}`} onClick={() => { setActive(index); onNavigate(item.target); }} aria-label={item.title + ": " + item.hint}>
+      {scene.items.map((item, index) => <button key={item.title} type="button" className={`world-landmark landmark-${index + 1} stone-${item.tone} ${active === index ? "is-active" : ""}`} onClick={() => { setActive(index); if (item.audio) onSpeak?.(item.audio); if (item.target !== view) onNavigate(item.target); }} aria-label={item.title + ": " + item.hint}>
         <span className="landmark-shadow"/><span className="landmark-plinth"/><span className="landmark-stone"><span className="landmark-icon">{item.icon}</span><span className="landmark-hanzi">{item.hanzi}</span><span className="landmark-name">{item.title}</span></span><span className="landmark-spark">✦</span><span className="landmark-hint">{item.hint} <ArrowUpRight size={12}/></span>
       </button>)}
     </div>
     <div className="world-panda" aria-hidden="true"><img src="/stickers/panda-teacher.svg" alt=""/></div>
-    <div className="world-footnote"><span>🐼</span><span>Tap any landmark to enter</span></div>
+    <div className="world-footnote"><span>🐼</span><span>{active === null ? "Tap any landmark to explore" : scene.items[active].title + " · " + scene.items[active].hint}</span></div>
   </section>;
 }
