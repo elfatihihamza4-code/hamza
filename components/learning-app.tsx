@@ -126,24 +126,22 @@ const storyScenes:Record<View,{art:string;hanzi:string;chapter:string;scene:stri
 "AI teacher":{art:"🎓",hanzi:"老师",chapter:"MEET YOUR MANDARIN GUIDE",scene:"A calm, documentary-style teacher is ready to help you speak naturally.",gradient:"from-[#263C59] via-[#596F91] to-[#D9A77C]"},
 "Settings":{art:"🪷",hanzi:"我",chapter:"YOUR PERSONAL SPACE",scene:"Tune your learning world until it feels just right.",gradient:"from-[#5B4A78] via-[#927BA8] to-[#E8B6A0]"}
 };
-function StoryHero({view,eyebrow,title,description}:{view:View;eyebrow:string;title:string;description:string}) {
+function StoryHero({view,title}:{view:View;title:string}) {
  const scene=storyScenes[view];
- return <section className={"story-hero relative isolate mb-6 min-h-[220px] overflow-hidden rounded-[30px] bg-gradient-to-br "+scene.gradient+" p-5 text-white shadow-xl md:min-h-[270px] md:p-8"}>
-  <div className="story-glow pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl"/>
+ return <section className={"story-hero relative isolate mb-5 min-h-[176px] overflow-hidden rounded-[28px] bg-gradient-to-br "+scene.gradient+" p-5 text-white shadow-lg md:min-h-[205px] md:p-7"}>
+  <div className="pointer-events-none absolute -right-8 -top-12 h-48 w-48 rounded-full bg-white/15 blur-3xl"/>
   <div className="story-art pointer-events-none absolute inset-y-0 right-0 flex w-[48%] items-center justify-center overflow-hidden" aria-hidden="true">
-   <div className="absolute right-[8%] top-[12%] h-40 w-40 rounded-full border border-white/15 bg-white/10 md:h-56 md:w-56"/>
-   <div className="absolute bottom-[-18%] right-[12%] h-48 w-48 rounded-full bg-black/10 blur-xl md:h-64 md:w-64"/>
-   <div className="story-kanji absolute right-[8%] top-[8%] select-none text-[clamp(5rem,13vw,11rem)] font-black leading-none text-white/10">{scene.hanzi}</div>
-   <div className="story-emoji relative z-10 drop-shadow-[0_18px_28px_rgba(0,0,0,.22)]">{scene.art}</div>
+   <div className="absolute right-[8%] top-[8%] h-32 w-32 rounded-full border border-white/20 bg-white/10 md:h-44 md:w-44"/>
+   <div className="story-kanji absolute right-[7%] top-[4%] select-none text-[clamp(4rem,10vw,8rem)] font-black leading-none text-white/15">{scene.hanzi}</div>
+   <span className="story-sticker story-sticker-back absolute right-[12%] top-[13%] text-4xl md:text-5xl">{scene.art}</span>
+   <img src="/stickers/panda-teacher.svg" alt="" className="story-panda relative z-10 h-28 w-28 object-contain drop-shadow-xl md:h-40 md:w-40"/>
+   <span className="story-sparkle absolute bottom-[14%] left-[8%] text-2xl">✨</span>
   </div>
-  <div className="relative z-10 max-w-[65%] md:max-w-[62%]">
-   <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[9px] font-black tracking-[.2em] text-white/85 backdrop-blur">{scene.chapter}</div>
-   <div className="text-[9px] font-extrabold tracking-[.18em] text-white/60">{eyebrow}</div>
-   <h1 className="mt-2 text-2xl font-black leading-tight tracking-tight md:text-4xl">{title}</h1>
-   <p className="mt-2 max-w-xl text-xs leading-5 text-white/80 md:text-sm md:leading-6">{description}</p>
-   <p className="mt-3 max-w-md text-[10px] font-semibold leading-4 text-white/55 md:text-xs">{scene.scene}</p>
+  <div className="relative z-10 flex min-h-[136px] max-w-[60%] flex-col justify-center md:min-h-[150px]">
+   <span className="mb-2 inline-flex w-fit rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[9px] font-black tracking-wider">{scene.chapter}</span>
+   <h1 className="text-2xl font-black leading-tight tracking-tight md:text-4xl">{title}</h1>
+   <div className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[10px] font-bold text-white/90"><span>👆</span> Tap · Listen · Play</div>
   </div>
-  <div className="pointer-events-none absolute bottom-4 left-5 right-5 h-px bg-gradient-to-r from-white/35 via-white/10 to-transparent md:left-8 md:right-8"/>
  </section>;
 }
 
@@ -199,7 +197,7 @@ export default function LearningApp(){
  return <main className="min-h-screen bg-[#FFFAF5] text-slate-900 lg:flex">{sidebar}<section className="min-w-0 flex-1">
   <header className="sticky top-0 z-30 flex h-[66px] items-center justify-between border-b border-orange-100/70 bg-white/90 px-4 backdrop-blur-xl md:px-8"><div className="flex min-w-0 items-center gap-3"><button onClick={()=>setMobile(true)} className="rounded-xl border p-2 lg:hidden"><Menu size={17}/></button><div className="min-w-0"><div className="text-[9px] font-extrabold tracking-widest text-slate-400">HANZI COMPANION / {view.toUpperCase()}</div><div className="truncate text-sm font-extrabold">{desc.title}</div></div></div><div className="flex items-center gap-2"><div className="hidden rounded-xl bg-amber-50 px-3 py-2 text-xs font-black text-amber-700 sm:block"><Flame className="mr-1 inline" size={14}/>{streak} days</div><div className="rounded-xl bg-gradient-to-r from-violet-50 to-pink-50 px-3 py-2 text-xs font-black text-violet-700"><Star className="mr-1 inline" size={14} fill="currentColor"/>{p.xp} XP</div><button onClick={()=>setView("Settings")} className="grid h-9 w-9 place-items-center rounded-full bg-slate-900 text-xs font-black text-white">H</button></div></header>
   <div className="mx-auto max-w-[1320px] px-4 py-6 md:px-8 md:py-8">
-   <StoryHero view={view} eyebrow={desc.eyebrow} title={desc.title} description={desc.description}/>
+   <StoryHero view={view} title={desc.title}/>
    {notice&&<div className="mb-5 flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800"><span><CheckCircle2 className="mr-2 inline" size={14}/>{notice}</span><button onClick={()=>setNotice("")}><X size={14}/></button></div>}
    {view==="Tones"&&<ToneLab onSpeak={say} onAward={(points)=>awardXp("listening",points)}/>}
    {view==="Radicals"&&<div className="space-y-6"><RadicalFlashcards onSpeak={say}/><div className="border-t border-slate-100 pt-6"><RadicalExplorer onSpeak={say}/></div></div>}
