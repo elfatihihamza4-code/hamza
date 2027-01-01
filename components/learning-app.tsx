@@ -211,7 +211,7 @@ export default function LearningApp(){
    {view==="Overview"&&<HomeWorld onNavigate={setView}/>}
     {view!=="Flashcards"&&view!=="Overview"&&<IllustratedWorld view={view} title={desc.title} onNavigate={(next)=>setView(next)} onSpeak={say}/>}
    {view!=="Flashcards"&&view!=="Overview"&&view!=="Features"&&<div id="learning-activities" className="poster-page">
-   {notice&&view!=="Flashcards"&&<div className="mb-5 flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800"><span><CheckCircle2 className="mr-2 inline" size={14}/>{notice}</span><button onClick={()=>setNotice("")}><X size={14}/></button></div>}
+   {notice&&<div className="mb-5 flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800"><span><CheckCircle2 className="mr-2 inline" size={14}/>{notice}</span><button onClick={()=>setNotice("")}><X size={14}/></button></div>}
    {view==="Tones"&&<ToneLab onSpeak={say} onAward={(points)=>awardXp("listening",points)}/>}
    {view==="Radicals"&&<div className="space-y-6"><RadicalFlashcards onSpeak={say}/><div className="border-t border-slate-100 pt-6"><RadicalExplorer onSpeak={say}/></div></div>}
    {view==="Book library"&&<BookLibrary onSpeak={say} onNavigate={setView} completedLessons={p.completedLessons} onCompleteLesson={completeBookLesson}/>}
