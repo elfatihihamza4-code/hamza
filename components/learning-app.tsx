@@ -12,6 +12,7 @@ import {
   sentenceExercises, stories as coreStories, vocabulary, type LearningBand, type Story, type VocabularyWord
 } from "@/lib/curriculum";
 import AccountSync from "@/components/account-sync";
+import RadicalFlashcards from "@/components/radical-flashcards";
 import characterCards from "@/data/character-practice-198.json";
 import anthologyStoryData from "@/data/story-anthology-27.json";
 import { BookLibrary, FrequencyWordLibrary, PictureWordQuiz, RadicalExplorer, ReadingPracticeLab, ToneLab, WorksheetPack } from "@/components/learning-modules";
@@ -155,7 +156,7 @@ export default function LearningApp(){
    <div className="mb-6"><div className="text-[10px] font-extrabold tracking-[.2em] text-[#EA795D]">{desc.eyebrow}</div><h1 className="mt-2 text-3xl font-black tracking-tight md:text-4xl">{desc.title}</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500">{desc.description}</p></div>
    {notice&&<div className="mb-5 flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800"><span><CheckCircle2 className="mr-2 inline" size={14}/>{notice}</span><button onClick={()=>setNotice("")}><X size={14}/></button></div>}
    {view==="Tones"&&<ToneLab onSpeak={say} onAward={(points)=>awardXp("listening",points)}/>}
-   {view==="Radicals"&&<RadicalExplorer onSpeak={say}/>}
+   {view==="Radicals"&&<div className="space-y-6"><RadicalFlashcards onSpeak={say}/><div className="border-t border-slate-100 pt-6"><RadicalExplorer onSpeak={say}/></div></div>}
    {view==="Book library"&&<BookLibrary onSpeak={say} onNavigate={setView} completedLessons={p.completedLessons} onCompleteLesson={completeBookLesson}/>}
    {view==="Frequency list"&&<FrequencyWordLibrary onSpeak={say} learnedIds={p.learned} onLearned={(rank)=>learned("frequency-"+rank)}/>}
    {view==="Reading lab"&&<ReadingPracticeLab onSpeak={say}/>}
