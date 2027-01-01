@@ -86,7 +86,7 @@ export default function IllustratedWorld({view,title,onNavigate,onSpeak}:Props){
   const [active,setActive]=useState<number|null>(null);
   const [mobile,setMobile]=useState(false);
   useEffect(()=>{const check=()=>setMobile(window.innerWidth<=680);check();window.addEventListener("resize",check);return()=>window.removeEventListener("resize",check);},[]);
-  const mobilePositions=scene.landmarks.map((item,i)=>({...item,x:scene.landmarks.length<=3?[250,500,750][i]:[300,700,300,700,500][i%5],y:scene.landmarks.length<=3?[350,300,350][i]:[330,330,485,485,565][i%5],scale:scene.landmarks.length<=3?.82:.68}));
+  const mobilePositions=scene.landmarks.map((item,i)=>({...item,x:scene.landmarks.length<=3?[350,500,650][i]:[370,630,370,630,500][i%5],y:scene.landmarks.length<=3?[340,340,340][i]:[315,315,455,455,540][i%5],scale:scene.landmarks.length<=3?.82:.68}));
   const displayLandmarks=mobile?mobilePositions:scene.landmarks;
   const [navOpen,setNavOpen]=useState(false);
   const palette=scene.palette;
