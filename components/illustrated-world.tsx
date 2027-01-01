@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Home, Compass, Layers, Zap, BarChart3, UserRound, Volume2, Sparkles } from "lucide-react";
 
 type Props = { view: string; title: string; onNavigate: (view: any) => void; onSpeak?: (text: string) => void };
@@ -84,6 +84,10 @@ function ObjectArt({item, onClick, active}:{item:Landmark;onClick:()=>void;activ
 export default function IllustratedWorld({view,title,onNavigate,onSpeak}:Props){
   const scene=scenes[view]||scenes.Features;
   const [active,setActive]=useState<number|null>(null);
+  const [mobile,setMobile]=useState(false);
+  useEffect(()=>{const check=()=>setMobile(window.innerWidth<=680);check();window.addEventListener("resize",check);return()=>window.removeEventListener("resize",check);},[]);
+  const mobilePositions=scene.landmarks.map((item,i)=>({...item,x:scene.landmarks.length<=3?[250,500,750][i]:[300,700,300,700,500][i%5],y:scene.landmarks.length<=3?[350,300,350][i]:[330,330,485,485,565][i%5],scale:scene.landmarks.length<=3?.82:.68}));
+  const displayLandmarks=mobile?mobilePositions:scene.landmarks;
   const [navOpen,setNavOpen]=useState(false);
   const palette=scene.palette;
   const nav=[{label:"Home",view:"Overview",icon:Home},{label:"Explore",view:"Features",icon:Compass},{label:"Cards",view:"Flashcards",icon:Layers},{label:"Play",view:"Games",icon:Zap},{label:"Progress",view:"Progress",icon:BarChart3}];
@@ -113,8 +117,11 @@ export default function IllustratedWorld({view,title,onNavigate,onSpeak}:Props){
       <g opacity=".7" fill="#fff0d0"><circle cx="180" cy="115" r="4"/><circle cx="210" cy="145" r="3"/><circle cx="570" cy="100" r="4"/><circle cx="620" cy="130" r="3"/><circle cx="870" cy="230" r="4"/></g>
       <g transform="translate(80 210) scale(.75)" opacity=".9"><path d="M-70 40V-30H70V40Z" fill="#b76b4f"/><path d="M-85 -30L0 -90L85 -30Z" fill="#8c4d42"/><path d="M-95 -30Q0 -70 95 -30" fill="none" stroke="#f0c88c" strokeWidth="12"/><rect x="-12" y="-5" width="24" height="45" fill="#e8c48b"/></g>
       <g transform="translate(885 210) scale(.7)" opacity=".75"><path d="M-70 40V-30H70V40Z" fill="#b76b4f"/><path d="M-85 -30L0 -90L85 -30Z" fill="#8c4d42"/><path d="M-95 -30Q0 -70 95 -30" fill="none" stroke="#f0c88c" strokeWidth="12"/></g>
-      {scene.landmarks.map((item,i)=><ObjectArt key={item.label} item={item} active={active===i} onClick={()=>{setActive(i);if(item.audio)onSpeak?.(item.audio);if(item.target!==view)onNavigate(item.target);}}/>)}
+      {displayLandmarks.map((item,i)=><ObjectArt key={item.label} item={item} active={active===i} onClick={()=>{setActive(i);if(item.audio)onSpeak?.(item.audio);if(item.target!==view)onNavigate(item.target);}}/>)}
       <g className="world-butterflies" fill="#fff0c6"><path d="M305 195q-25 -30 -35 0q15 22 35 0q25 -30 35 0q-15 22 -35 0Z"/><path d="M710 270q-18 -22 -27 0q12 17 27 0q18 -22 27 0q-12 17 -27 0Z"/></g>
+      <g transform={mobile?"translate(500 595) scale(.55)":"translate(500 515) scale(.78)"} role="button" tabIndex={0} aria-label="Meet your panda teacher" onClick={()=>onNavigate("AI teacher")} onKeyDown={e=>{if(e.key==="Enter"){onNavigate("AI teacher")}}} className="world-panda-figure">
+        <ellipse cx="0" cy="78" rx="70" ry="15" fill="#23443d" opacity=".28"/><ellipse cx="0" cy="35" rx="52" ry="62" fill="#fffaf0"/><ellipse cx="-39" cy="3" rx="20" ry="25" fill="#242d31"/><ellipse cx="39" cy="3" rx="20" ry="25" fill="#242d31"/><ellipse cx="0" cy="0" rx="56" ry="51" fill="#fffaf0"/><ellipse cx="-51" cy="-42" rx="18" ry="21" fill="#242d31"/><ellipse cx="51" cy="-42" rx="18" ry="21" fill="#242d31"/><ellipse cx="-22" cy="-1" rx="15" ry="21" fill="#242d31" transform="rotate(22 -22 -1)"/><ellipse cx="22" cy="-1" rx="15" ry="21" fill="#242d31" transform="rotate(-22 22 -1)"/><circle cx="-20" cy="-4" r="5" fill="#fff"/><circle cx="20" cy="-4" r="5" fill="#fff"/><ellipse cy="13" rx="8" ry="6" fill="#242d31"/><path d="M-8 22Q0 31 8 22" fill="none" stroke="#7d4b42" strokeWidth="3" strokeLinecap="round"/><path d="M-45 39Q0 63 45 39L38 59Q0 81 -38 59Z" fill="#398b85"/><path d="M-24 48L-8 75L7 51" fill="none" stroke="#f5d28d" strokeWidth="6"/><path d="M-49 74Q-65 91 -46 101L-20 93L-17 70Z M49 74Q65 91 46 101L20 93L17 70Z" fill="#242d31"/><path d="M-43 105Q0 116 43 105" fill="none" stroke="#fffaf0" strokeWidth="8"/>
+      </g>
     </svg>
     <div className="world-vignette"/>
     <div className="world-topline"><button className="world-brand" onClick={()=>onNavigate("Overview")}><span className="brand-panda">🐼</span><span>hanzi<span className="brand-dot">.</span></span></button><div className="world-xp"><Sparkles size={14}/> YOUR MANDARIN WORLD</div><button className="world-menu" onClick={()=>setNavOpen(v=>!v)} aria-label="Open navigation">☰</button></div>
@@ -122,6 +129,6 @@ export default function IllustratedWorld({view,title,onNavigate,onSpeak}:Props){
     <div className="world-guide"><img src="/stickers/panda-teacher.svg" alt="Panda teacher"/><div><b>{active===null?"Hello, explorer!":scene.landmarks[active]?.label}</b><span>{active===null?"Tap a place in the world to begin.":scene.landmarks[active]?.hint||"Your next learning adventure is ready."}</span></div></div>
     <div className="world-instruction"><span>◉</span> TAP THE WORLD TO EXPLORE</div>
     <nav className="world-dock" aria-label="Main navigation">{nav.map(n=>{const I=n.icon;return <button key={n.view} onClick={()=>onNavigate(n.view)} className={view===n.view?"dock-active":""}><I size={19}/><span>{n.label}</span></button>})}<button onClick={()=>onNavigate("Settings")}><UserRound size={19}/><span>Me</span></button></nav>
-    {navOpen&&<div className="world-menu-panel">{[{label:"Learning path",view:"Learning path"},{label:"Book library",view:"Book library"},{label:"Vocabulary",view:"Vocabulary"},{label:"Stories",view:"Stories"},{label:"Listening",view:"Listening lab"},{label:"Speaking",view:"Speaking lab"},{label:"Writing",view:"Writing lab"},{label:"AI Teacher",view:"AI teacher"},{label:"Progress",view:"Progress"},{label:"Premium",view:"Premium"}].map(x=><button key={x.view} onClick={()=>{onNavigate(x.view);setNavOpen(false)}}>{x.label}<span>↗</span></button>)}</div>}
+    {navOpen&&<div className="world-menu-panel">{[{label:"Learning path",view:"Learning path"},{label:"Book library",view:"Book library"},{label:"Vocabulary",view:"Vocabulary"},{label:"Stories",view:"Stories"},{label:"Listening",view:"Listening lab"},{label:"Speaking",view:"Speaking lab"},{label:"Writing",view:"Writing lab"},{label:"AI Teacher",view:"AI teacher"},{label:"Progress",view:"Progress"},{label:"Premium",view:"Premium"}].map(x=><button key={x.view} onClick={()=>{if(x.view==="/premium")window.location.href="/premium";else onNavigate(x.view);setNavOpen(false)}}>{x.label}<span>↗</span></button>)}</div>}
   </section>;
 }
