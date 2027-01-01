@@ -6,10 +6,10 @@ type View = "Tones" | "Radicals" | "Vocabulary" | "Stories" | "AI teacher";
 type Props = { onNavigate: (view: View) => void };
 
 const places = [
-  { id: "tones", label: "Tones garden", hanzi: "声", view: "Tones" as const, x: 21.8, y: 41.2 },
-  { id: "radicals", label: "Radicals forest", hanzi: "部", view: "Radicals" as const, x: 68.2, y: 41.5 },
-  { id: "vocabulary", label: "Word market", hanzi: "词", view: "Vocabulary" as const, x: 22.1, y: 64.0 },
-  { id: "stories", label: "Story temple", hanzi: "书", view: "Stories" as const, x: 72.4, y: 65.0 },
+  { id: "tones", label: "Tones garden", hanzi: "声", view: "Tones" as const, x: 23.8, y: 46.3 },
+  { id: "radicals", label: "Radicals forest", hanzi: "部", view: "Radicals" as const, x: 69.3, y: 46.5 },
+  { id: "vocabulary", label: "Word market", hanzi: "词", view: "Vocabulary" as const, x: 23.8, y: 67.6 },
+  { id: "stories", label: "Story temple", hanzi: "书", view: "Stories" as const, x: 72.0, y: 67.4 },
 ];
 
 export default function HomeWorld({ onNavigate }: Props) {
