@@ -283,3 +283,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 @media(min-width:700px){.home-world-stage{border-inline:1px solid rgba(255,255,255,.08)}}
 @media(max-height:700px){.home-world-stage{min-height:560px}.home-world-brand{top:12px}}
 @media(prefers-reduced-motion:reduce){.home-world-hotspot span{transition:none}}
+
+
+/* Soft floating navigation dock shared by the learning worlds. */
+.bottom-dock{position:fixed;z-index:60;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),520px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:4px;padding:12px 12px 9px;border:1px solid rgba(255,255,255,.68);border-radius:28px;background:linear-gradient(115deg,rgba(255,255,255,.46),rgba(242,235,255,.30),rgba(219,239,255,.35));box-shadow:0 14px 44px rgba(49,55,100,.18),inset 0 1px rgba(255,255,255,.65);backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45);mask-image:linear-gradient(to bottom,transparent 0,black 13%,black 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 13%,black 100%)}
+.dock-item{min-width:0;padding:2px 0 1px;transition:transform .2s ease,color .2s ease}
+.dock-item:active{transform:scale(.94)}
+.dock-featured{z-index:2;color:#fff!important}
+.dock-featured-icon{transform:translateY(-3px);box-shadow:0 12px 30px rgba(116,75,190,.48),0 0 26px rgba(195,132,255,.36)}
+.flashcards-scene{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 52%,rgba(255,244,255,.98) 0%,rgba(222,217,255,.96) 36%,rgba(125,145,239,.96) 72%,#596de0 100%);position:relative}
+.flashcards-scene:before{content:"";position:fixed;inset:-12%;pointer-events:none;background:radial-gradient(ellipse at 22% 18%,rgba(255,194,220,.55),transparent 30%),radial-gradient(ellipse at 82% 26%,rgba(173,207,255,.48),transparent 34%),radial-gradient(ellipse at 70% 82%,rgba(255,204,177,.45),transparent 32%);filter:blur(42px);opacity:.9}
+.flash-swipe-card{background:rgba(255,255,255,.27)!important;border-color:rgba(255,255,255,.62)!important;box-shadow:0 28px 90px rgba(66,67,140,.18),inset 0 1px 1px rgba(255,255,255,.75)!important;backdrop-filter:blur(26px) saturate(1.35)!important;-webkit-backdrop-filter:blur(26px) saturate(1.35)!important}
+@media(max-width:420px){.bottom-dock{width:calc(100% - 20px);bottom:max(8px,env(safe-area-inset-bottom));padding:10px 7px 8px;border-radius:24px}.dock-item{font-size:8px}.dock-featured-icon{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.dock-item{transition:none}}
