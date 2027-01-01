@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
+// Professional standard-Mandarin broadcast voice: clear, steady and suitable
+// for pronunciation lessons and documentary-style narration.
+const MANDARIN_TEACHER_VOICE_ID = "2I36mEahS1u7ZnTKUoaB";
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as { text?: unknown };
@@ -14,8 +18,7 @@ export async function POST(request: Request) {
     }
 
     const apiKey = process.env.ELEVENLABS_API_KEY;
-    const voiceId = process.env.ELEVENLABS_VOICE_ID;
-    if (!apiKey || !voiceId) {
+    if (!apiKey) {
       return NextResponse.json(
         { error: "ElevenLabs TTS is not configured. Use the browser voice fallback." },
         { status: 503 }
@@ -23,7 +26,7 @@ export async function POST(request: Request) {
     }
 
     const response = await fetch(
-      "https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId) + "?output_format=mp3_44100_128",
+      "https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(MANDARIN_TEACHER_VOICE_ID) + "?output_format=mp3_44100_128",
       {
         method: "POST",
         headers: {
