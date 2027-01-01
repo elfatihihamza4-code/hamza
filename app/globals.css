@@ -366,7 +366,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 .flashcard-character{
   display:block;font-family:"Noto Serif SC","Songti SC","STSong",serif;
-  font-size:clamp(6.5rem,24vw,12.5rem);font-weight:600;line-height:1.02;letter-spacing:-.04em;
+  font-size:clamp(8rem,40vw,14rem);font-weight:600;line-height:1.02;letter-spacing:-.04em;
   color:#191735;text-shadow:0 3px 12px rgba(255,255,255,.24);
 }
 .flashcard-answer{display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -412,7 +412,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .home-world-stage{width:min(100vw,56.25svh);max-width:none}
   .flashcard-experience{padding:72px 5vw 116px}
   .flashcard-glass-card{width:86vw;height:55svh;min-height:360px;border-radius:39px}
-  .flashcard-character{font-size:clamp(6.4rem,27vw,9rem)}
+  .flashcard-character{font-size:clamp(7.5rem,40vw,11rem)}
   .flashcard-audio{width:64px;height:64px;margin-bottom:20px}
   .bottom-dock{width:94vw;height:73px;bottom:max(11px,env(safe-area-inset-bottom));padding:4px 7px;border-radius:27px}
   .dock-featured{transform:translateY(-10px)}
