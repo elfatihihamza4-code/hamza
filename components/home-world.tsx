@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Props = { onNavigate: (view: string) => void };
+type Props = { onNavigate: (view: any) => void };
 
 const places = [
   { id: "tones", label: "Tones garden", hanzi: "声", view: "Tones", x: 13.2, y: 43.9 },
