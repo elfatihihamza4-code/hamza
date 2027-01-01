@@ -2,35 +2,35 @@
 
 import { useState } from "react";
 
-type Props = { onNavigate: (view: any) => void };
+type View = "Tones" | "Radicals" | "Vocabulary" | "Stories" | "AI teacher";
+type Props = { onNavigate: (view: View) => void };
 
 const places = [
-  { id: "tones", label: "Tones garden", hanzi: "声", view: "Tones", x: 13.2, y: 43.9 },
-  { id: "radicals", label: "Radical forest", hanzi: "部", view: "Radicals", x: 62.0, y: 43.9 },
-  { id: "vocabulary", label: "Word market", hanzi: "词", view: "Vocabulary", x: 13.8, y: 66.4 },
-  { id: "stories", label: "Story temple", hanzi: "书", view: "Stories", x: 76.0, y: 61.3 },
+  { id: "tones", label: "Tones garden", hanzi: "声", view: "Tones" as const, x: 21.8, y: 41.2 },
+  { id: "radicals", label: "Radicals forest", hanzi: "部", view: "Radicals" as const, x: 68.2, y: 41.5 },
+  { id: "vocabulary", label: "Word market", hanzi: "词", view: "Vocabulary" as const, x: 22.1, y: 64.0 },
+  { id: "stories", label: "Story temple", hanzi: "书", view: "Stories" as const, x: 72.4, y: 65.0 },
 ];
 
 export default function HomeWorld({ onNavigate }: Props) {
   const [pressed, setPressed] = useState<string | null>(null);
 
-  function enter(id: string, view: string) {
+  function enter(id: string, view: View) {
     setPressed(id);
-    window.setTimeout(() => onNavigate(view), 180);
+    window.setTimeout(() => onNavigate(view), 140);
   }
 
   return (
-    <main className="home-world-shell">
-      <section className="home-world-stage" aria-label="Panda's learning village">
+    <section className="home-world-shell" aria-label="Panda's learning village">
+      <div className="home-world-stage">
         <img
           className="home-world-art"
-          src="/worlds/home-village.webp"
-          alt="A 3D fantasy Chinese learning village with a panda teacher and four stone learning monuments"
+          src="/worlds/home-village.svg"
+          alt="A magical 3D Chinese village with a panda teacher and four learning monuments"
           draggable={false}
           fetchPriority="high"
         />
         <div className="home-world-shade" aria-hidden="true" />
-
         {places.map((place) => (
           <button
             key={place.id}
@@ -44,19 +44,14 @@ export default function HomeWorld({ onNavigate }: Props) {
             <span>{place.hanzi}</span>
           </button>
         ))}
-
         <button
           type="button"
           className={`home-world-panda ${pressed === "panda" ? "is-pressed" : ""}`}
+          style={{ left: "45.5%", top: "27.5%", width: "26%", height: "19%" }}
           aria-label="Meet your panda teacher"
           onClick={() => enter("panda", "AI teacher")}
         />
-
-        <div className="home-world-brand" aria-label="Hanzi Companion">
-          <span className="home-world-brand-panda">🐼</span>
-          <span>hanzi<span>.</span></span>
-        </div>
-      </section>
-    </main>
+      </div>
+    </section>
   );
 }
