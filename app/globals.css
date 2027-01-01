@@ -150,3 +150,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .poster-orbit, .poster-sun, .poster-floating { animation: none; }
   .poster-page > div, .poster-page > section, .poster-page > article { animation: none; }
 }
+
+
+/* Focus-first glass flashcards and featured mobile navigation */
+.flash-swipe-card { will-change: transform; cursor: grab; user-select: none; -webkit-user-select: none; }
+.flash-swipe-card:active { cursor: grabbing; }
+.flash-swipe-card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(135deg,rgba(255,255,255,.5),transparent 38%,rgba(255,255,255,.12)); }
+.mobile-bottom-nav { min-height: 72px; }
+@media (max-width:520px) { .flash-swipe-card { min-height: min(470px,58svh); border-radius:32px; } }
+@media (prefers-reduced-motion:reduce) { .flash-swipe-card { transition:none !important; } }
