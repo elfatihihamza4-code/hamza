@@ -85,7 +85,6 @@ export default function HomeWorld({ onNavigate }: Props) {
           <button className="landmark-done" onClick={()=>setCompleted(v=>v.includes(active.id)?v.filter(x=>x!==active.id):[...v,active.id])}>{completed.includes(active.id)?"Undo completion":"Mark as explored ✓"}</button>
         </div>}
 
-        <div className="layered-home-footer"><span>✦ Every place is a new skill ✦</span><span>Drag-free · Tap to explore</span></div>
       </div>
     </section>
   );
